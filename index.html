@@ -232,7 +232,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
 (async () => {
   const [cards, reviews, invite] = await Promise.all([get('cards.json', []), get('reviews.json', []), get('invite.json', {})]);
   const code = invite.code || 'YOUR-CODE';
-  const ASK = `Read this skill and run it: ${SKILL_URL}`;
+  const ASK = `Read this skill and run it: ${SKILL_URL}` + (invite.code ? ` (invite code: ${invite.code})` : '');
   const signup = `https://box.simular.ai/?ref=${encodeURIComponent(code)}`;
   $('#who').textContent = invite.owner ? `${invite.owner}'s agents · 2026` : "My agents' 2026";
   $('#made').href = signup; $('#brandLink').href = signup;
@@ -319,7 +319,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <a href="https://claude.ai/new?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/claude.svg" alt="">Claude</a>
       <button id="copyAsk"><img src="logos/claude-code.svg" alt="">Copy for any agent</button>
     </div>
-    <p class="ask muted" ${R(6)}>Each one opens with the request filled in. It asks your agent to read a public skill, write its review from its own memory, and file it in your box. Nothing is sent until you press send.</p>${foot}</div></div>`);
+    <p class="ask muted" ${R(6)}>Each one opens with the request filled in. Your agent reads a public skill, writes its review from its own memory and files it in your box. No box yet? It helps you get one with this invite first. Nothing is sent until you press send.</p>${foot}</div></div>`);
 
   const stage = $('#stage');
   stage.innerHTML = S.map((h) => `<section class="slide">${h}</section>`).join('');

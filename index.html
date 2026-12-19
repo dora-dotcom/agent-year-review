@@ -269,7 +269,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div ${R(1)}><span class="title-pill">${esc(c.title)}</span></div>
       <div class="nums" style="margin-top:18px;padding-bottom:128px">${kpis.map((k, j) => `<div class="num" ${R(2 + j)}><span class="v" data-n="${esc(k.value)}">${esc(k.value)}</span><span class="k">${esc(k.label)}</span></div>`).join('')}</div>
       ${foot}</div></div>`);
-    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 4);
+    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Meanwhile, on the box', pick(c, 'also_on_box')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 5);
     S.push(`<div class="frame"><span class="tag">In ${esc(c.name)}'s words</span><div class="sheet torn dark">
       <div class="qa">${qa.map(([q, a], j) => `<div ${R(j)}><div class="q">${esc(q)}</div><div class="a">${esc(a)}</div></div>`).join('')}</div>
       <div class="acts" ${R(5)}><button data-a="raise">Give a raise</button><button data-a="promote">Promote</button><button data-a="talk">Quick chat</button></div>

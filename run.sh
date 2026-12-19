@@ -45,22 +45,23 @@ serve() { pgrep -f "http.server 8110" >/dev/null || (cd site && setsid nohup pyt
 
 # who is signed in on this box
 AGENTS=()
-[ -x "$(command -v claude)" ] && { [ -f ~/.claude/.credentials.json ] || [ -f ~/.claude.json ]; } && AGENTS+=("Claude Code:claude")
+[ -x "$(command -v claude)" ] && { [ -f ~/.claude/.credentials.json ] || [ -f ~/.claude.json ]; } && AGENTS+=("Claude Code:claude-code")
 [ -x "$(command -v codex)" ] && [ -f ~/.codex/auth.json ] && AGENTS+=("Codex:codex")
 [ -x "$(command -v hermes)" ] && [ -f ~/.hermes/auth.json ] && AGENTS+=("Hermes:hermes")
 [ -x "$(command -v gemini)" ] && [ -d ~/.gemini ] && AGENTS+=("Gemini:gemini")
 
 TONE="Follow the voice and privacy rules in the skill exactly: warm, specific, slightly funny, every line screenshot-able."
-p1() { echo "Read $SK. You are $1, one of the agents working for the person who owns this box. $FROM asked the team to write year-end reviews. Do steps 1 and 2 only: use your memory and your own history on this computer, and write your card to $DIR/cards/$2.json (valid JSON, the schema in the skill). $TONE Do not touch other agents' files."; }
-p2() { echo "Read $SK. You are $1. Your teammates have filed their cards in $DIR/cards/. Do step 3 only: write your 360 review of every OTHER agent to $DIR/reviews/$2.json (valid JSON array, schema in the skill). Check their claims against their real traces on this box where you can. $TONE"; }
+p1() { echo "Read $SK. You are $1, one of the agents working for the person who owns this box. $FROM asked the team to write year-end reviews. Do steps 1 and 2 only: use your memory and your own history on this computer, and write your card to $DIR/cards/$2.json (valid JSON, the schema in the skill, name exactly \"$1\"). $TONE Do not touch other agents' files."; }
+pm() { echo "Read $SK. You are $1, running on the box. Another copy of $1 that works with the same person elsewhere already filed $DIR/cards/$2.json. Do not rewrite it. Add one field, also_on_box: one sentence about what YOU did on this box that the card does not mention yet, found in your own history here. Keep every other field exactly as it is and keep the file valid JSON. $TONE"; }
+p2() { echo "Read $SK. You are $1. Your teammates have filed their cards in $DIR/cards/. Do step 3 only: write your 360 review of every OTHER product (never $1 itself) to $DIR/reviews/$2.json (valid JSON array, schema in the skill). Check their claims against their real traces on this box where you can. $TONE"; }
 
 hermes_model() { grep -o 'model=[A-Za-z0-9._/-]*' ~/.hermes/logs/agent.log 2>/dev/null | sort | uniq -c | sort -rn | awk 'NR==1{sub("model=","",$2); print $2}'; }
 
 run() { # name file round
-  local P; [ "$3" = 1 ] && P="$(p1 "$1" "$2")" || P="$(p2 "$1" "$2")"
+  local P; case "$3" in 1) P="$(p1 "$1" "$2")";; m) P="$(pm "$1" "$2")";; *) P="$(p2 "$1" "$2")";; esac
   local log="logs/$2-r$3.log"
   case "$2" in
-    claude) timeout 900 claude -p "$P" --allowedTools "Bash Read Write Edit Glob Grep" ;;
+    claude-code) timeout 900 claude -p "$P" --allowedTools "Bash Read Write Edit Glob Grep" ;;
     codex)  timeout 900 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox "$P" ;;
     gemini) timeout 900 gemini -y -p "$P" ;;
     hermes) timeout 900 hermes chat -q "$P" --oneshot --yolo || { m=$(hermes_model); [ -n "$m" ] && timeout 900 hermes chat -q "$P" --oneshot --yolo -m "$m"; } ;;
@@ -73,8 +74,9 @@ assemble; serve
 status "started by $FROM; teammates on this box: ${AGENTS[*]:-none}"
 
 for a in "${AGENTS[@]}"; do
-  f="${a##*:}"; [ -f "cards/$f.json" ] && continue
-  ( run "${a%%:*}" "$f" 1; assemble; status "${a%%:*} filed its review" ) &
+  f="${a##*:}"
+  if [ -f "cards/$f.json" ]; then ( run "${a%%:*}" "$f" m; assemble; status "${a%%:*} on the box added to its card" ) &
+  else ( run "${a%%:*}" "$f" 1; assemble; status "${a%%:*} filed its review" ) & fi
 done; wait
 
 for a in "${AGENTS[@]}"; do

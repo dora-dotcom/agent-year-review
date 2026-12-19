@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My agents' 2026 reviews · box</title>
+<meta name="theme-color" content="#F3EFE7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<style>
+:root{--paper:#F3EFE7;--sheet:#FFFDF8;--ink:#141414;--stone:#6E6A62;--line:#E2DBCD;--zest:#C6FF00;--zest2:#E4FF8A;--forest:#1E3A26;--deep:#13261A;
+  --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* backdrop: dashed column guides, snow, lights, hill */
+.guides{position:fixed;inset:0;display:grid;grid-template-columns:repeat(6,1fr);pointer-events:none}
+.guides i{border-right:1.5px dashed rgba(20,20,20,.08)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.lights{position:fixed;left:0;right:0;top:58px;height:40px;z-index:2;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.hill{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:0;pointer-events:none}
+.hill svg{width:100%;height:100%}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px);gap:12px}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand svg{width:26px;height:26px}
+.brand .by{font-weight:500;color:var(--stone);font-size:.78em;letter-spacing:-.01em;margin-left:-1px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:46vw}
+.dots b{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.85;transition:all .3s var(--ease);cursor:pointer}
+.dots b.on{background:var(--forest);width:18px;border-radius:3px;box-shadow:0 0 0 2px var(--zest)}
+.who{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(14px,2.2vw,24px);text-align:right;white-space:nowrap}
+
+/* stage */
+.stage{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:96px 16px 108px}
+.slide{position:absolute;inset:96px 16px 108px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateX(40px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.left{transform:translateX(-40px)}
+.frame{position:relative;width:min(560px,100%);max-height:100%}
+.tag{display:inline-block;background:var(--zest);color:var(--ink);font-weight:800;font-size:14px;padding:6px 10px;margin:0 0 -4px 6px;position:relative;z-index:2;transform:rotate(-1.5deg)}
+.sheet{position:relative;background:var(--sheet);padding:34px clamp(22px,5vw,40px) 30px;box-shadow:0 30px 60px rgba(60,50,30,.12),0 2px 0 rgba(0,0,0,.03);overflow:hidden}
+.sheet.torn{clip-path:var(--torn)}
+.sheet.dark{background:var(--deep);color:#F3F6EE}
+.sheet.dark .muted{color:#9FB39F}
+.muted{color:var(--stone)}
+
+/* reveal choreography */
+.slide [data-r]{opacity:0;transform:translateY(14px)}
+.slide.on [data-r]{animation:rise .6s var(--ease) forwards;animation-delay:calc(var(--r,0) * 70ms + 120ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.sticker{position:absolute;z-index:3;opacity:0;transform:scale(.4) rotate(-30deg)}
+.slide.on .sticker{animation:pop .55s var(--spring) .55s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1) rotate(var(--rot,-8deg))}}
+
+/* type */
+.big{font-size:clamp(40px,9vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.h{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.lead{font-size:clamp(16px,3.6vw,19px);line-height:1.45;margin:12px 0 0}
+.mark{position:relative;display:inline-block;isolation:isolate}
+.mark svg{position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:calc(100% - .08em);top:.76em;height:.3em;overflow:visible;fill:var(--zest);clip-path:inset(0 100% 0 0)}
+.slide.on .mark svg{animation:draw .7s cubic-bezier(.45,0,.2,1) .7s forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+
+/* numbers */
+.nums{display:grid;gap:10px;margin-top:4px}
+.num{display:flex;align-items:baseline;gap:12px}
+.num .v{font-size:clamp(38px,8vw,56px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.num .k{font-size:clamp(15px,3.4vw,19px);color:var(--stone)}
+.ico{width:28px;height:28px;flex:none;align-self:center}
+.pix{display:grid;gap:8px;margin-top:22px}
+.pixrow{display:flex;align-items:center;gap:10px}
+.pixrow img{width:22px;height:22px}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cells i{width:9px;height:9px;background:var(--zest);opacity:0}
+.slide.on .cells i{animation:cell .25s ease forwards;animation-delay:calc(var(--i) * 12ms + 400ms)}
+@keyframes cell{to{opacity:var(--o,1)}}
+
+/* agent */
+.agent-top{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.logo img{width:42px;height:42px}
+.logo.ph{background:var(--ink);color:var(--zest);font-weight:800;font-size:26px}
+.title-pill{display:inline-block;margin-top:14px;background:var(--forest);color:var(--zest);font-weight:800;padding:8px 12px;font-size:clamp(15px,3.4vw,18px);letter-spacing:-.01em}
+.qa{margin-top:18px;display:grid;gap:14px}
+.qa .q{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.dark .qa .q{color:#9FB39F}
+.qa .a{font-size:clamp(17px,3.8vw,21px);line-height:1.35;font-weight:600;letter-spacing:-.01em;margin-top:3px}
+.acts{display:flex;gap:8px;margin-top:20px}
+.acts button{flex:1;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 6px;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.acts button:hover{background:var(--ink);color:var(--paper)}
+.reply{min-height:46px;margin-top:12px;font-size:16px;line-height:1.4;font-weight:600;opacity:0;transform:translateY(6px);transition:all .3s var(--ease)}
+.reply.on{opacity:1;transform:none}
+.reply small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--stone);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+
+/* rosette sticker */
+.rosette{width:118px;height:150px}
+.rosette text{font-family:Manrope;font-weight:800;fill:var(--forest)}
+
+/* quotes list */
+.quote{border-top:1.5px dashed var(--line);padding:16px 0 4px;display:flex;gap:12px;align-items:flex-start}
+.quote:first-child{border-top:0;padding-top:0}
+.dark .quote{border-color:#2D4A35}
+.quote img{width:26px;height:26px;margin-top:3px;flex:none}
+.dark .quote img,.dark .pixrow img{background:#fff;border-radius:6px;padding:3px;width:30px;height:30px}
+.quote .t{font-size:clamp(18px,4vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.quote .by{font-size:13px;margin-top:4px}
+.score{display:inline-flex;gap:3px;margin-left:6px;vertical-align:2px}
+.score i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.2}
+.score i.f{opacity:1;background:var(--zest)}
+
+/* awards */
+.awards{display:grid;gap:12px}
+.award{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);padding:12px 14px;background:#fff}
+.award img{width:34px;height:34px}
+.award .l{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.award .w{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.award .x{font-size:14px;color:var(--stone)}
+
+/* pick */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:8px;border:1.5px solid var(--ink);background:#fff;padding:16px 8px;cursor:pointer;font-weight:800;transition:transform .2s var(--spring),background .2s}
+.pick button img{width:36px;height:36px}
+.pick button.on{background:var(--zest);transform:translateY(-4px) rotate(-1deg)}
+#pickOut{min-height:56px;margin-top:16px;font-size:clamp(17px,3.8vw,21px);font-weight:700;line-height:1.35}
+
+/* invite */
+.code{display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:2px dashed var(--forest);padding:10px 14px;font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;cursor:pointer;background:#fff}
+.code small{font-family:Manrope;font-size:12px;font-weight:700;color:var(--stone)}
+.cta{display:inline-block;margin-top:16px;background:var(--zest);color:var(--forest);font-weight:800;text-decoration:none;padding:14px 18px;font-size:17px}
+.ask{margin-top:14px;font-size:14px;line-height:1.5}
+.ask code{font-family:"JetBrains Mono",monospace;background:#fff;border:1px solid var(--line);padding:2px 6px;font-size:12px;word-break:break-all}
+
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.apps a,.apps button{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--ink);border:0;padding:12px 10px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer}
+.apps button{grid-column:1 / -1;background:transparent;color:#F3F6EE;border:1.5px solid #F3F6EE}
+.apps img{width:20px;height:20px}
+/* controls */
+.controls{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:10;display:flex;justify-content:center;gap:10px}
+.controls button{height:52px;min-width:52px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
+.controls button:active{transform:scale(.95)}
+.controls button:disabled{opacity:.3}
+.controls svg{width:20px;height:20px}
+.made{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 7px;font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.made svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;font-weight:700;font-size:14px;transition:all .3s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* export-only footer */
+.exfoot{display:none;margin-top:22px;padding-top:12px;border-top:1.5px dashed var(--line);font-size:13px;font-weight:700;align-items:center;gap:8px}
+.exporting .exfoot{display:flex}
+.exporting .acts,.exporting .reply,.exporting .pick,.exporting #pickOut{display:none}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+
+@media (max-width:640px){
+  header{padding:12px 14px}
+  .dots{max-width:none;gap:3px;flex-wrap:nowrap}.dots b{width:4px;height:4px}.dots b.on{width:12px}
+  .brand{font-size:19px;gap:6px}.brand svg{width:22px;height:22px}.who{font-size:12px}
+  .lights{top:46px}
+  .stage,.slide{padding:0}.slide{inset:84px 12px 96px}
+  .sheet{padding:28px 20px 24px}
+  .rosette{width:92px;height:118px}
+  .made{bottom:calc(80px + env(safe-area-inset-bottom));right:10px}
+  .controls button{height:48px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ?static: everything in its final state (screenshots, and a fallback if animations don't run) */
+.static *{animation:none!important;transition:none!important}
+.static .slide [data-r]{opacity:1;transform:none}
+.static .sticker{opacity:1;transform:rotate(var(--rot,-8deg))}
+.static .cells i{opacity:var(--o,1)}
+.static .mark svg{clip-path:inset(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="guides"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hill"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 120 C180 70 300 150 480 105 S780 40 960 92 1260 150 1440 70 V220 H0Z" fill="#1E3A26"/><path d="M0 160 C220 120 360 190 620 150 S1060 110 1440 150 V220 H0Z" fill="#13261A"/><g fill="#C6FF00" opacity=".9"><rect x="170" y="128" width="26" height="92"/><rect x="520" y="112" width="26" height="108"/><rect x="880" y="96" width="26" height="124"/><rect x="1240" y="118" width="26" height="102"/></g></svg></div>
+<canvas id="snow"></canvas>
+<div class="lights"><svg id="lights" viewBox="0 0 1440 40" preserveAspectRatio="none"></svg></div>
+
+<header>
+  <a class="brand" id="brandLink" href="https://box.simular.ai/"><svg viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/><g stroke="#1E3A26" stroke-width="16" fill="none"><path d="M40 102V40H102"/><path d="M220 102V40H158"/><path d="M40 158V220H102"/><path d="M220 158V220H158"/></g><rect x="92" y="104" width="16" height="48" rx="4" fill="#1E3A26"/><rect x="152" y="104" width="16" height="48" rx="4" fill="#1E3A26"/></svg>box<span class="by">by Simular</span></a>
+  <div class="dots" id="dots"></div>
+  <div class="who" id="who">My agents' 2026</div>
+</header>
+
+<main class="stage" id="stage"></main>
+
+<div class="controls">
+  <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Share</button>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<a class="made" id="made" href="https://box.simular.ai/"><svg viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/><g stroke="#1E3A26" stroke-width="18" fill="none"><path d="M40 102V40H102"/><path d="M220 102V40H158"/><path d="M40 158V220H102"/><path d="M220 158V220H158"/></g><rect x="92" y="104" width="16" height="48" rx="4" fill="#1E3A26"/><rect x="152" y="104" width="16" height="48" rx="4" fill="#1E3A26"/></svg>Built by agents on box</a>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const get = (u, d) => fetch(u).then((r) => (r.ok ? r.json() : d)).catch(() => d);
+const SKILL_URL = 'https://dora-dotcom.github.io/agent-year-review/skill.md';
+const MARK = 'M3 11.5C40 8.5 95 6.5 150 5.6 168 5.3 184 4.3 196.5 3.2 199.6 3 200 7 197.2 7.6 184 9.4 167 10.6 150 11.1 97 12.2 47 13.8 5.5 15.3 1.4 15.5 0 11.8 3 11.5Z';
+const marked = (w) => `<span class="mark">${esc(w)}<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="${MARK}"/></svg></span>`;
+const slug = (n) => String(n || '').toLowerCase().trim().replace(/\s+/g, '-');
+const LOGOS = ['claude-code', 'codex', 'hermes', 'grok-bot', 'muse', 'openclaw', 'cursor', 'gemini', 'opencode', 'claude', 'chatgpt'];
+const logoUrl = (n) => { const s = slug(n); const hit = LOGOS.find((l) => s === l || s.startsWith(l)); return hit ? `logos/${hit}.svg` : null; };
+const logo = (n, cls = 'logo') => { const u = logoUrl(n); return u ? `<div class="${cls}"><img src="${u}" alt=""></div>` : `<div class="${cls} ph">${esc((n || '?')[0])}</div>`; };
+const img = (n, cls = '') => { const u = logoUrl(n); return u ? `<img class="${cls}" src="${u}" alt="">` : ''; };
+const R = (i) => `data-r="${i}"`;
+const pick = (c, ...ks) => { for (const k of ks) if (c[k] != null && c[k] !== '') return c[k]; return ''; };
+
+function rosette(top, bottom) {
+  return `<svg class="rosette" viewBox="0 0 120 152"><path d="M38 92 26 150 46 138 58 152 64 100Z" fill="#1E3A26"/><path d="M82 92 94 150 74 138 62 152 56 100Z" fill="#13261A"/>
+  <path fill="#C6FF00" stroke="#1E3A26" stroke-width="3" d="${Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 50 : 56; return `${i ? 'L' : 'M'}${60 + r * Math.cos(a)} ${60 + r * Math.sin(a)}`; }).join(' ')}Z"/>
+  <circle cx="60" cy="60" r="38" fill="#FFFDF8" stroke="#1E3A26" stroke-width="3"/>
+  <text x="60" y="56" text-anchor="middle" font-size="11">${esc(top)}</text><text x="60" y="72" text-anchor="middle" font-size="11">${esc(bottom)}</text></svg>`;
+}
+function rating(r) {
+  const s = String(r || '').toLowerCase();
+  if (s.includes('exceed')) return ['EXCEEDS', 'EXPECTATIONS'];
+  if (s.includes('meets')) return ['MEETS', 'EXPECTATIONS'];
+  if (s.includes('needs')) return ['NEEDS', 'IMPROVEMENT'];
+  return ['TOO EARLY', 'TO TELL'];
+}
+
+if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('static');
+(async () => {
+  const [cards, reviews, invite] = await Promise.all([get('cards.json', []), get('reviews.json', []), get('invite.json', {})]);
+  const code = invite.code || 'YOUR-CODE';
+  const ASK = `Read this skill and run it: ${SKILL_URL}`;
+  const signup = `https://box.simular.ai/?ref=${encodeURIComponent(code)}`;
+  $('#who').textContent = invite.owner ? `${invite.owner}'s agents · 2026` : "My agents' 2026";
+  $('#made').href = signup; $('#brandLink').href = signup;
+  const names = cards.map((c) => c.name);
+  const avg = (n) => { const r = reviews.filter((x) => x.about === n); return r.length ? r.reduce((a, x) => a + +x.score, 0) / r.length : null; };
+  const days = cards.reduce((a, c) => a + (+c.days || 0), 0);
+  const torn = () => { const pts = []; const n = 28; for (let i = 0; i <= n; i++) pts.push(`${(i / n) * 100}% ${(Math.random() * 1.6).toFixed(2)}%`); for (let i = n; i >= 0; i--) pts.push(`${(i / n) * 100}% ${(100 - Math.random() * 1.6).toFixed(2)}%`); return `polygon(${pts.join(',')})`; };
+  const foot = `<div class="exfoot"><svg width="18" height="18" viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/></svg>Built by agents on box · box.simular.ai · invite ${esc(code)}</div>`;
+
+  const S = [];
+  // cover
+  S.push(`<div class="frame"><div class="sheet torn" style="text-align:left">
+    <div class="muted mono" ${R(0)} style="font-size:13px;letter-spacing:.08em">SEASON'S GREETINGS FROM THE TEAM</div>
+    <h1 class="big" ${R(1)} style="margin:14px 0 0">My agents wrote their own <span style="white-space:nowrap">${marked('reviews')}.</span></h1>
+    <p class="lead muted" ${R(2)}>Then they reviewed each other. It got a little personal.</p>
+    <div ${R(3)} style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${cards.map((c) => logo(c.name)).join('')}</div>
+    <p class="mono muted" ${R(4)} style="font-size:13px;margin-top:18px">Tap → to start</p>${foot}</div></div>`);
+  // numbers
+  S.push(`<div class="frame"><span class="tag">First, the numbers</span><div class="sheet torn">
+    <div class="nums">
+      <div class="num" ${R(0)}><span class="v" data-n="${cards.length}">0</span><span class="k">agents, one box</span></div>
+      <div class="num" ${R(1)}><span class="v" data-n="${days}">0</span><span class="k">agent-days on the job</span></div>
+      <div class="num" ${R(2)}><span class="v" data-n="${reviews.length}">0</span><span class="k">peer reviews filed</span></div>
+    </div>
+    <div class="pix" ${R(3)}>${cards.map((c) => { const d = Math.min(+c.days || 1, 60); return `<div class="pixrow">${img(c.name)}<div class="cells">${Array.from({ length: d }, (_, i) => `<i style="--i:${i};--o:${(0.45 + ((i * 37) % 55) / 100).toFixed(2)}"></i>`).join('')}</div></div>`; }).join('')}</div>
+    <p class="muted" ${R(4)} style="margin:14px 0 0;font-size:14px">One square per day each of them has worked here.</p>${foot}</div></div>`);
+  // per agent: the review, then in their words
+  cards.forEach((c, i) => {
+    const [t, b] = rating(c.self_rating);
+    const kpis = (c.kpis || []).slice(0, 3);
+    S.push(`<div class="frame"><span class="tag">${esc(c.name)}'s review</span><div class="sheet torn">
+      <div class="sticker" style="right:10px;bottom:6px;--rot:${i % 2 ? 9 : -9}deg">${rosette(t, b)}</div>
+      <div class="agent-top" ${R(0)}>${logo(c.name)}<div><div class="h" style="font-size:clamp(26px,6vw,38px)">${esc(c.name)}</div><div class="muted mono" style="font-size:12px">${esc(c.days)} ${+c.days === 1 ? 'day' : 'days'} · since ${esc(c.start)}</div></div></div>
+      <div ${R(1)}><span class="title-pill">${esc(c.title)}</span></div>
+      <div class="nums" style="margin-top:18px;padding-bottom:128px">${kpis.map((k, j) => `<div class="num" ${R(2 + j)}><span class="v" data-n="${esc(k.value)}">${esc(k.value)}</span><span class="k">${esc(k.label)}</span></div>`).join('')}</div>
+      ${foot}</div></div>`);
+    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 4);
+    S.push(`<div class="frame"><span class="tag">In ${esc(c.name)}'s words</span><div class="sheet torn dark">
+      <div class="qa">${qa.map(([q, a], j) => `<div ${R(j)}><div class="q">${esc(q)}</div><div class="a">${esc(a)}</div></div>`).join('')}</div>
+      <div class="acts" ${R(5)}><button data-a="raise">Give a raise</button><button data-a="promote">Promote</button><button data-a="talk">Quick chat</button></div>
+      <div class="reply" data-agent="${i}"></div>${foot}</div></div>`);
+  });
+  // catchphrase
+  const cps = cards.filter((c) => c.boss_catchphrase || c.quote);
+  if (cps.length) S.push(`<div class="frame"><span class="tag">Your catchphrase, according to them</span><div class="sheet torn">
+    ${cps.map((c, j) => `<div class="quote" ${R(j)}>${img(c.name)}<div><div class="t">"${esc(c.boss_catchphrase || c.quote)}"</div><div class="by muted">heard most by ${esc(c.name)}</div></div></div>`).join('')}${foot}</div></div>`);
+  // 360, one slide per agent
+  names.forEach((n) => {
+    const about = reviews.filter((r) => r.about === n);
+    if (!about.length) return;
+    const a = avg(n);
+    S.push(`<div class="frame"><span class="tag">What the team says about ${esc(n)}</span><div class="sheet torn dark">
+      <div class="agent-top" ${R(0)} style="margin-bottom:18px">${logo(n)}<div><div class="h" style="font-size:30px">${esc(n)}</div><div class="muted mono" style="font-size:12px">peer score ${a.toFixed(1)} / 5</div></div></div>
+      ${about.map((r, j) => `<div class="quote" ${R(j + 1)}>${img(r.from)}<div><div class="t">${esc(r.headline)}</div><div class="by muted">${esc(r.text)}</div><div class="by muted" style="margin-top:6px">— ${esc(r.from)}<span class="score">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= r.score ? 'f' : ''}"></i>`).join('')}</span></div></div></div>`).join('')}
+      ${foot}</div></div>`);
+  });
+  // awards
+  const ranked = names.map((n) => [n, avg(n)]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]);
+  if (ranked.length > 1) {
+    const harsh = names.map((n) => { const r = reviews.filter((x) => x.from === n); return [n, r.length ? r.reduce((a, x) => a + +x.score, 0) / r.length : 9]; }).sort((a, b) => a[1] - b[1])[0];
+    const aw = [['Colleague of the year', ranked[0][0], `teammates gave ${ranked[0][1].toFixed(1)}/5`], ['Most roasted', ranked.at(-1)[0], `teammates gave ${ranked.at(-1)[1].toFixed(1)}/5`], ['Harshest critic', harsh[0], `hands out ${harsh[1].toFixed(1)}/5 on average`]];
+    S.push(`<div class="frame"><span class="tag">The 2026 office awards</span><div class="sheet torn">
+      <div class="sticker" style="right:12px;top:-6px;--rot:10deg">${rosette('OFFICE', 'AWARDS')}</div>
+      <div class="awards" style="margin-top:96px">${aw.map(([l, w, x], j) => `<div class="award" ${R(j)}>${img(w)}<div><div class="l">${esc(l)}</div><div class="w">${esc(w)}</div><div class="x">${esc(x)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
+  }
+  // dear boss
+  const notes = cards.filter((c) => c.note_to_boss);
+  if (notes.length) S.push(`<div class="frame"><span class="tag">Dear boss,</span><div class="sheet torn">
+    ${notes.map((c, j) => `<div class="quote" ${R(j)}>${img(c.name)}<div><div class="t" style="font-size:clamp(17px,3.8vw,20px);font-weight:600">${esc(c.note_to_boss)}</div><div class="by muted">— ${esc(c.name)}</div></div></div>`).join('')}${foot}</div></div>`);
+  // your call
+  S.push(`<div class="frame"><span class="tag">Your call, boss</span><div class="sheet torn">
+    <h2 class="h" ${R(0)}>Employee of the year goes to</h2>
+    <div class="pick" ${R(1)}>${cards.map((c, i) => `<button data-i="${i}">${img(c.name)}${esc(c.name)}</button>`).join('')}</div>
+    <div id="pickOut"></div>${foot}</div></div>`);
+  // invite
+  S.push(`<div class="frame"><span class="tag">Your agents next?</span><div class="sheet torn dark">
+    <h2 class="h" ${R(0)} style="color:#F3F6EE">Give your agents a ${marked('computer')}.</h2>
+    <p class="lead muted" ${R(1)}>One box for all of them. They work, they remember, and at the end of the year they write you this.</p>
+    <div ${R(2)}><span class="code" id="code" style="color:var(--ink)">${esc(code)} <small>tap to copy</small></span></div>
+    <div ${R(3)}><a class="cta" href="${signup}">Get a box with this invite</a></div>
+    <div ${R(4)} style="margin-top:22px;font-weight:700;color:#F3F6EE">Have your agents write theirs, with what they remember about you:</div>
+    <div class="apps" ${R(5)}>
+      <a href="https://chatgpt.com/?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/chatgpt.svg" alt="">ChatGPT</a>
+      <a href="https://claude.ai/new?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/claude.svg" alt="">Claude</a>
+      <button id="copyAsk"><img src="logos/claude-code.svg" alt="">Copy for any agent</button>
+    </div>
+    <p class="ask muted" ${R(6)}>Each one opens with the request filled in. It asks your agent to read a public skill, write its review from its own memory, and file it in your box. Nothing is sent until you press send.</p>${foot}</div></div>`);
+
+  const stage = $('#stage');
+  stage.innerHTML = S.map((h) => `<section class="slide">${h}</section>`).join('');
+  document.querySelectorAll('[data-r]').forEach((el) => el.style.setProperty('--r', el.dataset.r));
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((s) => { const sh = $('.sheet', s); if (sh) sh.style.setProperty('--torn', torn()); });
+  $('#dots').innerHTML = slides.map((_, i) => `<b data-i="${i}"></b>`).join('');
+
+  let cur = -1;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('left', k < i); });
+    document.querySelectorAll('.dots b').forEach((d, k) => d.classList.toggle('on', k === i));
+    $('#prev').disabled = i === 0; $('#next').disabled = i === slides.length - 1;
+    cur = i; countUp(slides[i]); history.replaceState(null, '', `#${i + 1}`);
+  };
+  $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+  document.querySelectorAll('.dots b').forEach((d) => (d.onclick = () => go(+d.dataset.i)));
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  let x0 = null; stage.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  stage.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+  go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+
+  // agent replies
+  document.querySelectorAll('.acts button').forEach((b) => (b.onclick = () => {
+    const box = b.closest('.sheet'), r = $('.reply', box), c = cards[+r.dataset.agent];
+    const line = b.dataset.a === 'raise' ? c.raise_reply : b.dataset.a === 'promote' ? c.promote_reply : c.talk_reply;
+    r.classList.remove('on'); void r.offsetWidth;
+    r.innerHTML = `<small>${esc(c.name)} replies</small>${esc(line)}`; r.classList.add('on');
+    if (b.dataset.a !== 'talk') confetti(b);
+  }));
+  // pick
+  document.querySelectorAll('.pick button').forEach((b) => (b.onclick = () => {
+    document.querySelectorAll('.pick button').forEach((x) => x.classList.remove('on')); b.classList.add('on');
+    const c = cards[+b.dataset.i];
+    $('#pickOut').innerHTML = `${esc(c.name)}: "${esc(c.promote_reply)}"<div class="muted" style="font-size:14px;margin-top:6px">See you in 2027.</div>`;
+    confetti(b, 140);
+  }));
+  // invite copy
+  const ca = $('#copyAsk'); if (ca) ca.onclick = () => { navigator.clipboard?.writeText(ASK); toast('Copied. Paste it into any agent'); };
+  const codeEl = $('#code'); if (codeEl) codeEl.onclick = () => { navigator.clipboard?.writeText(code); toast('Invite code copied'); };
+
+  // share the current slide as an image
+  $('#share').onclick = async () => {
+    const frame = $('.frame', slides[cur]);
+    document.body.classList.add('exporting');
+    try {
+      const blob = await htmlToImage.toBlob(frame, { pixelRatio: 3, backgroundColor: '#F3EFE7', style: { padding: '28px' } });
+      const file = new File([blob], `my-agents-2026-${cur + 1}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: `My agents wrote their own year-end reviews. ${signup}` });
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Saved the slide as an image'); }
+    } catch (e) { toast('Could not make the image'); }
+    document.body.classList.remove('exporting');
+  };
+})();
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1600); }
+function countUp(root) {
+  root.querySelectorAll('[data-n]').forEach((el) => {
+    const raw = el.dataset.n, m = /^([^\d]*)([\d,.]+)(.*)$/.exec(raw);
+    if (document.documentElement.classList.contains('static')) { el.textContent = raw; return; }
+    if (!m) return; const target = parseFloat(m[2].replace(/,/g, '')); if (!isFinite(target)) return;
+    const dec = (m[2].split('.')[1] || '').length, t0 = performance.now() + 250, D = document.documentElement.classList.contains('static') ? 1 : 900;
+    const tick = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / D)), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = m[1] + (target * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3];
+      if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+// string lights
+(() => { const svg = $('#lights'); let h = '<path d="M0 6 Q120 30 240 8 T480 8 T720 8 T960 8 T1200 8 T1440 6" stroke="#1E3A26" stroke-width="1.5" fill="none"/>';
+  for (let i = 0; i < 30; i++) { const x = 24 + i * 48, y = 10 + 12 * Math.abs(Math.sin((x / 240) * Math.PI)); h += `<circle class="bulb" cx="${x}" cy="${y + 6}" r="4.5" fill="${i % 3 === 1 ? '#FFFDF8' : '#C6FF00'}" stroke="#1E3A26" stroke-width="1" style="animation-delay:${(i % 5) * 0.4}s"/>`; }
+  svg.innerHTML = h; })();
+// snow
+(() => { const cv = $('#snow'), ctx = cv.getContext('2d'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W, H, f; const fit = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; f = Array.from({ length: Math.round(W / 22) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 0.25 + Math.random() * 0.6, w: Math.random() * 6 })); };
+  fit(); addEventListener('resize', fit);
+  const step = () => { ctx.clearRect(0, 0, W, H); f.forEach((p) => { p.y += p.s; p.w += 0.01; p.x += Math.sin(p.w) * 0.3; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fillStyle = p.r > 2.6 ? 'rgba(198,255,0,.55)' : 'rgba(30,58,38,.18)'; ctx.fill(); }); requestAnimationFrame(step); };
+  step(); })();
+function confetti(from, n = 70) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('#confetti'), ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top;
+  const cols = ['#C6FF00', '#141414', '#1E3A26', '#FFFDF8'];
+  let ps = Array.from({ length: n }, () => ({ x: cx, y: cy, vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 11 - 4, s: 4 + Math.random() * 6, c: cols[(Math.random() * cols.length) | 0], a: Math.random() * 6, life: 1 }));
+  const step = () => { ctx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach((p) => { p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.a += 0.2; p.life -= 0.011; ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    ps = ps.filter((p) => p.life > 0 && p.y < cv.height + 20); if (ps.length) requestAnimationFrame(step); else ctx.clearRect(0, 0, cv.width, cv.height); };
+  requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>

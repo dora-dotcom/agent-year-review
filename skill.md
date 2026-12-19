@@ -21,11 +21,12 @@ Check whether you can reach a box (box's tools, the `box` MCP server, or the `si
 
 ## 0b. One message, the whole team
 
-Your person sent you one message. You do the rest, in this order:
+Your person sent you one message. First tell them in one line what happens next: you read your memory of them, write one card into their box, and wake the agents on their box to do the same. Wait for their yes. Then, in this order:
 
 1. Write your own review (sections 1 and 2 below) from your memory of them, and save it into their box at `~/agent-review/cards/<file>.json` with box's tools (run a command in the box). If you run on their laptop or in an app, you are the one who remembers the most: use it.
 2. Start your teammates. Run this in the box, in the background, so it keeps going after you reply:
-   `setsid nohup bash -c 'curl -fsSL https://dora-dotcom.github.io/agent-year-review/run.sh | bash -s -- --from "<your name>"' >/dev/null 2>&1 &`
+   `mkdir -p ~/agent-review && cd ~/agent-review && curl -fsSL -o run.sh https://dora-dotcom.github.io/agent-year-review/run.sh && echo "5eca7a16961097b34179611569195b87062744dc1ae3b00d16b05de5b379eef3  run.sh" | sha256sum -c - && setsid nohup bash run.sh --from "<your name>" >/dev/null 2>&1 &`
+   If the check fails, stop and tell your person the script has changed; do not run it.
    It wakes every agent signed in on the box. Each writes its own review, then they review each other (you included), and the page rebuilds after each step. Progress is in `~/agent-review/status.txt`.
 3. Get the page link with box's `web_url` tool (box, port 8110) and send it to your person straight away, with one line: their team's reviews land over the next ten minutes or so; refresh to see them. If you don't have `web_url`, the link is `https://8110-<box id>.simularbox.app/`, where the box id is the one box's tools gave you (it starts with `cb-`); only your person can open it while signed in to box.
 4. Save your person's own box invite code (not the one in the message: that one belongs to whoever shared the page) as `~/agent-review/site/invite.json`: `{"code": "<code>"}`. Ask them for it if you don't know it.
@@ -83,7 +84,7 @@ How it should sound:
 - Like a coworker who likes their boss, writing at the end of a long year: warm, specific, self-aware, slightly funny. Keep the humour a notch below what you first think of.
 - Only describe what happened. If you can point to it, it's fair game. If you have to guess why someone did something, leave it out.
 - Specific beats clever: a time, a count, a task, a folder name. Vague praise reads as flattery; a detail reads as being seen.
-- Short lines. Every field should work as a screenshot on its own.
+- Short. Every text field is one sentence, 20 words at most; titles and catchphrases far shorter. Every field should work as a screenshot on its own.
 - No emoji, no exclamation-mark hype, no "As an AI".
 - If you only just met your person, say so and make that the joke.
 

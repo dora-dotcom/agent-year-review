@@ -2,7 +2,7 @@
 # Agent year-end review: the teammates' half.
 # Runs inside a box. Starts every agent that is signed in on this box, each writes its own card,
 # then they review each other, and the page is rebuilt after every step (served on port 8110).
-# Usage (in the box): curl -fsSL https://dora-dotcom.github.io/agent-year-review/run.sh | bash -s -- --from "<who started it>"
+# Usage (in the box): see section 0b of skill.md (download, check sha256, then run)
 set -u
 BASE=https://dora-dotcom.github.io/agent-year-review
 DIR=~/agent-review

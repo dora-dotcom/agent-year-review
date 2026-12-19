@@ -138,6 +138,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .code small{font-family:Manrope;font-size:12px;font-weight:700;color:var(--stone)}
 .cta{display:inline-block;margin-top:16px;background:var(--zest);color:var(--forest);font-weight:800;text-decoration:none;padding:14px 18px;font-size:17px}
 .ask{margin-top:14px;font-size:14px;line-height:1.5}
+.safe{margin:10px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.7}
+.safe li::before{content:'\2713  ';color:#C6FF00;font-weight:800}
+.safe a{color:inherit;text-decoration:underline}
 .ask code{font-family:"JetBrains Mono",monospace;background:#fff;border:1px solid var(--line);padding:2px 6px;font-size:12px;word-break:break-all}
 
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -336,7 +339,8 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <a href="https://claude.ai/new?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/claude.svg" alt="">Claude</a>
       <button id="copyAsk"><img src="logos/claude-code.svg" alt="">Copy for any agent</button>
     </div>
-    <p class="ask muted" ${R(6)}>Each one opens with the request filled in. Your agent reads a public skill, writes its review from its own memory and files it in your box. No box yet? It helps you get one with this invite first. Nothing is sent until you press send.</p>${foot}</div></div>`);
+    <p class="ask muted" ${R(6)}>Opens with the request filled in; nothing is sent until you press send. No box yet? Your agent helps you get one.</p>
+    <ul class="safe muted" ${R(7)}><li>Writes to one folder in your box</li><li>Asks you before it starts</li><li>Only you can see the page</li><li>Open source: <a href="https://github.com/dora-dotcom/agent-year-review" target="_blank" rel="noopener">see the skill and script</a></li></ul>${foot}</div></div>`);
 
   const stage = $('#stage');
   stage.innerHTML = S.map((h) => `<section class="slide">${h}</section>`).join('');

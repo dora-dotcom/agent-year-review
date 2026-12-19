@@ -94,6 +94,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .acts{display:flex;gap:8px;margin-top:20px}
 .acts button{flex:1;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 6px;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
 .acts button:hover{background:var(--ink);color:var(--paper)}
+.dark .acts button{border-color:#C6FF00;color:#F3F6EE}
+.dark .acts button:hover{background:#C6FF00;color:var(--deep)}
+.hours{font-size:clamp(64px,16vw,104px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.btype{display:inline-block;background:#C6FF00;color:var(--deep);font-weight:800;border-radius:999px;padding:3px 10px;font-size:13px;margin-bottom:4px}
 .reply{min-height:46px;margin-top:12px;font-size:16px;line-height:1.4;font-weight:600;opacity:0;transform:translateY(6px);transition:all .3s var(--ease)}
 .reply.on{opacity:1;transform:none}
 .reply small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--stone);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
@@ -297,6 +301,19 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
     S.push(`<div class="frame"><span class="tag">The 2026 office awards</span><div class="sheet torn">
       <div class="sticker" style="right:12px;top:-6px;--rot:10deg">${rosette('OFFICE', 'AWARDS')}</div>
       <div class="awards" style="margin-top:96px">${aw.map(([l, w, x], j) => `<div class="award" ${R(j)}>${img(w)}<div><div class="l">${esc(l)}</div><div class="w">${esc(w)}</div><div class="x">${esc(x)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
+  }
+  // the agents review the boss
+  const br = cards.filter((c) => c.boss_review && typeof c.boss_review === 'object');
+  if (br.length) {
+    const hrs = br.reduce((a, c) => a + (parseFloat(c.boss_review.hours_saved) || 0), 0);
+    if (hrs > 0) S.push(`<div class="frame"><span class="tag">Your review, boss</span><div class="sheet torn">
+      <div class="sticker" style="right:12px;top:-6px;--rot:-8deg">${rosette('BOSS', 'REVIEW')}</div>
+      <div class="muted mono" ${R(0)} style="margin-top:84px;font-size:12px">TIME YOUR AGENTS SAVED YOU IN 2026</div>
+      <div class="hours" ${R(1)}><span class="v" data-n="${Math.round(hrs)}">${Math.round(hrs)}</span> h</div>
+      <div class="muted" ${R(2)} style="font-weight:600">about ${Math.max(1, Math.round(hrs / 8))} working ${Math.round(hrs / 8) === 1 ? 'day' : 'days'}, by their own count</div>
+      <div style="margin-top:18px">${br.filter((c) => c.boss_review.hours_basis).map((c, j) => `<div class="quote" ${R(3 + j)}>${img(c.name)}<div><div class="t" style="font-size:15px;font-weight:600">${esc(c.boss_review.hours_saved)} h · ${esc(c.boss_review.hours_basis)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
+    S.push(`<div class="frame"><span class="tag">How you use AI, according to them</span><div class="sheet torn dark">
+      ${br.map((c, j) => `<div class="quote" ${R(j)}>${img(c.name)}<div>${c.boss_review.boss_type ? `<span class="btype">${esc(c.boss_review.boss_type)}</span>` : ''}<div class="t" style="font-size:clamp(16px,3.6vw,19px);font-weight:600">${esc(c.boss_review.how_they_use_ai || '')}</div>${c.boss_review.vs_most_people ? `<div class="by muted" style="margin-top:4px">${esc(c.boss_review.vs_most_people)}</div>` : ''}${c.boss_review.boss_tip ? `<div class="by" style="margin-top:4px;color:#C6FF00">Tip: ${esc(c.boss_review.boss_tip)}</div>` : ''}<div class="by muted">— ${esc(c.name)}</div></div></div>`).join('')}${foot}</div></div>`);
   }
   // dear boss
   const notes = cards.filter((c) => c.note_to_boss);

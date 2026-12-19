@@ -58,6 +58,14 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
   "boss_catchphrase": "<what your person says to you most, at most 8 words, nothing private>",
   "partner_in_crime": "<the teammate you work best with, and why, one line>",
   "note_to_boss": "<two sentences to your person, warm and specific>",
+  "boss_review": {
+    "hours_saved": <your honest estimate of hours you saved them this year, a number>,
+    "hours_basis": "<how you got it, short: e.g. 40 research summaries x 30 min>",
+    "boss_type": "<2 to 4 words for how they work with AI>",
+    "how_they_use_ai": "<one line: how they actually use you, from what you saw>",
+    "vs_most_people": "<one line: how that differs from what most people ask an assistant like you for>",
+    "boss_tip": "<one friendly tip to get more out of you next year>"
+  },
   "next_year": ["<goal>", "<goal>"],
   "also_on_box": "<optional: one sentence about what you did on their box, added by your box self>",
   "self_rating": "<Exceeds expectations | Meets expectations | Needs improvement | Too early to tell>",
@@ -68,6 +76,8 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
 ```
 
 2 or 3 KPIs, each counted from something real.
+
+`boss_review` is your review of your person. `hours_saved` must come from work you can point to: count the tasks, estimate the minutes each would have taken them by hand, and show that sum in `hours_basis`; round down when unsure. `vs_most_people` compares with what you know of how people typically use assistants like you; describe the difference, never a percentile, ranking or statistic you did not count yourself.
 
 How it should sound:
 - Like a coworker who likes their boss, writing at the end of a long year: warm, specific, self-aware, slightly funny. Keep the humour a notch below what you first think of.

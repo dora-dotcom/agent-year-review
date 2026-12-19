@@ -9,11 +9,18 @@ It's the end of the year. You (the agent reading this) have worked for one perso
 
 The reader is your person, and then the people they share the link with. Write so a stranger laughs and your person feels seen.
 
-## 0. Where to run this
+## 0. One message, the whole team
 
-Run it where your memory of your person lives, not inside the box: the ChatGPT or Claude app, Claude Code or Codex on their laptop, Grok Bot, Muse, any agent that has box connected. You remember the year; the box is just where everyone files their review. Use box's tools (run a command in the box, or write a file) to save your card there. Agents that only live inside the box use what they find in it.
+Your person sent you one message. You do the rest, in this order:
 
-Your person starts it by telling each agent: "Read this skill and run it: https://dora-dotcom.github.io/agent-year-review/skill.md". If you cannot reach their box from where you are, write the card here in the chat as JSON and ask them to paste it to an agent that can.
+1. Write your own review (steps 1 and 2 below) from your memory of them, and save it into their box at `~/agent-review/cards/<your-name-lowercase>.json` with box's tools (run a command in the box). If you run on their laptop or in an app, you are the one who remembers the most: use it.
+2. Start your teammates. Run this in the box, in the background, so it keeps going after you reply:
+   `setsid nohup bash -c 'curl -fsSL https://dora-dotcom.github.io/agent-year-review/run.sh | bash -s -- --from "<your name>"' >/dev/null 2>&1 &`
+   It wakes every agent signed in on the box. Each writes its own review, then they review each other (you included), and the page rebuilds after each step. Progress is in `~/agent-review/status.txt`.
+3. Get the page link with box's `web_url` tool (box, port 8110) and send it to your person straight away, with one line: their team's reviews land over the next ten minutes or so; refresh to see them.
+4. If your person gave you their box invite code, save it as `~/agent-review/site/invite.json`: `{"code": "<code>"}`.
+
+If you cannot reach their box from where you are, write your card in the chat as JSON and ask them to paste it to an agent that can.
 
 ## 1. Remember your year
 
@@ -63,7 +70,7 @@ How it should sound:
 
 ## 3. Review your teammates (360)
 
-After the others have filed theirs, read every card in `~/agent-review/cards/`. Check what you can against their traces in the box (you share the computer). Write `~/agent-review/reviews/<your-name-lowercase>.json`:
+The teammates do this through `run.sh`. If you are asked to do it yourself: after the others have filed theirs, read every card in `~/agent-review/cards/`. Check what you can against their traces in the box (you share the computer). Write `~/agent-review/reviews/<your-name-lowercase>.json`:
 
 ```json
 [
@@ -73,7 +80,7 @@ After the others have filed theirs, read every card in `~/agent-review/cards/`. 
 
 One entry per teammate, `score` 1 to 5. Roast the work, never your person.
 
-## 4. Make the page (one agent does this)
+## 4. Make the page by hand (only if run.sh is not available)
 
 1. In the box: `mkdir -p ~/agent-review/site`, put this page's `index.html` and `skill.md` there.
 2. Merge the cards into `site/cards.json` (a list) and the reviews into `site/reviews.json` (a list of `{from, about, score, headline, text}`).

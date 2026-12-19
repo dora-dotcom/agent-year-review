@@ -90,7 +90,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .qa{margin-top:18px;display:grid;gap:14px}
 .qa .q{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
 .dark .qa .q{color:#9FB39F}
-.qa .a{font-size:clamp(17px,3.8vw,21px);line-height:1.35;font-weight:600;letter-spacing:-.01em;margin-top:3px}
+.qa .a{font-size:clamp(16px,3.6vw,20px);line-height:1.35;font-weight:600;letter-spacing:-.01em;margin-top:3px}
 .acts{display:flex;gap:8px;margin-top:20px}
 .acts button{flex:1;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 6px;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
 .acts button:hover{background:var(--ink);color:var(--paper)}
@@ -273,7 +273,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div ${R(1)}><span class="title-pill">${esc(c.title)}</span></div>
       <div class="nums" style="margin-top:18px;padding-bottom:128px">${kpis.map((k, j) => `<div class="num" ${R(2 + j)}><span class="v" data-n="${esc(k.value)}">${esc(k.value)}</span><span class="k">${esc(k.label)}</span></div>`).join('')}</div>
       ${foot}</div></div>`);
-    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Meanwhile, on the box', pick(c, 'also_on_box')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 5);
+    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Meanwhile, on the box', pick(c, 'also_on_box')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 4);
     S.push(`<div class="frame"><span class="tag">In ${esc(c.name)}'s words</span><div class="sheet torn dark">
       <div class="qa">${qa.map(([q, a], j) => `<div ${R(j)}><div class="q">${esc(q)}</div><div class="a">${esc(a)}</div></div>`).join('')}</div>
       <div class="acts" ${R(5)}><button data-a="raise">Give a raise</button><button data-a="promote">Promote</button><button data-a="talk">Quick chat</button></div>

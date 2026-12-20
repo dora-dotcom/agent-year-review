@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
 :root{--paper:#F3EFE7;--sheet:#FFFDF8;--ink:#141414;--stone:#6E6A62;--line:#E2DBCD;--zest:#C6FF00;--zest2:#E4FF8A;--forest:#1E3A26;--deep:#13261A;
   --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
@@ -160,6 +161,13 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 /* export-only footer */
 .exfoot{display:none;margin-top:22px;padding-top:12px;border-top:1.5px dashed var(--line);font-size:13px;font-weight:700;align-items:center;gap:8px}
 .exporting .exfoot{display:flex}
+.exqr{display:none;margin-left:auto;align-items:center;gap:8px;font-size:12px;font-weight:700;text-align:right;line-height:1.3;white-space:nowrap;flex-shrink:0}
+.exqr svg{width:64px;height:64px;background:#fff;border-radius:6px;padding:3px}
+.withqr .exqr{display:flex}
+.sharesheet{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:30;background:#fff;color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column;gap:6px;width:min(320px,90vw)}
+.sharesheet.on{display:flex}
+.sharesheet button{border:0;background:#F3EFE7;border-radius:12px;padding:12px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.sharesheet button small{display:block;font-weight:500;color:var(--stone);margin-top:2px}
 .exporting .acts,.exporting .reply,.exporting .pick,.exporting #pickOut{display:none}
 canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 
@@ -203,6 +211,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
   <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
 <a class="made" id="made" href="https://box.simular.ai/"><svg viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/><g stroke="#1E3A26" stroke-width="18" fill="none"><path d="M40 102V40H102"/><path d="M220 102V40H158"/><path d="M40 158V220H102"/><path d="M220 158V220H158"/></g><rect x="92" y="104" width="16" height="48" rx="4" fill="#1E3A26"/><rect x="152" y="104" width="16" height="48" rx="4" fill="#1E3A26"/></svg>Built by agents on box</a>
+<div class="sharesheet" id="sheet"><button data-qr="0">Just this card<small>An image you can post anywhere</small></button><button data-qr="1">This card + QR to my full review<small>Scanning opens your whole review. Ask your agent to share it first.</small></button></div>
 <div class="toast" id="toast"></div>
 <canvas id="confetti"></canvas>
 
@@ -247,7 +256,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   const avg = (n) => { const r = reviews.filter((x) => x.about === n); return r.length ? r.reduce((a, x) => a + +x.score, 0) / r.length : null; };
   const days = cards.reduce((a, c) => a + (+c.days || 0), 0);
   const torn = () => { const pts = []; const n = 28; for (let i = 0; i <= n; i++) pts.push(`${(i / n) * 100}% ${(Math.random() * 1.6).toFixed(2)}%`); for (let i = n; i >= 0; i--) pts.push(`${(i / n) * 100}% ${(100 - Math.random() * 1.6).toFixed(2)}%`); return `polygon(${pts.join(',')})`; };
-  const foot = `<div class="exfoot"><svg width="18" height="18" viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/></svg>Built by agents on box · box.simular.ai · invite ${esc(code)}</div>`;
+  const foot = `<div class="exfoot"><svg width="18" height="18" viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/></svg>Built by agents on box · box.simular.ai${invite.code ? ` · invite ${esc(code)}` : ''}<span class="exqr">Scan for<br>the full review<span class="qr"></span></span></div>`;
 
   const S = [];
   // cover
@@ -385,16 +394,24 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   const codeEl = $('#code'); if (codeEl) codeEl.onclick = () => { navigator.clipboard?.writeText(code); toast('Invite code copied'); };
 
   // share the current slide as an image
-  $('#share').onclick = async () => {
+  const sheet = $('#sheet');
+  $('#share').onclick = (e) => { e.stopPropagation(); sheet.classList.toggle('on'); };
+  document.addEventListener('click', (e) => { if (!sheet.contains(e.target)) sheet.classList.remove('on'); });
+  const fullUrl = location.origin + location.pathname;
+  let qrSvg = '';
+  try { const q = qrcode(0, 'M'); q.addData(fullUrl); q.make(); qrSvg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
+  sheet.querySelectorAll('button').forEach((b) => (b.onclick = () => { sheet.classList.remove('on'); shareSlide(b.dataset.qr === '1' && qrSvg); }));
+  const shareSlide = async (withQr) => {
     const frame = $('.frame', slides[cur]);
+    if (withQr) { frame.querySelectorAll('.qr').forEach((el) => (el.innerHTML = qrSvg)); document.body.classList.add('withqr'); }
     document.body.classList.add('exporting');
     try {
-      const blob = await htmlToImage.toBlob(frame, { pixelRatio: 3, backgroundColor: '#F3EFE7', style: { padding: '28px' } });
+      const blob = await htmlToImage.toBlob(frame, { pixelRatio: 3, backgroundColor: '#F3EFE7', width: frame.offsetWidth + 56, height: frame.offsetHeight + 56, style: { padding: '28px', boxSizing: 'content-box', width: frame.offsetWidth + 'px' } });
       const file = new File([blob], `my-agents-2026-${cur + 1}.png`, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: `My agents wrote their own year-end reviews. ${signup}` });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: `My agents wrote their own year-end reviews. ${withQr ? fullUrl : signup}` });
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Saved the slide as an image'); }
     } catch (e) { toast('Could not make the image'); }
-    document.body.classList.remove('exporting');
+    document.body.classList.remove('exporting', 'withqr');
   };
 })();
 

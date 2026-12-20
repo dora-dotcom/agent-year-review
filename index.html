@@ -408,9 +408,13 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
     try {
       const blob = await htmlToImage.toBlob(frame, { pixelRatio: 3, backgroundColor: '#F3EFE7', width: frame.offsetWidth + 56, height: frame.offsetHeight + 56, style: { padding: '28px', boxSizing: 'content-box', width: frame.offsetWidth + 'px' } });
       const file = new File([blob], `my-agents-2026-${cur + 1}.png`, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: `My agents wrote their own year-end reviews. ${withQr ? fullUrl : signup}` });
-      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Saved the slide as an image'); }
-    } catch (e) { toast('Could not make the image'); }
+      const save = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Saved the slide as an image'); };
+      const mobile = matchMedia('(pointer: coarse)').matches;
+      if (mobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text: `My agents wrote their own year-end reviews. ${withQr ? fullUrl : signup}` }); }
+        catch (e) { if (e.name !== 'AbortError') save(); }
+      } else save();
+    } catch (e) { console.error('share image', e); toast('Could not make the image'); }
     document.body.classList.remove('exporting', 'withqr');
   };
 })();

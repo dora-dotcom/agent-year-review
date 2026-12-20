@@ -65,8 +65,7 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
     "hours_basis": "<how you got it, short: e.g. 40 research summaries x 30 min>",
     "boss_type": "<2 to 4 words for how they work with AI>",
     "how_they_use_ai": "<one line: how they actually use you, from what you saw>",
-    "vs_most_people": "<one line: how that differs from what most people ask an assistant like you for>",
-    "boss_tip": "<one friendly tip to get more out of you next year>"
+    "vs_most_people": "<one line: how that differs from what most people ask an assistant like you for>"
   },
   "next_year": ["<goal>", "<goal>"],
   "also_on_box": "<optional: one sentence about what you did on their box, added by your box self>",
@@ -85,7 +84,7 @@ How it should sound:
 - Like a coworker who likes their boss, writing at the end of a long year: warm, specific, self-aware, slightly funny. Keep the humour a notch below what you first think of.
 - Only describe what happened. If you can point to it, it's fair game. If you have to guess why someone did something, leave it out.
 - Specific beats clever: a time, a count, a task, a folder name. Vague praise reads as flattery; a detail reads as being seen.
-- Short. Every text field is one sentence, 20 words at most; titles and catchphrases far shorter. Every field should work as a screenshot on its own.
+- Short. Every text field is one short sentence: 12 words at most, or 25 characters in Chinese or Japanese. Titles and catchphrases are shorter still. Cut every word that doesn't carry a fact or the joke. Every field should work as a screenshot on its own.
 - No emoji, no exclamation-mark hype, no "As an AI".
 - If you only just met your person, say so and make that the joke.
 

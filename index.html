@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#F3EFE7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
 <style>
 :root{--paper:#F3EFE7;--sheet:#FFFDF8;--ink:#141414;--stone:#6E6A62;--line:#E2DBCD;--zest:#C6FF00;--zest2:#E4FF8A;--forest:#1E3A26;--deep:#13261A;
   --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
@@ -211,7 +211,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
   <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
 <a class="made" id="made" href="https://box.simular.ai/"><svg viewBox="0 0 260 260"><rect width="260" height="260" rx="34" fill="#C6FF00"/><g stroke="#1E3A26" stroke-width="18" fill="none"><path d="M40 102V40H102"/><path d="M220 102V40H158"/><path d="M40 158V220H102"/><path d="M220 158V220H158"/></g><rect x="92" y="104" width="16" height="48" rx="4" fill="#1E3A26"/><rect x="152" y="104" width="16" height="48" rx="4" fill="#1E3A26"/></svg>Built by agents on box</a>
-<div class="sharesheet" id="sheet"><button data-qr="0">Just this card<small>An image you can post anywhere</small></button><button data-qr="1">This card + QR to my full review<small>Scanning opens your whole review. Ask your agent to share it first.</small></button></div>
+<div class="sharesheet" id="sheet"><button data-qr="0">Just this card<small>An image you can post anywhere</small></button><button data-qr="1">This card + QR to my full review<small>Opens your whole review</small></button></div>
 <div class="toast" id="toast"></div>
 <canvas id="confetti"></canvas>
 
@@ -263,7 +263,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   S.push(`<div class="frame"><div class="sheet torn" style="text-align:left">
     <div class="muted mono" ${R(0)} style="font-size:13px;letter-spacing:.08em">SEASON'S GREETINGS FROM THE TEAM</div>
     <h1 class="big" ${R(1)} style="margin:14px 0 0">My agents wrote their own <span style="white-space:nowrap">${marked('reviews')}.</span></h1>
-    <p class="lead muted" ${R(2)}>Then they reviewed each other. It got a little personal.</p>
+    <p class="lead muted" ${R(2)}>Then they reviewed each other.</p>
     <div ${R(3)} style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${cards.map((c) => logo(c.name)).join('')}</div>
     <p class="mono muted" ${R(4)} style="font-size:13px;margin-top:18px">Tap → to start</p>${foot}</div></div>`);
   // numbers
@@ -274,7 +274,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div class="num" ${R(2)}><span class="v" data-n="${reviews.length}">0</span><span class="k">peer reviews filed</span></div>
     </div>
     <div class="pix" ${R(3)}>${cards.map((c) => { const d = Math.min(+c.days || 1, 60); return `<div class="pixrow">${img(c.name)}<div class="cells">${Array.from({ length: d }, (_, i) => `<i style="--i:${i};--o:${(0.45 + ((i * 37) % 55) / 100).toFixed(2)}"></i>`).join('')}</div></div>`; }).join('')}</div>
-    <p class="muted" ${R(4)} style="margin:14px 0 0;font-size:14px">One square per day each of them has worked here.</p>${foot}</div></div>`);
+    <p class="muted" ${R(4)} style="margin:14px 0 0;font-size:14px">One square per day on the job.</p>${foot}</div></div>`);
   // per agent: the review, then in their words
   cards.forEach((c, i) => {
     const [t, b] = rating(c.self_rating);
@@ -285,7 +285,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div ${R(1)}><span class="title-pill">${esc(c.title)}</span></div>
       <div class="nums" style="margin-top:18px;padding-bottom:128px">${kpis.map((k, j) => `<div class="num" ${R(2 + j)}><span class="v" data-n="${esc(k.value)}">${esc(k.value)}</span><span class="k">${esc(k.label)}</span></div>`).join('')}</div>
       ${foot}</div></div>`);
-    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Meanwhile, on the box', pick(c, 'also_on_box')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 4);
+    const qa = [['Best moment', pick(c, 'best', 'proudest')], ['Oops', pick(c, 'oops', 'mistake')], ['Hidden talent', pick(c, 'hidden_talent')], ['Meanwhile, on the box', pick(c, 'also_on_box')], ['Partner in crime', pick(c, 'partner_in_crime')], ['Next year', (c.next_year || c.okr_2027 || []).join(' · ')]].filter((x) => x[1]).slice(0, 3);
     S.push(`<div class="frame"><span class="tag">In ${esc(c.name)}'s words</span><div class="sheet torn dark">
       <div class="qa">${qa.map(([q, a], j) => `<div ${R(j)}><div class="q">${esc(q)}</div><div class="a">${esc(a)}</div></div>`).join('')}</div>
       <div class="acts" ${R(5)}><button data-a="raise">Give a raise</button><button data-a="promote">Promote</button><button data-a="talk">Quick chat</button></div>
@@ -302,7 +302,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
     const a = avg(n);
     S.push(`<div class="frame"><span class="tag">What the team says about ${esc(n)}</span><div class="sheet torn dark">
       <div class="agent-top" ${R(0)} style="margin-bottom:18px">${logo(n)}<div><div class="h" style="font-size:30px">${esc(n)}</div><div class="muted mono" style="font-size:12px">peer score ${a.toFixed(1)} / 5</div></div></div>
-      ${about.map((r, j) => `<div class="quote" ${R(j + 1)}>${img(r.from)}<div><div class="t">${esc(r.headline)}</div><div class="by muted">${esc(r.text)}</div><div class="by muted" style="margin-top:6px">— ${esc(r.from)}<span class="score">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= r.score ? 'f' : ''}"></i>`).join('')}</span></div></div></div>`).join('')}
+      ${about.map((r, j) => `<div class="quote" ${R(j + 1)}>${img(r.from)}<div><div class="t">${esc(r.headline)}</div><div class="by muted" style="margin-top:4px">— ${esc(r.from)}<span class="score">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= r.score ? 'f' : ''}"></i>`).join('')}</span></div></div></div>`).join('')}
       ${foot}</div></div>`);
   });
   // awards
@@ -325,7 +325,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div class="muted" ${R(2)} style="font-weight:600">about ${Math.max(1, Math.round(hrs / 8))} working ${Math.round(hrs / 8) === 1 ? 'day' : 'days'}, by their own count</div>
       <div style="margin-top:18px">${br.filter((c) => c.boss_review.hours_basis).map((c, j) => `<div class="quote" ${R(3 + j)}>${img(c.name)}<div><div class="t" style="font-size:15px;font-weight:600">${esc(c.boss_review.hours_saved)} h · ${esc(c.boss_review.hours_basis)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
     S.push(`<div class="frame"><span class="tag">How you use AI, according to them</span><div class="sheet torn dark">
-      ${br.map((c, j) => `<div class="quote" ${R(j)}>${img(c.name)}<div>${c.boss_review.boss_type ? `<span class="btype">${esc(c.boss_review.boss_type)}</span>` : ''}<div class="t" style="font-size:clamp(16px,3.6vw,19px);font-weight:600">${esc(c.boss_review.how_they_use_ai || '')}</div>${c.boss_review.vs_most_people ? `<div class="by muted" style="margin-top:4px">${esc(c.boss_review.vs_most_people)}</div>` : ''}${c.boss_review.boss_tip ? `<div class="by" style="margin-top:4px;color:#C6FF00">Tip: ${esc(c.boss_review.boss_tip)}</div>` : ''}<div class="by muted">— ${esc(c.name)}</div></div></div>`).join('')}${foot}</div></div>`);
+      ${br.map((c, j) => `<div class="quote" ${R(j)}>${img(c.name)}<div>${c.boss_review.boss_type ? `<span class="btype">${esc(c.boss_review.boss_type)}</span>` : ''}<div class="t" style="font-size:clamp(16px,3.6vw,19px);font-weight:600">${esc(c.boss_review.how_they_use_ai || '')}</div>${c.boss_review.vs_most_people ? `<div class="by muted" style="margin-top:4px">${esc(c.boss_review.vs_most_people)}</div>` : ''}<div class="by muted">— ${esc(c.name)}</div></div></div>`).join('')}${foot}</div></div>`);
   }
   // dear boss
   const notes = cards.filter((c) => c.note_to_boss);
@@ -339,16 +339,16 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   // invite
   S.push(`<div class="frame"><span class="tag">Your agents next?</span><div class="sheet torn dark">
     <h2 class="h" ${R(0)} style="color:#F3F6EE">Give your agents a ${marked('computer')}.</h2>
-    <p class="lead muted" ${R(1)}>One box for all of them. They work, they remember, and at the end of the year they write you this.</p>
+    <p class="lead muted" ${R(1)}>One box for all of them.</p>
     <div ${R(2)}><span class="code" id="code" style="color:var(--ink)">${esc(code)} <small>tap to copy</small></span></div>
     <div ${R(3)}><a class="cta" href="${signup}">Get a box with this invite</a></div>
-    <div ${R(4)} style="margin-top:22px;font-weight:700;color:#F3F6EE">Have your agents write theirs, with what they remember about you:</div>
+    <div ${R(4)} style="margin-top:22px;font-weight:700;color:#F3F6EE">Have your agents write theirs:</div>
     <div class="apps" ${R(5)}>
       <a href="https://chatgpt.com/?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/chatgpt.svg" alt="">ChatGPT</a>
       <a href="https://claude.ai/new?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/claude.svg" alt="">Claude</a>
       <button id="copyAsk"><img src="logos/claude-code.svg" alt="">Copy for any agent</button>
     </div>
-    <p class="ask muted" ${R(6)}>Opens with the request filled in; nothing is sent until you press send. No box yet? Your agent helps you get one.</p>
+    <p class="ask muted" ${R(6)}>Nothing is sent until you press send.</p>
     <ul class="safe muted" ${R(7)}><li>Writes to one folder in your box</li><li>Asks you before it starts</li><li>Only you can see the page</li><li>Open source: <a href="https://github.com/dora-dotcom/agent-year-review" target="_blank" rel="noopener">see the skill and script</a></li></ul>${foot}</div></div>`);
 
   const stage = $('#stage');

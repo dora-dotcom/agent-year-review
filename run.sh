@@ -41,7 +41,11 @@ if not os.path.exists(f'{d}/site/invite.json'): json.dump({'code': 'YOUR-CODE'},
 EOF
 }
 
-serve() { pgrep -f "http.server 8110" >/dev/null || (cd site && setsid nohup python3 -m http.server 8110 >/dev/null 2>&1 &); }
+serve() {
+  pgrep -f "http.server 8110" >/dev/null || (cd site && setsid nohup python3 -m http.server 8110 >/dev/null 2>&1 &)
+  mkdir -p ~/.config/autostart  # start the page again whenever the box restarts
+  printf '[Desktop Entry]\nType=Application\nName=Agent review page\nExec=sh -c "cd %s/site && exec python3 -m http.server 8110"\nNoDisplay=true\n' "$DIR" > ~/.config/autostart/agent-review-site.desktop
+}
 
 # who is signed in on this box
 AGENTS=()

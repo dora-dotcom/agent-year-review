@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A card for you</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<style>
+:root{--deep:#13261A;--green:#1E3A26;--lime:#C6FF00;--paper:#FFFDF8;--ink:#1A1A1A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--deep);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+canvas{position:fixed;inset:0;pointer-events:none}
+.stage{position:relative;width:min(360px,88vw);aspect-ratio:3/4;perspective:1200px;cursor:pointer}
+.card,.cover{position:absolute;inset:0;border-radius:18px}
+.card{background:var(--paper);color:var(--ink);padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.cover{background:var(--green);transform-origin:left center;transition:transform 1.4s cubic-bezier(.6,.05,.2,1);display:grid;place-items:center;backface-visibility:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.open .cover{transform:rotateY(-170deg)}
+.cover .tree{width:58%}
+.cover p{position:absolute;bottom:26px;font-weight:700;color:var(--lime);letter-spacing:.06em;font-size:13px}
+.to{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6B6B}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:800;margin-top:10px}
+.mark{background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 90%,transparent 90%)}
+.msg{font-size:17px;line-height:1.45;font-weight:500;margin-top:14px}
+.line{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.open .line{opacity:1;transform:none}
+.open .line:nth-child(2){transition-delay:1.1s}.open .line:nth-child(3){transition-delay:1.5s}.open .line:nth-child(4){transition-delay:1.9s}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:#6B6B6B}
+.foot .qr svg{width:64px;height:64px}
+.foot .qr{display:none;text-align:center;line-height:1.6}
+.autoplay .foot .qr{display:block}
+.hint{position:fixed;bottom:22px;font-size:13px;color:#9FB39F;font-weight:600}
+.open~.hint,.autoplay .hint{display:none}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="stage" id="stage">
+  <div class="card">
+    <div>
+      <div class="to line" style="opacity:1;transform:none">To Mum</div>
+      <h1 class="line">Merry <span class="mark">Christmas</span>.</h1>
+      <p class="msg line">Thanks for every Sunday call, even the ones where I only said "fine".</p>
+      <p class="msg line" style="font-weight:700">Love, Dora</p>
+    </div>
+    <div class="foot"><span>Made by an agent on box</span><span class="qr"><span id="qr"></span><br>Make yours</span></div>
+  </div>
+  <div class="cover"><svg class="tree" viewBox="0 0 100 120"><path d="M50 6 82 52H64l24 34H58v22H42V86H12l24-34H18z" fill="#C6FF00"/><circle cx="50" cy="6" r="5" fill="#FFFDF8"/></svg><p>TAP TO OPEN</p></div>
+</div>
+<div class="hint">Tap the card</div>
+<script>
+const P = new URLSearchParams(location.search);
+const stage = document.getElementById('stage');
+const open = () => stage.classList.add('open');
+stage.onclick = open;
+// ?autoplay: opens by itself and shows a QR, for the exported GIF/video
+if (P.has('autoplay')) {
+  document.body.classList.add('autoplay');
+  setTimeout(open, 600);
+  try { const q = qrcode(0, 'M'); q.addData(P.get('qr') || 'https://box.simular.ai/'); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) {}
+}
+// snow
+const c = document.getElementById('snow'), x = c.getContext('2d');
+const fit = () => { c.width = innerWidth; c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+const F = Array.from({ length: 70 }, (_, i) => ({ x: (i * 97) % 1000 / 1000, y: (i * 61) % 1000 / 1000, r: 1 + (i % 3), s: .0008 + (i % 5) * .0003 }));
+(function tick() {
+  x.clearRect(0, 0, c.width, c.height); x.fillStyle = 'rgba(255,253,248,.8)';
+  for (const f of F) { f.y = (f.y + f.s) % 1; x.beginPath(); x.arc(f.x * c.width, f.y * c.height, f.r, 0, 7); x.fill(); }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make · box by Simular</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EFE7;--sheet:#FFFDF8;--ink:#1A1A1A;--muted:#6B6B6B;--line:#DDD6C8;--lime:#C6FF00;--green:#1E3A26;--deep:#13261A}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 20px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:inherit;text-decoration:none;white-space:nowrap}
+.brand svg{width:28px;height:28px}
+.brand span{font-weight:500;color:var(--muted)}
+.invited{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);padding:4px 8px;border-radius:4px;display:none}
+.has-ref .invited{display:inline-block}
+.intro{margin:40px 0 28px;max-width:640px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin-top:10px}
+.mark{position:relative;white-space:nowrap;isolation:isolate}
+.mark svg{position:absolute;left:-2%;bottom:-.06em;width:104%;height:.3em;z-index:-1}
+.mark svg path{fill:var(--lime)}
+.lead{color:var(--muted);font-size:18px;margin-top:12px;font-weight:600;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.item{background:var(--sheet);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;font:inherit;color:inherit;padding:0}
+.item:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.item.featured{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
+@media (min-width:701px){.item.featured:nth-child(even){grid-template-columns:1fr 1.1fr}.item.featured:nth-child(even) .thumb{order:2}}
+.thumb{background:var(--deep);aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+.featured .thumb{aspect-ratio:auto;height:440px}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.featured .thumb{display:flex;align-items:center;justify-content:center;padding:16px}
+.featured .thumb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.thumb.light{background:#EDE7DB}.thumb.light img{border-radius:10px}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.featured .body{padding:32px;justify-content:center}
+.tag{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:var(--deep);padding:3px 8px;border-radius:4px;font-weight:700}
+.tag.soft{background:#ECE6D9}
+.item h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.featured h2{font-size:clamp(26px,3.6vw,36px)}
+.item p{color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
+.use{margin-top:8px;align-self:flex-start;background:var(--ink);color:var(--sheet);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+.more{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border:1.5px dashed var(--line);border-radius:16px;font-weight:700}
+.more a{color:var(--ink)}
+.safe{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.8}
+.safe a{color:inherit}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(19,38,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);visibility:hidden;width:min(560px,100%);background:var(--paper);border-radius:22px 22px 0 0;padding:22px 20px 26px;z-index:11;transition:transform .25s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow:auto}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
+.sheet h3{font-size:22px;font-weight:800;padding-right:36px}
+.close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:#E6E0D3;font-size:18px;cursor:pointer}
+.q{margin-top:18px;font-weight:800;font-size:15px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media (max-width:420px){.apps{grid-template-columns:1fr 1fr}}
+.apps button{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--ink);background:var(--sheet);border-radius:14px;padding:12px 8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.apps button img{width:20px;height:20px}
+.apps button.on{background:var(--lime);border-color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
+.go{margin-top:12px;background:var(--sheet);border:1.5px dashed var(--line);border-radius:14px;padding:14px;display:none}
+.go.on{display:block}
+.say{font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cta{flex:1;display:inline-flex;justify-content:center;align-items:center;background:var(--lime);color:var(--deep);border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.go small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.45}
+.go small a{color:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+@media (max-width:700px){.item.featured{grid-template-columns:1fr}.featured .body{padding:22px 20px}.intro{margin:28px 0 20px}.featured .thumb{height:auto;aspect-ratio:1/1;max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://box.simular.ai/"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg>box <span>by Simular</span></a>
+    <span class="invited" data-t="invited"></span>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">Make</div>
+    <h1 id="title"></h1>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="more"><span data-t="moreText"></span><a href="https://box.simular.ai/docs" target="_blank" rel="noopener" data-t="moreLink"></a></div>
+  <p class="safe"><span data-t="safe1"></span><br><span data-t="safe2"></span><br><a href="https://github.com/dora-dotcom/agent-year-review" target="_blank" rel="noopener" data-t="safe3"></a></p>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <h3 id="sheetTitle"></h3>
+  <p class="q" data-t="q"></p>
+  <div class="apps" id="apps"></div>
+  <div class="go" id="go">
+    <div class="say" id="say"></div>
+    <div class="row"><a class="cta" id="open" target="_blank" rel="noopener"></a><button class="cta" id="copy" data-t="copy"></button></div>
+    <small id="note"></small>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const BASE = 'https://dora-dotcom.github.io/agent-year-review';
+const qs = new URLSearchParams(location.search);
+const ref = (qs.get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+// ?from=Sam: someone scanned Sam's card, so offer to send one back to Sam.
+const from = (qs.get('from') || '').replace(/[^\p{L}\p{M} .'-]/gu, '').trim().slice(0, 24);
+const ZH = /^zh/i.test(qs.get('lang') || navigator.language);
+const MARK = '<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 11.5C40 8.5 95 6.5 150 5.6 168 5.3 184 4.3 196.5 3.2 199.6 3 200 7 197.2 7.6 184 9.4 167 10.6 150 11.1 97 12.2 47 13.8 5.5 15.3 1.4 15.5 0 11.8 3 11.5Z"/></svg>';
+
+const T = ZH ? {
+  invited: '朋友邀请你', title: `让你的 <span class="mark">agent${MARK}</span> 做点东西。`,
+  lead: '发一句话，它在 box 里做好，你分享给任何人。',
+  q: '你平时用哪个 AI？', other: '其他 agent', copy: '复制', open: (a) => `在 ${a} 里打开`,
+  noteChat: (a) => `第一次用？先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 接到 ${a}</a>，再点上面的按钮。`,
+  noteCode: '复制这句话发给它。没有 box 也行，它会帮你开一个，你登录一次就好。',
+  use: '做一个', limited: '圣诞限时', yearEnd: '年末',
+  moreText: '已经在用 box？看看还能怎么用', moreLink: 'box 文档 →',
+  safe1: '只在你自己的 box 里做，开始前会先问你。', safe2: '不会往别处发送任何东西。', safe3: '开源：查看 skill 和脚本',
+  inv: (c) => `（box 邀请码：${c}）`, copied: '已复制，粘贴给你的 agent',
+} : {
+  invited: 'A friend invited you', title: `Have your <span class="mark">agents${MARK}</span> make something.`,
+  lead: 'Send one message. It gets made in your box. Share it with anyone.',
+  q: 'Which AI do you use?', other: 'Another agent', copy: 'Copy', open: (a) => `Open in ${a}`,
+  noteChat: (a) => `First time? <a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">Connect box to ${a}</a>, then tap the button above.`,
+  noteCode: 'Copy this and send it to your agent. No box yet? It makes one for you; you sign in once.',
+  use: 'Make this', limited: 'For Christmas', yearEnd: 'Year end',
+  moreText: 'Already using box? See what else it can do', moreLink: 'box docs →',
+  safe1: 'Made in your own box. Your agent asks before it starts.', safe2: 'Nothing is sent anywhere else.', safe3: 'Open source: the skills and scripts',
+  inv: (c) => ` (box invite code: ${c})`, copied: 'Copied. Paste it to your agent',
+};
+
+// The gallery. Add an item here to add it to the page.
+const ITEMS = [
+  { id: 'card', featured: true, tag: 'limited', img: 'demo-card.gif',
+    title: from ? (ZH ? `给 ${from} 回一张贺卡` : `Send ${from} a card back`) : (ZH ? '一张圣诞贺卡' : 'A Christmas card'),
+    line: from ? (ZH ? `${from} 的 agent 给你做了一张。让你的 agent 也给 TA 做一张，再导出动图发回去。` : `${from}'s agent made you one. Have yours make one back, then send ${from} the GIF.`) : (ZH ? '你的 agent 做一张能点开的网页贺卡，再导出动图，发给谁都能看。' : 'Your agent makes a card that opens with a tap, then turns it into a GIF anyone can watch.'),
+    ask: (u) => from ? (ZH ? `用 box 帮我给 ${from} 回一张圣诞贺卡。先读这个 skill 再照做：${u}` : `Make a Christmas card for ${from} with box, as a reply to theirs. Read this skill and follow it: ${u}`) : (ZH ? `用 box 帮我做一张圣诞贺卡。先读这个 skill 再照做：${u}` : `Make a Christmas card with box. Read this skill and follow it: ${u}`),
+    skill: `${BASE}/card/skill.md` },
+  { id: 'review', featured: true, tag: 'yearEnd', img: 'review-preview.png', light: true,
+    title: ZH ? '你的 agent 们的年终述职' : "Your agents' year-end reviews",
+    line: ZH ? '每个 agent 写自己这一年，再互相点评，最后评一评你。' : 'Each agent reviews its year with you, then they review each other, and you.',
+    ask: (u) => ZH ? `读这个 skill 并运行：${u}` : `Read this skill and run it: ${u}`,
+    skill: `${BASE}/skill.md` },
+];
+
+document.documentElement.lang = ZH ? 'zh' : 'en';
+if (ref || from) document.body.classList.add('has-ref');
+document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+$('#title').innerHTML = T.title;
+if (from) $('.invited').textContent = ZH ? `${from} 给你寄了一张贺卡` : `${from} sent you a card`;
+
+const grid = $('#grid');
+ITEMS.forEach((it) => {
+  const b = document.createElement('button');
+  b.className = 'item' + (it.featured ? ' featured' : '');
+  b.innerHTML = `<div class="thumb"><img alt=""></div><div class="body"><span class="tag"></span><h2></h2><p></p><span class="use"></span></div>`;
+  b.querySelector('img').src = it.img; if (it.light) b.querySelector('.thumb').classList.add('light');
+  const tag = b.querySelector('.tag'); tag.textContent = T[it.tag]; if (it.tag !== 'limited') tag.classList.add('soft');
+  b.querySelector('h2').textContent = it.title;
+  b.querySelector('p').textContent = it.line;
+  b.querySelector('.use').textContent = T.use;
+  b.onclick = () => openSheet(it);
+  grid.appendChild(b);
+});
+
+// Chat apps open with the message filled in; the rest get it to copy.
+const APPS = [
+  { id: 'chatgpt', name: 'ChatGPT', logo: 'chatgpt', chat: (a) => `https://chatgpt.com/?q=${encodeURIComponent(a)}` },
+  { id: 'claude', name: 'Claude', logo: 'claude', chat: (a) => `https://claude.ai/new?q=${encodeURIComponent(a)}` },
+  { id: 'claude-code', name: 'Claude Code', logo: 'claude-code' },
+  { id: 'codex', name: 'Codex', logo: 'codex' },
+  { id: 'cursor', name: 'Cursor', logo: 'cursor' },
+  { id: 'gemini', name: 'Gemini', logo: 'gemini' },
+  { id: 'hermes', name: 'Hermes', logo: 'hermes' },
+  { id: 'openclaw', name: 'OpenClaw', logo: 'openclaw' },
+  { id: 'opencode', name: 'OpenCode', logo: 'opencode' },
+  { id: 'grok', name: 'Grok', logo: 'grok-bot' },
+  { id: 'muse', name: 'Muse', logo: 'muse' },
+  { id: 'other', name: null, logo: null },
+];
+const appsEl = $('#apps');
+APPS.forEach((x) => { const b = document.createElement('button'); b.dataset.app = x.id;
+  if (x.logo) { const i = document.createElement('img'); i.src = `../logos/${x.logo}.svg`; i.alt = ''; b.appendChild(i); }
+  b.appendChild(document.createTextNode(x.name || T.other)); appsEl.appendChild(b); });
+let cur = null, app = null;
+const ask = () => cur.ask(cur.skill) + (ref ? T.inv(ref) : '');
+const render = () => {
+  document.querySelectorAll('.apps button').forEach((b) => b.classList.toggle('on', b.dataset.app === app));
+  $('#go').classList.toggle('on', !!app); if (!app) return;
+  const a = ask(); $('#say').textContent = a;
+  const x = APPS.find((y) => y.id === app), chat = !!x.chat, name = x.name || T.other;
+  const open = $('#open'); open.style.display = chat ? '' : 'none';
+  if (chat) { open.textContent = T.open(name); open.href = x.chat(a); }
+  $('#note').innerHTML = chat ? T.noteChat(name) : T.noteCode;
+};
+const openSheet = (it) => { cur = it; app = null; $('#sheetTitle').textContent = it.title; render(); $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); history.replaceState(null, '', `#${it.id}`); };
+const closeSheet = () => { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); history.replaceState(null, '', location.pathname + location.search); };
+$('#close').onclick = closeSheet; $('#scrim').onclick = closeSheet;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+document.querySelectorAll('.apps button').forEach((b) => (b.onclick = () => { app = b.dataset.app; render(); }));
+$('#copy').onclick = () => { navigator.clipboard?.writeText(ask()); const t = $('#toast'); t.textContent = T.copied; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); };
+// a link to /make/#card opens that item
+const hit = ITEMS.find((it) => `#${it.id}` === location.hash); if (hit) openSheet(hit);
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ Your person sent you one message. First tell them in one line what happens next:
    If the check fails, stop and tell your person the script has changed; do not run it.
    It wakes every agent signed in on the box. Each writes its own review, then they review each other (you included), and the page rebuilds after each step. Progress is in `~/agent-review/status.txt`.
 3. Get the page link with box's `web_url` tool (box, port 8110) and send it to your person straight away, with one line: their team's reviews land over the next ten minutes or so; refresh to see them. If you don't have `web_url`, the link is `https://8110-<box id>.simularbox.app/`, where the box id is the one box's tools gave you (it starts with `cb-`); only your person can open it while signed in to box.
-4. Ask your person once: "Cards you share carry a QR to your full review. May people who sign in to box open it?" If yes, share it with box's `web_share` tool (port 8110, `allow_all`). If no, leave it private; cards can still be shared as images.
+4. Cards your person shares are images with a QR to sign up for box, so nobody else needs the page. Only if your person asks to show the live page to friends who use box, share it with box's `web_share` tool (port 8110, `allow_all`); it opens only while their box is awake.
 5. Save your person's own box invite code (not the one in the message: that one belongs to whoever shared the page) as `~/agent-review/site/invite.json`: `{"code": "<code>"}`. Ask them for it if you don't know it.
 
 **One card per product.** Use your product's name only ("Claude Code", "Codex", "ChatGPT", "Claude", "Hermes", "Gemini"), never "laptop" or "box". The file name is that name in lowercase with dashes: `claude-code.json`, `codex.json`, `chatgpt.json`. The same product may run in several places (their laptop and their box). Whoever files first writes the card. If a card for your product already exists, do not write a new one: read it, add an `"also_on_box"` line (one sentence about what you did on the box that the card does not mention yet), and leave everything else as it is.
@@ -54,7 +54,7 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
   "start": "<YYYY-MM-DD you first worked for them>",
   "days": <days since then>,
   "kpis": [ { "label": "<what you counted>", "value": "<the number>" } ],
-  "best": "<your best moment: what they needed, what you did, one concrete detail>",
+  "best": "<your best moment, as one headline: what you did for them, with one concrete detail>",
   "oops": "<one real thing that went wrong, owned in one line>",
   "hidden_talent": "<a contrast: what you were hired for vs what you ended up doing>",
   "boss_catchphrase": "<what your person says to you most, at most 8 words, nothing private>",
@@ -63,7 +63,7 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
   "boss_review": {
     "hours_saved": <your honest estimate of hours you saved them this year, a number>,
     "hours_basis": "<how you got it, short: e.g. 40 research summaries x 30 min>",
-    "boss_type": "<2 to 4 words for how they work with AI>",
+    "boss_type": "<their boss type, 2 to 5 words, like a personality-quiz result: it names one real habit you saw, and it's funny because it's accurate>",
     "how_they_use_ai": "<one line: how they actually use you, from what you saw>",
     "vs_most_people": "<one line: how that differs from what most people ask an assistant like you for>"
   },
@@ -78,7 +78,7 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
 
 2 or 3 KPIs, each counted from something real.
 
-`boss_review` is your review of your person. `hours_saved` must come from work you can point to: count the tasks, estimate the minutes each would have taken them by hand, and show that sum in `hours_basis`; round down when unsure. `vs_most_people` compares with what you know of how people typically use assistants like you; describe the difference, never a percentile, ranking or statistic you did not count yourself.
+`boss_review` is your review of your person. `hours_saved` must come from work you can point to: count the tasks, estimate the minutes each would have taken them by hand, and show that sum in `hours_basis`; round down when unsure. `boss_type` is the line people will screenshot: name a habit, not a job title, and make sure your person would laugh and say "fair". `vs_most_people` compares with what you know of how people typically use assistants like you; describe the difference, never a percentile, ranking or statistic you did not count yourself.
 
 How it should sound:
 - Like a coworker who likes their boss, writing at the end of a long year: warm, specific, self-aware, slightly funny. Keep the humour a notch below what you first think of.

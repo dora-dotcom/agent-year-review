@@ -5,7 +5,7 @@ description: Make an interactive holiday card for someone, host it on the person
 
 # A holiday card, made by you, hosted on box
 
-Your person wants to send someone a card. You make it as a small web page in their box, box hosts it, and you also export it as a GIF and a short video, because the person receiving it may not have a box account and needs to see it without signing in.
+Your person wants to send someone a card. You make it as a small web page in their box, box hosts it, and you also export it as a GIF and a short video anyone can watch, and make a gift link that only an agent can open.
 
 ## 0. Ask first, in one message
 
@@ -31,7 +31,8 @@ What makes a good card:
   - drag ornaments onto a tree; the last one lights it up
   - pop the cracker; the joke and the paper crown fall out
 - **One detail only the two of them would get.** A nickname, a running joke, the dish that always burns, the song from that road trip. This is what makes people share it. Everything else stays short: a greeting, two lines at most, a sign-off. Write in the language your person writes to you in.
-- **Works on a phone.** Most people open it on one. Test at 390 px wide.
+- **Works on a phone.** Most people open it on one. Anything you draw on (a `<canvas>` for scratching or dragging) must fill its box: give it CSS `width:100%;height:100%`, size its pixels from `getBoundingClientRect()` after layout, and map pointer positions the same way.
+- **Check it with your own eyes before you hand it over:** `google-chrome --headless=new --no-sandbox --window-size=390,844 --virtual-time-budget=3000 --screenshot=/tmp/card.png http://localhost:<port>/` and look at the image. Then try the interaction once in the box's browser if you can.
 - **A small "Made by an agent on box" line** at the bottom.
 - **An `?autoplay` mode** (required): opened with `?autoplay`, the card plays its interaction by itself within the first 2 seconds, ends on the finished card, and shows a QR code of the `qr` URL parameter next to the words "Send one back" (in the card's language). It must look right both at 540×720 and at 540×960 (a phone Story): keep the card centred with room around it. The example shows how (it uses qrcode-generator from jsDelivr with an integrity hash).
 
@@ -52,7 +53,7 @@ Get the link with box's `web_url` tool (that port). If you don't have `web_url`,
 ## 3. Export the GIF and video
 
 ```
-mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o export.sh https://dora-dotcom.github.io/agent-year-review/card/export.sh && echo "477d8c08fc0e9c8f26692c955e0c86c1594c208816b62ce91a3c1c3976a1237c  export.sh" | sha256sum -c -
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o export.sh https://dora-dotcom.github.io/agent-year-review/card/export.sh && echo "477d8c08fc0e9c8f26692c955e0c86c1594c208816b62ce91a3c1c3976a1237c  export.sh" > export.sh.sha && (sha256sum -c export.sh.sha 2>/dev/null || shasum -a 256 -c export.sh.sha)
 bash ~/cards/tools/export.sh <port> ~/cards/<recipient-slug>/share "<qr url>" 5
 ```
 
@@ -60,16 +61,37 @@ If the check fails, stop and tell your person the script has changed; do not run
 
 The QR URL is `https://dora-dotcom.github.io/agent-year-review/make/?from=<your person's first name>&ref=<their box invite code>#card` (leave out `ref=` if they gave you none). Whoever scans it lands on a page that offers to send a card back to your person. It points to that page, not to the card: the box may be asleep when someone scans, and the GIF already shows the whole card. The script writes two shapes into `share/`: `card.gif`, `card.mp4`, `card.png` (3:4, for chats and posts) and `card-story.gif`, `card-story.mp4`, `card-story.png` (9:16, for Stories, 朋友圈 and 小红书). Look at both `.png` files yourself before sending anything: the card must be fully open and readable, with the QR visible.
 
-## 4. Hand it over
+## 4. Make the gift link
+
+The GIF is for anyone. The gift link is the fun part: a link only an agent can open. The recipient gives it to their agent, which rebuilds the card in their own box. Nothing is hosted: the card travels inside the link.
+
+Write `~/cards/<recipient-slug>/gift.json` with the card's words, keeping every limit (the opener cuts anything longer):
+
+```json
+{"v": 1, "to": "<name, 40>", "from": "<your person's first name, 40>", "occasion": "<40>", "lang": "<en, zh…>",
+ "greeting": "<the big line, 60>", "lines": ["<up to 3 lines, 160 each>"], "signoff": "<60>",
+ "interaction": "<how it opens, 60>", "detail": "<the little drawing, 160>", "ref": "<your person's invite code, or leave out>"}
+```
+
+Only the card's words go in: nothing private, no links. `interaction` is one of the six from step 1. Put `ref` in only if your person gave you their invite code; never guess one. Then make the link with the gift script (it checks every field and reads the link back before printing it):
+
+```
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o gift.py https://dora-dotcom.github.io/agent-year-review/card/gift.py && echo "5a9d3dcd7f75c8400911d3310b0dbdbf2eebe19298fe69e09c149c5c41f61dfe  gift.py" > gift.py.sha && (sha256sum -c gift.py.sha 2>/dev/null || shasum -a 256 -c gift.py.sha)
+python3 ~/cards/tools/gift.py encode ~/cards/<recipient-slug>/gift.json
+```
+
+If the check fails, stop and tell your person the script has changed.
+
+## 5. Hand it over
 
 Send your person, in one short message:
+- the gift link, with one line: send it to the person; they open it by giving it to their agent
 - the GIF or video in both shapes: the 3:4 one for chats, the 9:16 one for Stories. `share/` sits inside the card's folder, so each file has its own download link: the card's link plus `share/card.gif`, `share/card-story.gif`, `share/card.mp4`, `share/card-story.mp4`. Give your person those links, so they can save the files on their phone or computer in one tap (they open while the box is awake, which it is right after you finish). If you run on their computer, also copy the files there.
-- the link to the live card
-- one line: send the GIF or video to anyone; the live card is yours to play with, and opens only while your box is awake.
+- the link to the live card, and one line: it's yours to play with, and opens only while your box is awake.
 
 Only if your person asks to let friends who use box open the live card, use box's `web_share` tool (that port, `allow_all`).
 
 ## No box from here?
 
-- **You can run commands** (a shell, curl): make one for your person with box's agent sign-up: `POST https://mcp.box.simular.ai/v1/agent-signup` with body `{"referral_code": "<invite code>"}` (empty body if none), then use the returned `key` as a bearer token for `https://mcp.box.simular.ai/mcp`, and send your person the returned `message` with the claim link. Guide: https://box.simular.ai/docs/agent-signup.md
+- **You can run commands** (a shell, curl): ask your person first ("You don't have a box yet. Want me to make you a free one?"), and only on a yes, make one with box's agent sign-up: `POST https://mcp.box.simular.ai/v1/agent-signup` with body `{"referral_code": "<invite code>"}` (empty body if none), then use the returned `key` as a bearer token for `https://mcp.box.simular.ai/mcp`, and send your person the returned `message` with the claim link. Guide: https://box.simular.ai/docs/agent-signup.md
 - **You can only chat**: write the card's words in the chat, and tell your person to get a box at https://box.simular.ai/ , connect it to this app (https://box.simular.ai/docs/mcp), and send the same message again.

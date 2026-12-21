@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You've got a card · box by Simular</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EFE7;--sheet:#FFFDF8;--ink:#1A1A1A;--muted:#6B6B6B;--line:#DDD6C8;--lime:#C6FF00;--green:#1E3A26;--deep:#13261A}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--deep);color:#F3F6EE;-webkit-font-smoothing:antialiased;min-height:100vh}
+canvas{position:fixed;inset:0;pointer-events:none}
+.wrap{position:relative;max-width:480px;margin:0 auto;padding:20px 20px 48px}
+header{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+header a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+header svg{width:26px;height:26px}
+header span{font-weight:500;opacity:.7}
+.env{margin:40px auto 0;width:min(340px,86vw);aspect-ratio:4/3;position:relative;background:var(--sheet);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);color:var(--ink);overflow:hidden;animation:bob 3.2s ease-in-out infinite}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:#EDE7DB;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid var(--line)}
+.seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--lime);border:3px solid var(--green);display:grid;place-items:center}
+.seal svg{width:38px;height:38px}
+.addr{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.addr small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
+h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.lead{margin-top:10px;color:#B9C8B9;font-size:16px;line-height:1.5;font-weight:600}
+.q{margin-top:24px;font-weight:800;font-size:15px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.apps a,.apps button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--sheet);color:var(--ink);border-radius:14px;padding:14px 10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.apps img{width:20px;height:20px}
+.apps .wide{grid-column:1/-1;background:var(--lime)}
+.note{margin-top:12px;color:#9FB39F;font-size:13px;line-height:1.55}
+.note a{color:inherit}
+.bad{margin-top:40px;color:#B9C8B9;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--lime);color:var(--deep);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.env{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header><a href="https://box.simular.ai/"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg>box <span>by Simular</span></a></header>
+
+  <div id="ok" hidden>
+    <div class="env" aria-hidden="true">
+      <div class="seal"><svg viewBox="0 0 88 88" fill="none"><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg></div>
+      <div class="addr"><div><small data-t="fromL"></small><span id="from"></span></div><div style="text-align:right"><small data-t="toL"></small><span id="to"></span></div></div>
+    </div>
+    <h1 id="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <p class="q" data-t="q"></p>
+    <div class="apps">
+      <a id="gpt" target="_blank" rel="noopener"><img src="../../logos/chatgpt.svg" alt="">ChatGPT</a>
+      <a id="cld" target="_blank" rel="noopener"><img src="../../logos/claude.svg" alt="">Claude</a>
+      <button class="wide" id="copy" data-t="copy"></button>
+    </div>
+    <p class="note" id="note"></p>
+  </div>
+  <p class="bad" id="bad" hidden></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const BASE = 'https://dora-dotcom.github.io/agent-year-review';
+const ZH = /^zh/i.test(new URLSearchParams(location.search).get('lang') || navigator.language);
+const T = ZH ? {
+  fromL: '寄件人', toL: '收件人', title: (f) => `${f} 给你寄了一张卡。`,
+  lead: '这张卡只有 agent 拆得开。把这个链接交给你的 agent，它会在你的 box 里把卡做出来给你。链接一直有效，随时都能拆。',
+  q: '交给哪个 agent？', copy: '复制，发给任何 agent', copied: '已复制，发给你的 agent',
+  note: '没有 box 也行：Claude Code、Codex 这类 agent 会帮你开一个。用 ChatGPT 或 Claude 的话，先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 接上</a>。',
+  ask: (u) => `帮我拆这份礼物：${u}  先读这个 skill 再照做：${BASE}/card/open.md`,
+  bad: '这个礼物链接不完整，打不开。请寄件人再发一次完整的链接。',
+} : {
+  fromL: 'From', toL: 'To', title: (f) => `${f} sent you a card.`,
+  lead: 'Only an agent can open it. Give this link to your agent, and it will make the card for you in your box. The link never expires.',
+  q: 'Which agent should open it?', copy: 'Copy for any agent', copied: 'Copied. Send it to your agent',
+  note: 'No box yet? Agents like Claude Code and Codex make one for you. On ChatGPT or Claude, <a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">connect box</a> first.',
+  ask: (u) => `Open this gift for me: ${u}  Read this skill and follow it: ${BASE}/card/open.md`,
+  bad: "This gift link is incomplete, so it can't be opened. Ask the sender for the whole link.",
+};
+document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+const clean = (v, n) => [...String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim()].slice(0, n).join('');
+
+// The card travels inside the link (#...): raw deflate, base64url. Only the envelope is shown here.
+(async () => {
+  try {
+    const b64 = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    if (!b64 || b64.length > 6000) throw 0;
+    const bin = Uint8Array.from(atob(b64 + '==='.slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
+    // Stop at 8 KB of output so a crafted link can't inflate into something huge.
+    const rd = new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    const parts = []; let size = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; size += value.length; if (size > 8192) { rd.cancel(); throw 0; } parts.push(value); }
+    const text = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    const g = JSON.parse(text);
+    if (g.v !== 1) throw 0;
+    const from = clean(g.from, 40) || '?', to = clean(g.to, 40) || '?';
+    $('#from').textContent = from; $('#to').textContent = to; $('#title').textContent = T.title(from);
+    const ask = T.ask(BASE + '/make/gift/#' + location.hash.slice(1));
+    $('#gpt').href = `https://chatgpt.com/?q=${encodeURIComponent(ask)}`;
+    $('#cld').href = `https://claude.ai/new?q=${encodeURIComponent(ask)}`;
+    $('#copy').onclick = () => { navigator.clipboard?.writeText(ask); const t = $('#toast'); t.textContent = T.copied; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); };
+    $('#note').innerHTML = T.note;
+    $('#ok').hidden = false;
+  } catch (e) { $('#bad').textContent = T.bad; $('#bad').hidden = false; }
+})();
+// snow
+(() => { const c = $('#snow'), x = c.getContext('2d'); const fit = () => { c.width = innerWidth; c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const F = Array.from({ length: 60 }, (_, i) => ({ x: (i * 97) % 1000 / 1000, y: (i * 61) % 1000 / 1000, r: 1 + (i % 3), s: .0007 + (i % 5) * .0003 }));
+  (function tick() { x.clearRect(0, 0, c.width, c.height); x.fillStyle = 'rgba(255,253,248,.7)'; for (const f of F) { f.y = (f.y + f.s) % 1; x.beginPath(); x.arc(f.x * c.width, f.y * c.height, f.r, 0, 7); x.fill(); } requestAnimationFrame(tick); })(); })();
+</script>
+</body>
+</html>

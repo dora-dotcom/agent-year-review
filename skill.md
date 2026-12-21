@@ -13,7 +13,7 @@ The reader is your person, and then the people they share the link with. Write s
 
 The message that brought you here may end with "(invite code: XXX)". That is your person's friend's box invite. Keep it.
 
-Check whether you can reach a box (box's tools, the `box` MCP server, or the `simular-box` / `npx @simular-ai/box` command).
+Check whether you can reach a box (box's tools, the `box` MCP server, or the `simular-box` / `npx @simular-ai/box` command). If the folder `/etc/cocoonbox` exists, you are already inside the box: run the commands here directly.
 
 - **You can reach a box:** go to section 0b.
 - **No box, and you can run commands** (a shell, curl): make one for your person. `POST https://mcp.box.simular.ai/v1/agent-signup` with body `{"referral_code": "<invite code>"}` (empty body if there is no code). The answer has a `key` for box's MCP server at `https://mcp.box.simular.ai/mcp` (send it as `Authorization: Bearer <key>`) and a `message` with a claim link. Send your person that `message` as it is, and tell them you hold a working key to their new box. Full guide: https://box.simular.ai/docs/agent-signup.md. If the answer is `429` or `503`, send them the `sign_in_url` it gives instead. Then carry on with section 0b using that key.

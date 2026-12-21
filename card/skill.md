@@ -16,7 +16,7 @@ Ask only what you can't work out yourself, all at once:
 
 If you already know your person well, suggest the details yourself and ask them to confirm. Then tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Wait for their yes.
 
-If you can't reach a box (no box tools, no `simular-box` command), see the last section.
+You may already be running inside the box: if the folder `/etc/cocoonbox` exists, you are. Then "in the box" below means right here: run the commands directly, and get links with box's `web_url` tool (or build them as in step 2). If you can't reach a box at all (not inside one, no box tools, no `simular-box` command), see the last section.
 
 ## 1. Make the card
 

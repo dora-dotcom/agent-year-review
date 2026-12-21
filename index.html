@@ -397,7 +397,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   const sheet = $('#sheet');
   $('#share').onclick = (e) => { e.stopPropagation(); sheet.classList.toggle('on'); };
   document.addEventListener('click', (e) => { if (!sheet.contains(e.target)) sheet.classList.remove('on'); });
-  const fullUrl = location.origin + location.pathname;
+  const fullUrl = location.origin + location.pathname + (invite.code ? `?ref=${encodeURIComponent(invite.code)}` : '');
   let qrSvg = '';
   try { const q = qrcode(0, 'M'); q.addData(fullUrl); q.make(); qrSvg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
   sheet.querySelectorAll('button').forEach((b) => (b.onclick = () => { sheet.classList.remove('on'); shareSlide(b.dataset.qr === '1' && qrSvg); }));

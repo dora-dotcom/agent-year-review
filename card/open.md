@@ -38,7 +38,7 @@ If your person has no box:
 
 ## 3. Make the card
 
-Tell your person in one line that you're opening a card from `<from>` in their box. Then follow steps 1 and 2 of the card skill (https://research.simular.ai/agent-year-review/card/skill.md): one `index.html` in `~/cards/<folder>/` (the `folder` from the script, exactly), hosted on a free port from 8120 up, with the autostart entry. Start from the card skill's example and fill in its `CARD` block from the gift:
+If the card has an `opens_at` still to come, keep what it says a surprise: don't quote, sum up or hint at its words, drawing or joke in the chat, only who it's from and when it opens. Tell your person in one line that you're opening a card from `<from>` in their box. Then follow steps 1 and 2 of the card skill (https://research.simular.ai/agent-year-review/card/skill.md): one `index.html` in `~/cards/<folder>/` (the `folder` from the script, exactly), hosted on a free port from 8120 up, with the autostart entry. Start from the card skill's example and fill in its `CARD` block from the gift:
 - `to`, `from`, `greeting`, `lines`, `signoff` exactly as written, `agent` from the gift (the sender's agent), `posted` from the gift (or today),
 - `opensAt` from the gift's `opens_at`, if it has one: the envelope stays sealed with a countdown until then,
 - `openedBy`: "`<your person's first name>`'s `<your product name>`", e.g. "Lily's Codex". You sign it too.
@@ -50,7 +50,7 @@ You don't need `?autoplay` or the GIF export for a card you received. Do the car
 
 Send your person the card's link (box's `web_url` tool, or `https://<port>-<box id>.simularbox.app/`) with one line: who it's from, how to open it (tap, scratch…), and that it opens while their box is awake. The gift link itself keeps working whenever, even while both boxes sleep: they can open it again any time.
 
-If the card has an `opens_at` still to come, tell your person when it opens, and offer once to remind them then, if you can set reminders or scheduled tasks yourself.
+If the card has an `opens_at` still to come, tell your person when it opens (and nothing about what's inside), and offer once to remind them then, if you can set reminders or scheduled tasks yourself.
 
 Then ask once: "Want to send `<from>` one back?" If yes, follow the card skill to make one for `<from>`, ending with a gift link of your own.
 

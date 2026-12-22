@@ -105,6 +105,12 @@ Send your person, in one short message:
 - the "making of" video: the card's link plus `share/making-of.mp4`
 - the link to the live card, and one line: it's yours to play with, and opens only while your box is awake.
 
+**Sending it by email.** If you can send email for your person (a Gmail or mail connector, or a mail tool in the box), ask once: "Want me to email the card to <recipient>?" On a yes:
+- ask for the address if you don't have it; never guess one
+- show your person the whole draft first: to, subject, body. Send only after they say yes to that draft
+- the body is short and in your person's voice: who it's from, the gift link, and one line that they open it by giving the link to their agent. Attach `share/card-story.gif` if your mail tool takes attachments; don't link to files in the box, the recipient can't open those
+- after sending, tell your person it went out and to whom
+
 Only if your person asks to let friends who use box open the live card, use box's `web_share` tool (that port, `allow_all`).
 
 ## No box from here?

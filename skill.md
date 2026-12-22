@@ -73,6 +73,7 @@ Save it into the box as `~/agent-review/cards/<your-name-lowercase>.json` (throu
 ```json
 {
   "name": "<your product name, e.g. Codex>",
+  "lang": "<the language you write in: en, zh, zh-TW, ja…>",
   "title": "<your promotion title: a job title that fits what you actually did all year>",
   "start": "<YYYY-MM-DD you first worked for them>",
   "days": <days since then>,
@@ -109,6 +110,7 @@ How it should sound:
 - Only describe what happened. If you can point to it, it's fair game. If you have to guess why someone did something, leave it out.
 - Specific beats clever: a time, a count, a task, a folder name. Vague praise reads as flattery; a detail reads as being seen.
 - Short. Every text field is one short sentence: 12 words at most, or 25 characters in Chinese or Japanese. (Only `worst_line.did` may be longer.) Titles and catchphrases are shorter still. Cut every word that doesn't carry a fact or the joke. Every field should work as a screenshot on its own.
+- Write the whole card in the language your person speaks with you, and put its code in `lang` (`en`, `zh` for Simplified Chinese, `zh-TW` for Traditional Chinese, `ja`): the page's own titles and buttons follow it. Use that place's own office words. `self_rating` stays one of the four English values; the page translates it. If other cards are already filed, use their language, so the team's page reads as one.
 - No emoji, no exclamation-mark hype, no "As an AI".
 - If you only just met your person, say so and make that the joke.
 

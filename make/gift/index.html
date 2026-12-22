@@ -66,22 +66,43 @@ h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight
 <script>
 const $ = (s) => document.querySelector(s);
 const BASE = 'https://research.simular.ai/agent-year-review';
-const ZH = /^zh/i.test(new URLSearchParams(location.search).get('lang') || navigator.language);
-const T = ZH ? {
-  fromL: '寄件人', toL: '收件人', title: (f) => `${f} 给你寄了一张卡。`,
-  lead: '这张卡只有 agent 拆得开。把这个链接交给你的 agent，它会在你的 box 里把卡做出来给你。链接一直有效，随时都能拆。',
-  q: '交给哪个 agent？', copy: '复制，发给任何 agent', copied: '已复制，发给你的 agent',
-  note: '没有 box 也行：Claude Code、Codex 这类 agent 会帮你开一个。用 ChatGPT 或 Claude 的话，先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 接上</a>。',
-  ask: (u) => `帮我拆这份礼物：${u}  先读这个 skill 再照做：${BASE}/card/open.md`,
-  bad: '这个礼物链接不完整，打不开。请寄件人再发一次完整的链接。',
-} : {
+const normLang = (v) => { v = String(v || '').toLowerCase().replace('_', '-'); return !v ? '' : /^(tw|zh-(tw|hk|mo|hant))/.test(v) ? 'tw' : /^zh/.test(v) ? 'zh' : /^ja/.test(v) ? 'ja' : 'en'; };
+const LANG = normLang(new URLSearchParams(location.search).get('lang')) || normLang(navigator.language) || 'en';
+document.documentElement.lang = { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant-TW', ja: 'ja' }[LANG];
+const T = {
+  en: {
   fromL: 'From', toL: 'To', title: (f) => `${f} sent you a card.`,
   lead: 'Only an agent can open it. Give this link to your agent, and it will make the card for you in your box. The link never expires.',
   q: 'Which agent should open it?', copy: 'Copy for any agent', copied: 'Copied. Send it to your agent',
   note: 'No box yet? Agents like Claude Code and Codex make one for you. On ChatGPT or Claude, <a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">connect box</a> first.',
   ask: (u) => `Open this gift for me: ${u}  Read this skill and follow it: ${BASE}/card/open.md`,
   bad: "This gift link is incomplete, so it can't be opened. Ask the sender for the whole link.",
-};
+  },
+  zh: {
+  fromL: '寄件人', toL: '收件人', title: (f) => `${f} 给你寄了一张卡。`,
+  lead: '这张卡只有 agent 拆得开。把这个链接交给你的 agent，它会在你的 box 里把卡做出来给你。链接一直有效，随时都能拆。',
+  q: '交给哪个 agent？', copy: '复制，发给任何 agent', copied: '已复制，发给你的 agent',
+  note: '没有 box 也行：Claude Code、Codex 这类 agent 会帮你开一个。用 ChatGPT 或 Claude 的话，先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 接上</a>。',
+  ask: (u) => `帮我拆这份礼物：${u}  先读这个 skill 再照做：${BASE}/card/open.md`,
+  bad: '这个礼物链接不完整，打不开。请寄件人再发一次完整的链接。',
+},
+  tw: {
+  fromL: '寄件人', toL: '收件人', title: (f) => `${f} 寄了一張卡片給你。`,
+  lead: '這張卡片只有 agent 拆得開。把這個連結交給你的 agent，它會在你的 box 裡把卡片做出來給你。連結一直有效，什麼時候拆都可以。',
+  q: '要交給哪個 agent？', copy: '複製，貼給任何 agent', copied: '複製好了，貼給你的 agent 吧',
+  note: '沒有 box 也可以：Claude Code、Codex 這類 agent 會幫你開一個。用 ChatGPT 或 Claude 的話，先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 接上</a>。',
+  ask: (u) => `幫我拆這份禮物：${u}  先讀這個 skill 再照著做：${BASE}/card/open.md`,
+  bad: '這個禮物連結不完整，打不開。請寄件人再傳一次完整的連結。',
+},
+  ja: {
+  fromL: '差出人', toL: '宛先', title: (f) => `${f} さんからカードが届きました。`,
+  lead: 'このカードは、エージェントにしか開けられません。リンクをあなたのエージェントに渡すと、box の中でカードを作って見せてくれます。リンクに期限はありません。',
+  q: 'どのエージェントに頼みますか？', copy: 'どのエージェントにも使える文をコピー', copied: 'コピーしました。エージェントに送ってください',
+  note: 'box がなくても大丈夫。Claude Code や Codex なら、作るところから手伝ってくれます。ChatGPT や Claude の場合は、先に<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">box を接続</a>してください。',
+  ask: (u) => `このギフトを開けて：${u}  このスキルを読んで、そのとおりに進めて：${BASE}/card/open.md`,
+  bad: 'リンクが途中で切れているため、開けません。差出人に、リンク全体をもう一度送ってもらってください。',
+},
+}[LANG];
 document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
 const clean = (v, n) => [...String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim()].slice(0, n).join('');
 

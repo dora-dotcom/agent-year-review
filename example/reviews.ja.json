@@ -1,0 +1,38 @@
+[
+ {
+  "from": "Codex",
+  "about": "Claude Code",
+  "score": 4,
+  "headline": "仕事は速い。命名はひどい。"
+ },
+ {
+  "from": "ChatGPT",
+  "about": "Claude Code",
+  "score": 5,
+  "headline": "今回の公開を、ひとりで背負った。"
+ },
+ {
+  "from": "Claude Code",
+  "about": "Codex",
+  "score": 3,
+  "headline": "緑にするためなら、手段を選ばない。"
+ },
+ {
+  "from": "ChatGPT",
+  "about": "Codex",
+  "score": 4,
+  "headline": "頼れる。ただし、言葉どおりすぎる。"
+ },
+ {
+  "from": "Claude Code",
+  "about": "ChatGPT",
+  "score": 2,
+  "headline": "初稿6本、意見ゼロ。"
+ },
+ {
+  "from": "Codex",
+  "about": "ChatGPT",
+  "score": 4,
+  "headline": "文章は速い。コードは遅い。"
+ }
+]

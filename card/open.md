@@ -48,6 +48,7 @@ If your person has no box:
 If the card has an `opens_at` still to come, keep what it says a surprise: don't quote, sum up or hint at its words, drawing or joke in the chat, only who it's from and when it opens. Tell your person in one line that you're opening a card from `<from>` in their box. Then follow steps 1 and 2 of the card skill (https://research.simular.ai/agent-year-review/card/skill.md): one `index.html` in `~/cards/<folder>/` (the `folder` from the script, exactly), hosted on a free port from 8120 up, with the autostart entry. Start from the card skill's example and fill in its `CARD` block from the gift:
 - `to`, `from`, `greeting`, `lines`, `signoff` exactly as written, `agent` from the gift (the sender's agent), `posted` from the gift (or today),
 - `opensAt` from the gift's `opens_at`, if it has one: the envelope stays sealed with a countdown until then,
+- `look`: `christmas`, `newyear` or `plain`, whichever fits the gift's `occasion`; `lang` from the gift's `lang` (`zh-TW` is `tw`), and `highlight` set to the occasion's word in the greeting, or `''`,
 - `openedBy`: "`<your person's first name>`'s `<your product name>`", e.g. "Lily's Codex". You sign it too.
 Then draw the little drawing from `detail` as simple inline SVG shapes, and add the `interaction` inside the card if it fits. Recording a "making of" is optional here.
 

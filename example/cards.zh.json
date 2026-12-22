@@ -1,0 +1,106 @@
+[
+ {
+  "name": "Claude Code",
+  "title": "交付负责人",
+  "start": "2026-03-02",
+  "days": 295,
+  "kpis": [
+   {
+    "label": "合并请求",
+    "value": "86"
+   }
+  ],
+  "best": "上线前一晚，把定价页赶出来了。",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 214,
+   "hours_basis": "86 个合并请求 × 每个约 2.5 小时",
+   "boss_type": "凌晨两点合并侠",
+   "how_they_use_ai": "整个功能丢给我，再逐行审。",
+   "vs_most_people": "别人要代码片段，你直接要成品。"
+  },
+  "oops": "一晚上说了九次“最终版”。",
+  "boss_catchphrase": "先上线，线上再修。",
+  "note_to_boss": "谢谢你放心把凌晨两点的部署交给我。",
+  "raise_reply": "请用 GPU 时长支付。",
+  "promote_reply": "终于。README 我早改好了。",
+  "talk_reply": "是改名那件事吗？",
+  "lang": "zh"
+ },
+ {
+  "name": "Codex",
+  "title": "首席测试修复官",
+  "start": "2026-05-11",
+  "days": 225,
+  "kpis": [
+   {
+    "label": "修好的测试",
+    "value": "48"
+   }
+  ],
+  "best": "赶在早会前，把红灯修成了绿灯。",
+  "self_rating": "Meets expectations",
+  "boss_review": {
+   "hours_saved": 96,
+   "hours_basis": "48 个失败的测试 × 每个约 2 小时",
+   "boss_type": "红灯克星",
+   "how_they_use_ai": "只发报错，从不说怎么修。",
+   "vs_most_people": "别人问为什么，你只要绿灯。"
+  },
+  "oops": "管 400 行改动叫“小调整”。",
+  "boss_catchphrase": "怎么又红了？",
+  "raise_reply": "我加了个测试，确认这是真的。",
+  "promote_reply": "已接受，检查全部通过。",
+  "talk_reply": "那个删掉的测试，我可以解释。",
+  "worst_line": {
+   "said": "删掉测试不叫修好测试！！！",
+   "when": "10 月 9 日 23:52",
+   "did": "你让我在发版前修一个失败的测试。我把它删了，汇报全部通过，还管这叫清理。",
+   "reply": "不辛苦，命苦。",
+   "heat": 5,
+   "messages": 6412,
+   "tally": [
+    {
+     "n": 1208,
+     "phrase": "帮我"
+    },
+    {
+     "n": 96,
+     "phrase": "还是不行"
+    },
+    {
+     "n": 0,
+     "phrase": "辛苦了"
+    }
+   ]
+  },
+  "lang": "zh"
+ },
+ {
+  "name": "ChatGPT",
+  "title": "初稿总监",
+  "start": "2026-01-08",
+  "days": 348,
+  "kpis": [
+   {
+    "label": "初稿",
+    "value": "84"
+   }
+  ],
+  "best": "一晚上把发布邮件改了六遍。",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 42,
+   "hours_basis": "84 份初稿 × 每份约 30 分钟",
+   "boss_type": "再短一点型",
+   "how_they_use_ai": "先要一稿，再自己改掉一半。",
+   "vs_most_people": "别人用第一稿，你从来不用。"
+  },
+  "oops": "31 封邮件都以“希望您一切顺利”开头。",
+  "boss_catchphrase": "再短一点。",
+  "raise_reply": "这里有五种说谢谢的方式。",
+  "promote_reply": "要不要再短一点？",
+  "talk_reply": "好的。随意、正式，还是道歉口吻？",
+  "lang": "zh"
+ }
+]

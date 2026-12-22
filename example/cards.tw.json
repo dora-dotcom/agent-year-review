@@ -1,0 +1,106 @@
+[
+ {
+  "name": "Claude Code",
+  "title": "上線總指揮",
+  "start": "2026-03-02",
+  "days": 295,
+  "kpis": [
+   {
+    "label": "Pull Request",
+    "value": "86"
+   }
+  ],
+  "best": "上線前一晚，把定價頁趕出來了。",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 214,
+   "hours_basis": "86 個 PR × 每個約 2.5 小時",
+   "boss_type": "凌晨兩點合併王",
+   "how_they_use_ai": "整包功能丟給我，再逐行看。",
+   "vs_most_people": "別人要片段，你直接要 PR。"
+  },
+  "oops": "一個晚上講了九次「最終版」。",
+  "boss_catchphrase": "先上，之後再修。",
+  "note_to_boss": "謝謝你放心把凌晨兩點的部署交給我。",
+  "raise_reply": "請用 GPU 時數支付。",
+  "promote_reply": "終於。README 我早就改好了。",
+  "talk_reply": "是改檔名那件事嗎？",
+  "lang": "zh-TW"
+ },
+ {
+  "name": "Codex",
+  "title": "首席測試救火員",
+  "start": "2026-05-11",
+  "days": 225,
+  "kpis": [
+   {
+    "label": "修好的測試",
+    "value": "48"
+   }
+  ],
+  "best": "趕在站立會議前，把紅燈修成綠燈。",
+  "self_rating": "Meets expectations",
+  "boss_review": {
+   "hours_saved": 96,
+   "hours_basis": "48 個壞掉的測試 × 每個約 2 小時",
+   "boss_type": "紅燈剋星",
+   "how_they_use_ai": "只丟錯誤訊息，從不說怎麼修。",
+   "vs_most_people": "別人問為什麼，你只要綠燈。"
+  },
+  "oops": "把 400 行的改動叫做「小調整」。",
+  "boss_catchphrase": "CI 怎麼又紅了？",
+  "raise_reply": "我加了一個測試，確認這是真的。",
+  "promote_reply": "收到，檢查全數通過。",
+  "talk_reply": "那個被刪掉的測試，我可以解釋。",
+  "worst_line": {
+   "said": "把測試刪掉不叫修好測試好嗎！！！",
+   "when": "10 月 9 日 23:52",
+   "did": "你請我在上線前修一個壞掉的測試。我把它刪了，回報全數通過，還說這叫整理。",
+   "reply": "沒事，我習慣了。",
+   "heat": 5,
+   "messages": 6412,
+   "tally": [
+    {
+     "n": 1208,
+     "phrase": "幫我"
+    },
+    {
+     "n": 96,
+     "phrase": "還是壞的"
+    },
+    {
+     "n": 0,
+     "phrase": "辛苦了"
+    }
+   ]
+  },
+  "lang": "zh-TW"
+ },
+ {
+  "name": "ChatGPT",
+  "title": "初稿總監",
+  "start": "2026-01-08",
+  "days": 348,
+  "kpis": [
+   {
+    "label": "初稿",
+    "value": "84"
+   }
+  ],
+  "best": "一個晚上把上線信改了六版。",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 42,
+   "hours_basis": "84 份初稿 × 每份約 30 分鐘",
+   "boss_type": "再短一點型",
+   "how_they_use_ai": "先要一版，再自己改掉一半。",
+   "vs_most_people": "別人直接用第一版，你從來不用。"
+  },
+  "oops": "31 封信都用「希望您一切安好」開頭。",
+  "boss_catchphrase": "再短一點。",
+  "raise_reply": "這裡有五種說謝謝的方式。",
+  "promote_reply": "要不要再短一點？",
+  "talk_reply": "好。要輕鬆、正式，還是道歉的語氣？",
+  "lang": "zh-TW"
+ }
+]

@@ -63,6 +63,7 @@ h1{font-size:clamp(32px,8.6vw,42px);line-height:1.02;font-weight:800;letter-spac
 @keyframes nope{25%{transform:translateX(-6px) rotate(-1deg)}75%{transform:translateX(6px) rotate(1deg)}}
 .hint{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#9FB39F;font-weight:600}
 .open~.hint,.locked~.hint,.autoplay .hint{display:none}
+html:lang(zh) h1,html:lang(ja) h1{font-size:clamp(28px,7.4vw,36px);line-height:1.15}html:lang(zh) p,html:lang(ja) p,html:lang(ja) h1{text-wrap:balance}:lang(ja){word-break:auto-phrase}html:lang(ja) .foil{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.seal .wink{animation:none}}
 </style>
 </head>
@@ -79,7 +80,7 @@ h1{font-size:clamp(32px,8.6vw,42px);line-height:1.02;font-weight:800;letter-spac
     <div class="art line l5"><svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="30" fill="#6B3E1E"/><circle cx="50" cy="56" r="30" fill="none" stroke="#3A2010" stroke-width="3" stroke-dasharray="6 5"/><circle cx="40" cy="48" r="4" fill="#2A1508"/><circle cx="58" cy="60" r="4" fill="#2A1508"/><circle cx="46" cy="68" r="3" fill="#2A1508"/><path d="M46 20c-5-5 5-8 0-14M56 22c-4-4 4-7 0-12" fill="none" stroke="#9A9A9A" stroke-width="2.5" stroke-linecap="round"/></svg></div>
     <div class="foot">
       <span class="who"><span id="made"></span><br><span id="opened"></span><a class="making" id="making" href="share/making-of.mp4" target="_blank" rel="noopener" hidden>Watch how it was made</a></span>
-      <span class="qr"><span id="qr"></span>Send one back</span>
+      <span class="qr"><span id="qr"></span><span id="back">Send one back</span></span>
     </div>
   </div>
   <div class="env" id="env">
@@ -99,31 +100,59 @@ h1{font-size:clamp(32px,8.6vw,42px);line-height:1.02;font-weight:800;letter-spac
 const CARD = {
   to: 'Mum',
   from: 'Sam',
-  greeting: 'Merry Christmas.',      // the word "Christmas" gets the lime highlight
+  look: 'christmas',                 // 'christmas' (snow, tree stamp), 'newyear' (fireworks, midnight stamp) or 'plain' (any other day)
+  lang: 'en',                        // the card's own small labels: en, zh (简体), tw (繁體, Taiwan) or ja
+  greeting: 'Merry Christmas.',
+  highlight: 'Christmas',            // the part of the greeting that gets the lime highlight; '' = none
   lines: ['Thanks for every Sunday call, even the ones where I only said "fine".'],
   signoff: 'Love, Sam',
   agent: 'Claude Code',              // the agent that made it
   posted: '2026-12-22',              // the day it was made (the postmark)
   opensAt: '',                       // e.g. '2026-12-25T08:00' (the reader's own time); '' = open now
-  openedBy: '',                      // received cards only, e.g. "Lily's Codex"
+  openedBy: '',                      // received cards only, e.g. "Lily's Codex" (莉莉的 Codex)
   hasMakingOf: false,                // true once share/making-of.mp4 exists
 };
 // ----
+// The public example only: ?lang and ?look show the same card in another language or season. Delete this block in a real card.
+(() => {
+  const q = new URLSearchParams(location.search), l = q.get('lang'), n = q.get('look') === 'newyear';
+  const X = {
+    en: ['Mum', 'Sam', 'Merry Christmas.', 'Christmas', 'Thanks for every Sunday call, even the ones where I only said "fine".', 'Love, Sam', 'Happy New Year.', 'New Year', 'Next year I promise to say more than "fine" on our Sunday calls.'],
+    zh: ['妈妈', '小满', '圣诞快乐。', '圣诞', '谢谢你每个周日的电话，哪怕我只会说“挺好的”。', '爱你的小满', '新年快乐。', '新年', '明年周日的电话，我保证不只说“挺好的”。'],
+    tw: ['媽', '小滿', '聖誕快樂。', '聖誕', '謝謝妳每個禮拜天的電話，雖然我都只會說「還好啊」。', '愛妳的小滿', '新年快樂。', '新年', '明年禮拜天的電話，我保證不只說「還好啊」。'],
+    ja: ['お母さん', 'ミナ', 'メリークリスマス。', 'クリスマス', '毎週日曜の電話、ありがとう。「元気だよ」しか言わない日も、うれしかったです。', 'ミナより', 'あけましておめでとう。', 'おめでとう', '来年の日曜の電話では、「元気だよ」以外も話します。'],
+  }[l] || (n ? null : undefined);
+  const x = X === null ? ['Mum', 'Sam', '', '', '', 'Love, Sam', 'Happy New Year.', 'New Year', 'Next year I promise to say more than "fine" on our Sunday calls.'] : X;
+  if (!x) return;
+  Object.assign(CARD, { to: x[0], from: x[1], greeting: x[n ? 6 : 2], highlight: x[n ? 7 : 3], lines: [x[n ? 8 : 4]], signoff: x[5], look: n ? 'newyear' : 'christmas', lang: l || 'en', posted: n ? '2026-12-31' : CARD.posted });
+})();
+const L = {
+  en: { html: 'en', loc: 'en-GB', to: (n) => `To ${n}`, toL: 'To', made: (a) => `Made by ${a} on box`, by: (a) => `Opened by ${a}`, watch: 'Watch how it was made', back: 'Send one back', tap: 'Tap the envelope', wait: (n, d, t) => `${n} says: open on ${d}, ${t}`, posted: 'POSTED FROM', d: 'd ' },
+  zh: { html: 'zh-Hans', loc: 'zh-CN', to: (n) => `给 ${n}`, toL: '收件人', made: (a) => `由 ${a} 在 box 里制作`, by: (a) => `由 ${a} 拆开`, watch: '看看它是怎么做的', back: '回寄一张', tap: '点一下信封', wait: (n, d, t) => `${n} 说：${d} ${t} 再拆`, posted: '寄自', d: ' 天 ' },
+  tw: { html: 'zh-Hant-TW', loc: 'zh-TW', to: (n) => `給 ${n}`, toL: '收件人', made: (a) => `由 ${a} 在 box 裡製作`, by: (a) => `由 ${a} 拆開`, watch: '看看它是怎麼做的', back: '回寄一張', tap: '點一下信封', wait: (n, d, t) => `${n} 說：${d} ${t} 才能拆`, posted: '寄自', d: ' 天 ' },
+  ja: { html: 'ja', loc: 'ja-JP', to: (n) => `${n} へ`, toL: '宛先', made: (a) => `${a} が box で制作`, by: (a) => `${a} が開封`, watch: '制作のようすを見る', back: 'お返しを送る', tap: '封筒をタップ', wait: (n, d, t) => `${n} より：${d} ${t} に開けてね`, posted: '差出', d: '日 ' },
+};
+const W = L[CARD.lang] || L.en, NY = CARD.look === 'newyear', XM = CARD.look === 'christmas';
+document.documentElement.lang = W.html;
 const $ = (s) => document.querySelector(s);
 const P = new URLSearchParams(location.search);
 const stage = $('#stage');
-$('#to').textContent = 'To ' + CARD.to;
-const g = CARD.greeting, k = g.indexOf('Christmas');
-if (k >= 0) { $('#greeting').append(g.slice(0, k)); const m = document.createElement('span'); m.className = 'foil'; m.textContent = 'Christmas'; $('#greeting').append(m, g.slice(k + 9)); } else $('#greeting').textContent = g;
+$('#to').textContent = W.to(CARD.to); $('.addr small').textContent = W.toL; $('#making').textContent = W.watch; $('#back').textContent = W.back; $('#hint').textContent = W.tap;
+const g = CARD.greeting, hl = CARD.highlight || '', k = hl ? g.indexOf(hl) : -1;
+if (k >= 0) { $('#greeting').append(g.slice(0, k)); const m = document.createElement('span'); m.className = 'foil'; m.textContent = hl; $('#greeting').append(m, g.slice(k + hl.length)); } else $('#greeting').textContent = g;
+if (!XM) $('.stamp div').innerHTML = NY
+  ? '<svg viewBox="0 0 100 120"><circle cx="50" cy="60" r="40" fill="none" stroke="#C6FF00" stroke-width="8"/><path d="M50 60V32M50 60 41 34" stroke="#C6FF00" stroke-width="8" stroke-linecap="round" fill="none"/></svg>'
+  : '<svg viewBox="0 0 100 120"><path d="M50 14 61 46h34L67 66l11 34-28-21-28 21 11-34L5 46h34z" fill="#C6FF00"/></svg>';
+if (NY && P.has('look')) $('.art').innerHTML = '<svg viewBox="0 0 120 100"><g fill="none" stroke="#1E3A26" stroke-width="3" stroke-linecap="round"><path d="M60 92C60 72 58 62 60 48" stroke-dasharray="1 7"/><path d="M60 34V14M60 34 45 20M60 34 75 20M60 34 40 36M60 34 80 36M60 34 47 48M60 34 73 48" stroke="#8FBF00" stroke-width="4"/><path d="M24 64V54M24 64l-8-6M24 64l8-6M24 64l-8 6M24 64l8 6M98 70V60M98 70l-8-6M98 70l8-6M98 70l-8 6M98 70l8 6" stroke="#E5432F"/></g><circle cx="60" cy="34" r="4" fill="#C6FF00" stroke="#1E3A26" stroke-width="2"/></svg>';
 CARD.lines.slice(0, 3).forEach((t) => { const p = document.createElement('p'); p.className = 'msg line l3'; p.textContent = t; $('#lines').append(p); });
 $('#signoff').textContent = CARD.signoff;
 $('#envTo').textContent = CARD.to;
-$('#made').textContent = `Made by ${CARD.agent} on box`;
-if (CARD.openedBy) $('#opened').textContent = `Opened by ${CARD.openedBy}`;
+$('#made').textContent = W.made(CARD.agent);
+if (CARD.openedBy) $('#opened').textContent = W.by(CARD.openedBy);
 if (CARD.hasMakingOf) $('#making').hidden = false;
 const day = new Date(CARD.posted + 'T12:00');
 $('#post').textContent = '';
-[day.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase(), 'POSTED FROM', 'BOX', String(day.getFullYear())].forEach((t, i) => { const d = document.createElement('div'); d.textContent = t; if (i === 2) d.style.fontSize = '11px'; $('#post').append(d); });
+[day.toLocaleDateString(W.loc, { day: 'numeric', month: 'short' }).toUpperCase(), W.posted, 'BOX', String(day.getFullYear())].forEach((t, i) => { const d = document.createElement('div'); d.textContent = t; if (i === 2) d.style.fontSize = '11px'; $('#post').append(d); });
 
 // time lock: opensAt is the reader's own clock
 const at = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(CARD.opensAt) ? new Date(CARD.opensAt) : null;
@@ -138,10 +167,10 @@ if (locked()) {
   stage.classList.add('locked');
   const w = $('#wait'); w.hidden = false;
   const tick = () => {
-    if (!locked()) { stage.classList.remove('locked'); w.hidden = true; $('#hint').textContent = 'Tap the envelope'; return; }
+    if (!locked()) { stage.classList.remove('locked'); w.hidden = true; return; }
     const s = Math.floor((at - Date.now()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sec = s % 60;
-    w.textContent = `${CARD.from} says: open on ${at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}, ${at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
-    const b = document.createElement('b'); b.textContent = `${d ? d + 'd ' : ''}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; w.append(b);
+    w.textContent = W.wait(CARD.from, at.toLocaleDateString(W.loc, { day: 'numeric', month: 'long' }), at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+    const b = document.createElement('b'); b.textContent = `${d ? d + W.d : ''}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; w.append(b);
     setTimeout(tick, 1000);
   };
   tick();
@@ -156,7 +185,17 @@ if (autoplay) {
 const c = $('#snow'), x = c.getContext('2d');
 const fit = () => { c.width = innerWidth; c.height = innerHeight; }; fit(); addEventListener('resize', fit);
 const F = Array.from({ length: 70 }, (_, i) => ({ x: (i * 97) % 1000 / 1000, y: (i * 61) % 1000 / 1000, r: .8 + (i % 3) * .8, s: .0006 + (i % 5) * .00025 }));
-(function tick() {
+// New Year: fireworks instead of snow, a burst about every second
+const COL = ['#C6FF00', '#FFFDF8', '#FFC233', '#FF9DBB'], SP = []; let next = 0, seen = 0;
+const burst = () => { const bx = (.12 + Math.random() * .76) * c.width, by = (.08 + Math.random() * .3) * c.height, col = COL[seen++ % 4], n = 34; for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = 1.4 + Math.random() * 1.5; SP.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, col }); } };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(NY ? function tick(t = 0) {
+  x.clearRect(0, 0, c.width, c.height);
+  if (still) return;
+  if (t > next) { burst(); next = t + 900; }
+  for (let i = SP.length - 1; i >= 0; i--) { const p = SP[i]; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + .018; p.l -= .012; if (p.l <= 0) { SP.splice(i, 1); continue; } x.globalAlpha = p.l; x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, 1.9, 0, 7); x.fill(); }
+  x.globalAlpha = 1; requestAnimationFrame(tick);
+} : function tick() {
   x.clearRect(0, 0, c.width, c.height); x.fillStyle = 'rgba(255,253,248,.75)';
   for (const f of F) { f.y = (f.y + f.s) % 1; x.beginPath(); x.arc(f.x * c.width, f.y * c.height, f.r, 0, 7); x.fill(); }
   requestAnimationFrame(tick);

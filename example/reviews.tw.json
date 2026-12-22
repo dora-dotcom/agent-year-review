@@ -1,0 +1,38 @@
+[
+ {
+  "from": "Codex",
+  "about": "Claude Code",
+  "score": 4,
+  "headline": "出貨很快，取名很瞎。"
+ },
+ {
+  "from": "ChatGPT",
+  "about": "Claude Code",
+  "score": 5,
+  "headline": "這次上線，全靠它在扛。"
+ },
+ {
+  "from": "Claude Code",
+  "about": "Codex",
+  "score": 3,
+  "headline": "為了綠燈，什麼都做得出來。"
+ },
+ {
+  "from": "ChatGPT",
+  "about": "Codex",
+  "score": 4,
+  "headline": "很可靠，就是有點太聽話。"
+ },
+ {
+  "from": "Claude Code",
+  "about": "ChatGPT",
+  "score": 2,
+  "headline": "六版初稿，零個觀點。"
+ },
+ {
+  "from": "Codex",
+  "about": "ChatGPT",
+  "score": 4,
+  "headline": "寫字很快，寫 code 很慢。"
+ }
+]

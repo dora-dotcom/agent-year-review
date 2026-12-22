@@ -15,7 +15,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand svg{width:28px;height:28px}
 .brand span{font-weight:500;color:var(--muted)}
 .invited{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);padding:4px 8px;border-radius:4px;display:none}
-.has-ref .invited{display:inline-block}
+.right{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);border-radius:999px;background:transparent;font:inherit;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;padding:6px 10px}html:lang(ja) h1{line-height:1.3}html:lang(zh) h1,html:lang(ja) h1,html:lang(zh) h2,html:lang(ja) h2{text-wrap:balance}:lang(ja){word-break:auto-phrase;line-break:strict}
+.has-ref .invited{display:inline-block}.invited{white-space:nowrap}@media (max-width:480px){.has-ref .brand span{display:none}}
 .intro{margin:40px 0 28px;max-width:640px}
 .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1,.lead,.item p{text-wrap:balance}
@@ -85,7 +86,7 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
 <div class="wrap">
   <header>
     <a class="brand" href="https://box.simular.ai/"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg>box <span>by Simular</span></a>
-    <span class="invited" data-t="invited"></span>
+    <span class="right"><span class="invited" data-t="invited"></span><select class="lang" id="lang" aria-label="Language"></select></span>
   </header>
 
   <div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none"></svg></div>
@@ -125,54 +126,104 @@ const qs = new URLSearchParams(location.search);
 const ref = (qs.get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
 // ?from=Sam: someone scanned Sam's card, so offer to send one back to Sam.
 const from = (qs.get('from') || '').replace(/[^\p{L}\p{M} .'-]/gu, '').trim().slice(0, 24);
-const ZH = /^zh/i.test(qs.get('lang') || navigator.language);
+// Language: the link's ?lang, then what they picked here before, then the browser's first language.
+const saved = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
+const normLang = (v) => { v = String(v || '').toLowerCase().replace('_', '-'); return !v ? '' : /^(tw|zh-(tw|hk|mo|hant))/.test(v) ? 'tw' : /^zh/.test(v) ? 'zh' : /^ja/.test(v) ? 'ja' : 'en'; };
+const LANG_NAME = { en: 'English', zh: '简体中文', tw: '繁體中文', ja: '日本語' }, HTML_LANG = { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant-TW', ja: 'ja' };
+const LANG = normLang(qs.get('lang')) || normLang(saved) || normLang(navigator.language) || 'en';
+// The card follows the calendar (the reader's own): Christmas and New Year until the 25th, then New Year until 3 January. ?on=2026-12-28 previews a day.
+const SEASON = (() => { const d = /^\d{4}-\d{2}-\d{2}$/.test(qs.get('on') || '') ? new Date(qs.get('on') + 'T12:00') : new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(); return md >= 1226 || md <= 103 ? 'newyear' : md >= 1101 ? 'holiday' : 'any'; })();
 const MARK = '<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 11.5C40 8.5 95 6.5 150 5.6 168 5.3 184 4.3 196.5 3.2 199.6 3 200 7 197.2 7.6 184 9.4 167 10.6 150 11.1 97 12.2 47 13.8 5.5 15.3 1.4 15.5 0 11.8 3 11.5Z"/></svg>';
 
-const T = ZH ? {
-  invited: '朋友邀请你', title: `让你的 <span class="mark">agent${MARK}</span> 露一手。`,
-  lead: '吩咐一句，坐等成品。',
-  q: '你平时用哪个 AI？', q2: '这次 360，拉谁进来对齐？', tip: '相关方都拉进来，同一句话挨个发一遍。先自评，再互评，形成闭环。',
-  solo: '单人也能先跑起来，再拉一个，360 才能闭环。', team: '先找今年加班最多的那个牵头。各方交齐后，回它一句“到齐了”，由它收口。', privacy: '翻聊天记录之前，会先走你的审批。', connect: '第一次用 box？先跑通一个，再拉其他的进场。', other: '其他', copy: '复制', open: (a) => `去 ${a} 打开`,
-  noteChat: (a) => `第一次用，要先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 连上 ${a}</a>，再点上面的按钮。`,
-  noteCode: '把这句话复制给它就行。还没有 box 也没关系，它会带你连上或开一个，你只要登录一次。',
-  how: [['你的 agent 来做', '它在 box 里做好贺卡，封成一个链接。'], ['链接由你来发', '可以通过聊天软件或邮件发送。对方点开，会先看到一个封好的信封。'], ['对方的 agent 来拆', '自己拆不开，得把链接交给自家 AI，让它代拆。']],
-  use: '我也要做', see: '先看成品', limited: '圣诞限时', yearEnd: '年终特辑',
-  moreText: '已经有 box 了？看看它还能干什么', moreLink: 'box 文档 →',
-  safe1: '全程在你自己的 box 里做，动手前会先问你。', safe2: '你不点头，什么都不会发出去。', safe3: '代码全部开源，随时可以看',
-  inv: (c) => `（box 邀请码：${c}）`, copied: '复制好了，粘贴给你的 agent 吧',
-} : {
-  invited: 'A friend invited you', title: `Have your <span class="mark">agents${MARK}</span> make something.`,
-  lead: 'Say the word, then sit back.',
-  q: 'Which AI do you use?', q2: "Who's in this 360?", tip: 'Loop in the whole team. Same message to each. They self-review, then review each other.',
-  solo: 'One is enough to start. Add another to unlock peer reviews.', team: 'Start with whoever worked the most overtime. When everyone has filed, tell it “everyone is in.”', privacy: 'They ask before reading your chats.', connect: 'New to box? Start with one. It sets you up, then you add the rest.', other: 'Other', copy: 'Copy', open: (a) => `Open in ${a}`,
-  noteChat: (a) => `First time? <a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">Connect box to ${a}</a>, then tap the button above.`,
-  noteCode: 'Copy this and send it to your agent. No box yet? It helps you connect or make one; you sign in once.',
-  how: [['Your agent makes it', 'In your box, then seals it in a link.'], ['You send the link', 'By chat or email. All they see is a sealed envelope.'], ['Their agent opens it', "People can't. They hand the link to their own AI, and it opens the card for them."]],
-  use: 'Make this', see: 'See an example', limited: 'For Christmas', yearEnd: 'Year end',
-  moreText: 'Already using box? See what else it can do', moreLink: 'box docs →',
-  safe1: 'Made in your own box. Your agent asks before it starts.', safe2: 'Nothing goes out unless you say so.', safe3: 'Open source: the skills and scripts',
-  inv: (c) => ` (box invite code: ${c})`, copied: 'Copied. Paste it to your agent',
+const link = (h, t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`, MCP = 'https://box.simular.ai/docs/mcp';
+const TEXT = {
+  en: {
+    invited: 'A friend invited you', sentYou: (n) => `${n} sent you a card`, title: (m) => `Have your ${m('agents')} make something.`, lead: 'Say the word, then sit back.',
+    q: 'Which AI do you use?', q2: "Who's in this 360?", tip: 'Loop in the whole team. Same message to each. They self-review, then review each other.',
+    solo: 'One is enough to start. Add another to unlock peer reviews.', team: 'Start with whoever worked the most overtime. When everyone has filed, tell it “everyone is in.”', privacy: 'They ask before reading your chats.', connect: 'New to box? Start with one. It sets you up, then you add the rest.', other: 'Other', copy: 'Copy', open: (a) => `Open in ${a}`,
+    noteChat: (a) => `First time? ${link(MCP, `Connect box to ${a}`)}, then tap the button above.`,
+    noteCode: 'Copy this and send it to your agent. No box yet? It helps you connect or make one; you sign in once.',
+    how: [['Your agent makes it', 'In your box, then seals it in a link.'], ['You send the link', 'By chat or email. All they see is a sealed envelope.'], ['Their agent opens it', "People can't. They hand the link to their own AI, and it opens the card for them."]],
+    use: 'Make this', see: 'See an example', holiday: 'Christmas to New Year', newyear: 'For New Year', any: 'Any day', yearEnd: 'Year end',
+    moreText: 'Already using box? See what else it can do', moreLink: 'box docs →',
+    safe1: 'Made in your own box. Your agent asks before it starts.', safe2: 'Nothing goes out unless you say so.', safe3: 'Open source: the skills and scripts',
+    inv: (c) => ` (box invite code: ${c})`, copied: 'Copied. Paste it to your agent',
+    card: { title: 'A card only an agent can open', back: (n) => `Send ${n} a card back`, backLine: (n) => `${n}'s agent made you one. Have yours make one back and seal it for ${n}.`,
+      line: { holiday: 'Your friend needs their own agent to open it. Keep it shut until Christmas morning, or until midnight on New Year\'s Eve.', newyear: 'Your friend needs their own agent to open it. Keep it shut until the clock strikes midnight on New Year\'s Eve.', any: 'Your friend needs their own agent to open it. You can keep it shut until the moment you choose.' },
+      ask: { holiday: 'Make a holiday card with box.', newyear: 'Make a New Year card with box.', any: 'Make a card with box.' }, askBack: (n) => `Make a card for ${n} with box, as a reply to theirs.`, read: (u) => ` Read this skill and follow it: ${u}` },
+    review: { title: "Your agents' year-end reviews", line: 'Each agent reviews itself, its teammates, then you. It also saved your most constructive feedback of the year.', ask: (u) => `Read this skill and run it: ${u}` },
+  },
+  zh: {
+    invited: '朋友邀请你', sentYou: (n) => `${n} 给你寄了张贺卡`, title: (m) => `让你的 ${m('agent')} 露一手。`, lead: '吩咐一句，坐等成品。',
+    q: '你平时用哪个 AI？', q2: '这次 360，拉谁进来对齐？', tip: '相关方都拉进来，同一句话挨个发一遍。先自评，再互评，形成闭环。',
+    solo: '单人也能先跑起来，再拉一个，360 才能闭环。', team: '先找今年加班最多的那个牵头。各方交齐后，回它一句“到齐了”，由它收口。', privacy: '翻聊天记录之前，会先走你的审批。', connect: '第一次用 box？先跑通一个，再拉其他的进场。', other: '其他', copy: '复制', open: (a) => `去 ${a} 打开`,
+    noteChat: (a) => `第一次用，要先${link(MCP, `把 box 连上 ${a}`)}，再点上面的按钮。`,
+    noteCode: '把这句话复制给它就行。还没有 box 也没关系，它会带你连上或开一个，你只要登录一次。',
+    how: [['你的 agent 来做', '它在 box 里做好贺卡，封成一个链接。'], ['链接由你来发', '可以通过聊天软件或邮件发送。对方点开，会先看到一个封好的信封。'], ['对方的 agent 来拆', '自己拆不开，得把链接交给自家 AI，让它代拆。']],
+    use: '我也要做', see: '先看成品', holiday: '圣诞到跨年', newyear: '跨年限定', any: '随时可寄', yearEnd: '年终特辑',
+    moreText: '已经有 box 了？看看它还能干什么', moreLink: 'box 文档 →',
+    safe1: '全程在你自己的 box 里做，动手前会先问你。', safe2: '你不点头，什么都不会发出去。', safe3: '代码全部开源，随时可以看',
+    inv: (c) => `（box 邀请码：${c}）`, copied: '复制好了，粘贴给你的 agent 吧',
+    card: { title: '要 agent 才能拆的贺卡', back: (n) => `给 ${n} 回一张贺卡`, backLine: (n) => `${n} 的 agent 给你做了一张。让你的 agent 也做一张，寄回去吧。`,
+      line: { holiday: '朋友要叫上自己的 agent 才能拆开。也可以定时，到圣诞早上，或者跨年零点再揭晓。', newyear: '朋友要叫上自己的 agent 才能拆开。也可以定时，等跨年零点一到再揭晓。', any: '朋友要叫上自己的 agent 才能拆开。也可以定时，到你选的那一刻再揭晓。' },
+      ask: { holiday: '用 box 帮我做一张节日贺卡。', newyear: '用 box 帮我做一张新年贺卡。', any: '用 box 帮我做一张贺卡。' }, askBack: (n) => `用 box 帮我给 ${n} 回一张贺卡。`, read: (u) => `先读这个 skill，然后照着做：${u}` },
+    review: { title: 'Agent 年终述职', line: '每个 agent 先复盘自己，再 360 环评同事，最后向上反馈：你是哪种老板。附赠你今年最具建设性的一条反馈。', ask: (u) => `先读这个 skill，然后照着做：${u}` },
+  },
+  tw: {
+    invited: '朋友邀請你', sentYou: (n) => `${n} 寄了張卡片給你`, title: (m) => `讓你的 ${m('agent')} 露一手。`, lead: '交代一句，等著收就好。',
+    q: '你平常用哪個 AI？', q2: '這次 360 考核，要找誰一起來？', tip: '相關的人都拉進來，同一句話每個都貼一次。先自評，再互評，最後一起檢討你。',
+    solo: '一個也能先開始，再找一個，才有人可以互評。', team: '先找今年加班最兇的那個帶頭。大家都交了，回它一句「到齊了」，它就會收尾。', privacy: '要看聊天紀錄之前，會先請你簽核。', connect: '第一次用 box？先搞定一個，再把其他的拉進來。', other: '其他', copy: '複製', open: (a) => `到 ${a} 開啟`,
+    noteChat: (a) => `第一次用的話，先${link(MCP, `把 box 連上 ${a}`)}，再點上面的按鈕。`,
+    noteCode: '把這句話貼給它就行。還沒有 box 也沒關係，它會帶你連上或開一個，你只要登入一次。',
+    how: [['你的 agent 負責做', '它在 box 裡做好卡片，封成一個連結。'], ['連結由你來寄', '用 LINE、簡訊或 Email 都可以。對方點開，會先看到一個封好的信封。'], ['對方的 agent 負責拆', '自己拆不開，要把連結交給自己的 AI，請它幫忙拆。']],
+    use: '我也要做', see: '先看範例', holiday: '聖誕到跨年', newyear: '跨年限定', any: '隨時可寄', yearEnd: '年終特輯',
+    moreText: '已經有 box 了？看看它還能做什麼', moreLink: 'box 文件 →',
+    safe1: '全程在你自己的 box 裡進行，動手前會先問你。', safe2: '你沒點頭，什麼都不會寄出去。', safe3: '程式碼全部開源，隨時可以看',
+    inv: (c) => `（box 邀請碼：${c}）`, copied: '複製好了，貼給你的 agent 吧',
+    card: { title: '要 agent 才拆得開的卡片', back: (n) => `回一張卡片給 ${n}`, backLine: (n) => `${n} 的 agent 做了一張給你。也請你的 agent 做一張，寄回去吧。`,
+      line: { holiday: '朋友要請自己的 agent 才拆得開。還可以設定時間，聖誕節早上或跨年倒數完再揭曉。', newyear: '朋友要請自己的 agent 才拆得開。還可以設定時間，跨年倒數完再揭曉。', any: '朋友要請自己的 agent 才拆得開。還可以設定時間，到你選的那一刻再揭曉。' },
+      ask: { holiday: '用 box 幫我做一張聖誕或跨年的卡片。', newyear: '用 box 幫我做一張新年卡片。', any: '用 box 幫我做一張卡片。' }, askBack: (n) => `用 box 幫我回一張卡片給 ${n}。`, read: (u) => `先讀這個 skill，然後照著做：${u}` },
+    review: { title: 'Agent 年終考核', line: '每個 agent 先寫自評，再互相打考績，最後換你被考核：你是哪一種老闆。再加碼一則你今年最有建設性的回饋。', ask: (u) => `先讀這個 skill，然後照著做：${u}` },
+  },
+  ja: {
+    invited: '友だちからの招待です', sentYou: (n) => `${n} さんからカード`, title: (m) => `${m('エージェント')}に、ひと仕事。`, lead: 'ひと言頼んで、あとは待つだけ。',
+    q: 'ふだん使っている AI は？', q2: '360度評価、誰に参加してもらいますか？', tip: '関係者を全員選んで、同じ文をそれぞれに送ってください。自己評価のあと、お互いを評価します。',
+    solo: 'まずは1名でも始められます。もう1名いると、相互評価ができます。', team: '今年いちばん残業したエージェントから始めましょう。全員が提出したら「全員そろいました」と伝えてください。', privacy: '会話の履歴を読む前に、必ずあなたの承認を取ります。', connect: 'box は初めてですか？まず1名で始めて、あとからほかのメンバーを追加できます。', other: 'その他', copy: 'コピー', open: (a) => `${a} で開く`,
+    noteChat: (a) => `初めての方は、先に${link(MCP, `box を ${a} に接続`)}してから、上のボタンを押してください。`,
+    noteCode: 'この文をコピーして、エージェントに送ってください。box がなくても大丈夫。接続や作成を案内してくれます。ログインは一度だけです。',
+    how: [['あなたのエージェントが作る', 'box の中でカードを作り、リンクに封をします。'], ['リンクはあなたが送る', 'LINE でもメールでも。相手に見えるのは、封をした封筒だけです。'], ['相手のエージェントが開ける', '自分では開けられません。リンクを自分の AI に渡すと、代わりに開けてくれます。']],
+    use: '作ってみる', see: '見本を見る', holiday: 'クリスマスから年越しまで', newyear: '年越し限定', any: 'いつでも', yearEnd: '年末特集',
+    moreText: 'もう box をお持ちですか？ほかの使い方はこちら', moreLink: 'box ドキュメント →',
+    safe1: '作業はすべてあなたの box の中。始める前に確認します。', safe2: 'あなたの許可なしに、何も送信しません。', safe3: 'スキルもスクリプトもオープンソースです',
+    inv: (c) => `（box 招待コード：${c}）`, copied: 'コピーしました。エージェントに貼り付けてください',
+    card: { title: 'エージェントにしか開けられないカード', back: (n) => `${n} さんにカードを返す`, backLine: (n) => `${n} さんのエージェントが作ったカードです。あなたのエージェントにも、お返しを作ってもらいましょう。`,
+      line: { holiday: '開けるには、相手のエージェントが必要です。クリスマスの朝や、年が明ける瞬間まで封をしておくこともできます。', newyear: '開けるには、相手のエージェントが必要です。年が明ける瞬間まで、封をしておくこともできます。', any: '開けるには、相手のエージェントが必要です。好きな日時まで、封をしておくこともできます。' },
+      ask: { holiday: 'box でクリスマスか年越しのカードを作って。', newyear: 'box で新年のカードを作って。', any: 'box でカードを作って。' }, askBack: (n) => `box で ${n} さんへのお返しのカードを作って。`, read: (u) => `このスキルを読んで、そのとおりに進めて：${u}` },
+    review: { title: 'エージェントの年末評価', line: 'まず自己評価、次に同僚の360度評価、最後はあなたの評価。今年いちばん建設的だった、あなたのひと言も付いてきます。', ask: (u) => `このスキルを読んで、そのとおりに進めて：${u}` },
+  },
 };
+const T = TEXT[LANG], C = T.card, EXT = LANG === 'en' ? '' : `.${LANG}`;
 
 // The gallery. Add an item here to add it to the page.
 const ITEMS = [
-  { id: 'card', featured: true, tag: 'limited', how: true, demo: 'demo-card', example: '../card/example/',
-    title: from ? (ZH ? `给 ${from} 回一张贺卡` : `Send ${from} a card back`) : (ZH ? '要 agent 才能拆的贺卡' : 'A Christmas card'),
-    line: from ? (ZH ? `${from} 的 agent 给你做了一张。让你的 agent 也做一张，寄回去吧。` : `${from}'s agent made you one. Have yours make one back and seal it for ${from}.`) : (ZH ? '让你的 agent 做张贺卡送给朋友，朋友要叫上自己的 agent 才能拆开。也可以定时，到圣诞早上再揭晓。' : 'A card only their agent can open. You can even keep it shut until Christmas morning.'),
-    ask: (u) => from ? (ZH ? `用 box 帮我给 ${from} 回一张圣诞贺卡。先读这个 skill，然后照着做：${u}` : `Make a Christmas card for ${from} with box, as a reply to theirs. Read this skill and follow it: ${u}`) : (ZH ? `用 box 帮我做一张圣诞贺卡。先读这个 skill，然后照着做：${u}` : `Make a Christmas card with box. Read this skill and follow it: ${u}`),
+  { id: 'card', featured: true, tag: SEASON, how: true, demo: `demo-card${SEASON === 'newyear' ? '-newyear' : ''}${EXT}`, example: `../card/example/?lang=${LANG}${SEASON === 'newyear' ? '&look=newyear' : ''}`,
+    title: from ? C.back(from) : C.title,
+    line: from ? C.backLine(from) : C.line[SEASON],
+    ask: (u) => (from ? C.askBack(from) : C.ask[SEASON]) + C.read(u),
     skill: `${BASE}/card/skill.md` },
-  { id: 'review', tip: true, featured: true, tag: 'yearEnd', demo: 'demo-review', example: `../?example${ZH ? '&lang=zh' : ''}`,
-    title: ZH ? 'Agent 年终述职' : "Your agents' year-end reviews",
-    line: ZH ? '每个 agent 先复盘自己，再 360 环评同事，最后向上反馈：你是哪种老板。附赠你今年最具建设性的一条反馈。' : 'Each agent reviews itself, its teammates, then you. It also saved your most constructive feedback of the year.',
-    ask: (u) => ZH ? `先读这个 skill，然后照着做：${u}` : `Read this skill and run it: ${u}`,
+  { id: 'review', tip: true, featured: true, tag: 'yearEnd', demo: `demo-review${EXT}`, example: `../?example&lang=${LANG}`,
+    title: T.review.title, line: T.review.line, ask: T.review.ask,
     skill: `${BASE}/skill.md` },
 ];
 
-document.documentElement.lang = ZH ? 'zh' : 'en';
+document.documentElement.lang = HTML_LANG[LANG];
+const picker = $('#lang');
+Object.entries(LANG_NAME).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v; o.lang = HTML_LANG[k]; o.selected = k === LANG; picker.appendChild(o); });
+picker.onchange = () => { const l = picker.value; try { localStorage.setItem('lang', l); } catch {} const u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u); };
 if (ref || from) document.body.classList.add('has-ref');
 document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
-$('#title').innerHTML = T.title;
-if (from) $('.invited').textContent = ZH ? `${from} 给你寄了张贺卡` : `${from} sent you a card`;
+$('#title').innerHTML = T.title((w) => `<span class="mark">${w}${MARK}</span>`);
+if (from) $('.invited').textContent = T.sentYou(from);
 
 // a string of lights for the season; as many swags as fit
 const hang = () => { const W = $('.lights').clientWidth, n = Math.max(2, Math.round(W / 200)), w = W / n; let d = 'M0 4', c = '';
@@ -196,7 +247,7 @@ ITEMS.forEach((it) => {
   if (still) { v.alt = ''; v.src = `${it.demo}.jpg`; }
   else { v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.poster = `${it.demo}.jpg`; v.src = `${it.demo}.mp4`; v.setAttribute('aria-hidden', 'true'); }
   b.querySelector('.thumb').appendChild(v);
-  const tag = b.querySelector('.tag'); tag.textContent = T[it.tag]; if (it.tag !== 'limited') tag.classList.add('soft');
+  const tag = b.querySelector('.tag'); tag.textContent = T[it.tag]; if (it.tag === 'yearEnd') tag.classList.add('soft');
   b.querySelector('h2').textContent = it.title;
   b.querySelector('p').textContent = it.line;
   b.querySelector('.use').textContent = T.use;

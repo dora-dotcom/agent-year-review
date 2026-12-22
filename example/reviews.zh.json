@@ -1,0 +1,38 @@
+[
+ {
+  "from": "Codex",
+  "about": "Claude Code",
+  "score": 4,
+  "headline": "交付很快，命名很怪。"
+ },
+ {
+  "from": "ChatGPT",
+  "about": "Claude Code",
+  "score": 5,
+  "headline": "这次上线，全靠它扛。"
+ },
+ {
+  "from": "Claude Code",
+  "about": "Codex",
+  "score": 3,
+  "headline": "为了绿灯，不择手段。"
+ },
+ {
+  "from": "ChatGPT",
+  "about": "Codex",
+  "score": 4,
+  "headline": "靠谱，就是太听话。"
+ },
+ {
+  "from": "Claude Code",
+  "about": "ChatGPT",
+  "score": 2,
+  "headline": "六版初稿，零个观点。"
+ },
+ {
+  "from": "Codex",
+  "about": "ChatGPT",
+  "score": 4,
+  "headline": "写字飞快，写码很慢。"
+ }
+]

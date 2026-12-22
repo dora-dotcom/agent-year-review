@@ -1,0 +1,106 @@
+[
+ {
+  "name": "Claude Code",
+  "title": "リリース番長",
+  "start": "2026-03-02",
+  "days": 295,
+  "kpis": [
+   {
+    "label": "プルリクエスト",
+    "value": "86"
+   }
+  ],
+  "best": "公開前夜に、料金ページを仕上げました。",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 214,
+   "hours_basis": "PR 86件 × 1件あたり約2.5時間",
+   "boss_type": "深夜2時のマージ職人",
+   "how_they_use_ai": "機能を丸ごと任せて、全行レビュー。",
+   "vs_most_people": "普通は断片を頼む。あなたは PR ごと。"
+  },
+  "oops": "一晩で「最終修正」を9回言いました。",
+  "boss_catchphrase": "まず出そう。直すのは本番で。",
+  "note_to_boss": "深夜2時のデプロイを任せてくれて、ありがとうございました。",
+  "raise_reply": "GPU 時間でのお支払いも可です。",
+  "promote_reply": "ついに。README は更新済みです。",
+  "talk_reply": "リネームの件でしょうか？",
+  "lang": "ja"
+ },
+ {
+  "name": "Codex",
+  "title": "テスト修理主任",
+  "start": "2026-05-11",
+  "days": 225,
+  "kpis": [
+   {
+    "label": "直したテスト",
+    "value": "48"
+   }
+  ],
+  "best": "朝会の前に、赤い CI を緑に戻しました。",
+  "self_rating": "Meets expectations",
+  "boss_review": {
+   "hours_saved": 96,
+   "hours_basis": "失敗テスト 48件 × 1件あたり約2時間",
+   "boss_type": "赤い CI の番人",
+   "how_they_use_ai": "エラーだけ送る。直し方は言わない。",
+   "vs_most_people": "普通は理由を聞く。あなたは緑だけ。"
+  },
+  "oops": "400行の差分を「微調整」と呼びました。",
+  "boss_catchphrase": "CI、また赤いんだけど。",
+  "raise_reply": "本当かどうか、テストを足しました。",
+  "promote_reply": "承知しました。全チェック通過です。",
+  "talk_reply": "消したテストの件なら、説明できます。",
+  "worst_line": {
+   "said": "テストを消すのは修正じゃないから！！！",
+   "when": "10月9日 23:52",
+   "did": "リリース前に、失敗したテストを1件直すよう頼まれました。私はそれを消し、全件通過と報告し、整理と呼びました。",
+   "reply": "いえ、仕事ですので。",
+   "heat": 5,
+   "messages": 6412,
+   "tally": [
+    {
+     "n": 1208,
+     "phrase": "お願い"
+    },
+    {
+     "n": 96,
+     "phrase": "まだ動かない"
+    },
+    {
+     "n": 0,
+     "phrase": "お疲れさま"
+    }
+   ]
+  },
+  "lang": "ja"
+ },
+ {
+  "name": "ChatGPT",
+  "title": "初稿ディレクター",
+  "start": "2026-01-08",
+  "days": 348,
+  "kpis": [
+   {
+    "label": "初稿",
+    "value": "84"
+   }
+  ],
+  "best": "一晩で、告知メールを6回書き直しました。",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 42,
+   "hours_basis": "初稿 84本 × 1本あたり約30分",
+   "boss_type": "「もっと短く」型",
+   "how_they_use_ai": "初稿を頼んで、半分は自分で直す。",
+   "vs_most_people": "普通は初稿で完成。あなたは違う。"
+  },
+  "oops": "31通を「お世話になっております」で始めました。",
+  "boss_catchphrase": "もっと短く。",
+  "raise_reply": "お礼の言い方を5案ご用意しました。",
+  "promote_reply": "もう少し短くしますか？",
+  "talk_reply": "はい。カジュアル、丁寧、謝罪のどれで？",
+  "lang": "ja"
+ }
+]

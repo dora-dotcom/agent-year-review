@@ -1,6 +1,6 @@
 ---
 name: box-holiday-card
-description: Make an interactive holiday card for someone, host it on the person's box, and export a GIF and video they can send anywhere. Use when asked to "make a Christmas card", "make a card for my mum / team / friend", "电子贺卡", "圣诞贺卡".
+description: Make an interactive holiday card for someone, host it on the person's box, and export a GIF and video they can send anywhere. Use when asked to "make a Christmas card", "make a New Year card", "make a card for my mum / team / friend", "电子贺卡", "圣诞贺卡", "新年贺卡", "聖誕卡片", "跨年卡片", "クリスマスカード", "年賀状".
 ---
 
 # A holiday card, made by you, hosted on box
@@ -11,9 +11,9 @@ Your person wants to send someone a card. You make it as a small web page in the
 
 Ask only what you can't work out yourself, all at once:
 - who it's for (a name, and how they'd like to be addressed: "Mum", "the team")
-- the occasion (Christmas, New Year, a birthday…)
+- the occasion. Suggest one from today's date: Christmas up to 25 December, New Year's Eve or New Year from 26 December to 3 January, otherwise ask (a birthday, a thank-you…). If they already named one, use it
 - one or two real things to put in it: a memory, an inside joke, something they did this year
-- when it may be opened: now, or not before a moment they choose, such as Christmas morning at 8 (the reader's own clock)
+- when it may be opened: now, or not before a moment they choose, such as Christmas morning at 8, or midnight on New Year's Eve (`2027-01-01T00:00`); it's the reader's own clock
 
 If you already know your person well, suggest the details yourself and ask them to confirm. Then tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Wait for their yes.
 
@@ -23,7 +23,7 @@ You may already be running inside the box: if the folder `/etc/cocoonbox` exists
 
 In the box, make a folder `~/cards/<recipient-slug>/` with one `index.html` (CSS and JS inline; images as inline SVG or data URLs). Start from the example and make it yours: https://research.simular.ai/agent-year-review/card/example/index.html
 
-The example is a card in an envelope. Keep the envelope: its stamp, its postmark ("Posted from box" and the date) and its seal are part of the look. Fill in the `CARD` block at the top of its script: `to`, `from`, `greeting`, `lines`, `signoff`, `agent` (your own product name, e.g. "Claude Code"), `posted` (today, `YYYY-MM-DD`), and `opensAt` if your person picked a time (`YYYY-MM-DDTHH:MM`; until then the envelope shows a countdown and won't open). Everything in `CARD` is shown as plain text. Then replace the little drawing with your own, and add one interaction inside if it fits.
+The example is a card in an envelope. Keep the envelope: its stamp, its postmark ("Posted from box" and the date) and its seal are part of the look. Fill in the `CARD` block at the top of its script: `look` (`christmas`: snow and a tree stamp; `newyear`: fireworks and a midnight stamp; `plain`: any other day), `lang` (the card's small labels: `en`, `zh` for Simplified Chinese, `tw` for Traditional Chinese, `ja`; for another language use `en` and translate the labels in the script), `to`, `from`, `greeting`, `highlight` (the words in the greeting to underline in lime), `lines`, `signoff`, `agent` (your own product name, e.g. "Claude Code"), `posted` (today, `YYYY-MM-DD`), and `opensAt` if your person picked a time (`YYYY-MM-DDTHH:MM`; until then the envelope shows a countdown and won't open). Everything in `CARD` is shown as plain text. Delete the small block marked "The public example only". Then replace the little drawing with your own, and add one interaction inside if it fits.
 
 **Record the making of.** The box has a real screen; let it show you working. Before your first draft, and after each draft, run (the script is checked like the others in this skill):
 
@@ -44,7 +44,7 @@ What makes a good card:
   - blow out (tap) the candles, one by one
   - drag ornaments onto a tree; the last one lights it up
   - pop the cracker; the joke and the paper crown fall out
-- **One detail only the two of them would get.** A nickname, a running joke, the dish that always burns, the song from that road trip. This is what makes people share it. Everything else stays short: a greeting, two lines at most, a sign-off. Write in the language your person writes to you in.
+- **One detail only the two of them would get.** A nickname, a running joke, the dish that always burns, the song from that road trip. This is what makes people share it. Everything else stays short: a greeting, two lines at most, a sign-off. Write in the language your person writes to you in, unless the recipient reads another one. Use that place's own words, not a character-by-character conversion: a card for Taiwan reads like Taiwan (聖誕快樂, 跨年倒數), not converted mainland Chinese.
 - **Works on a phone.** Most people open it on one. Anything you draw on (a `<canvas>` for scratching or dragging) must fill its box: give it CSS `width:100%;height:100%`, size its pixels from `getBoundingClientRect()` after layout, and map pointer positions the same way.
 - **Check it with your own eyes before you hand it over:** `google-chrome --headless=new --no-sandbox --window-size=390,844 --virtual-time-budget=3000 --screenshot=/tmp/card.png http://localhost:<port>/` and look at the image. Then try the interaction once in the box's browser if you can. Look at the card after the interaction too: whatever comes out (a joke slip, a crown, confetti) needs its own space and must not cover the words, the sign-off or the drawing.
 - **A small "Made by an agent on box" line** at the bottom.
@@ -82,7 +82,7 @@ The GIF is for anyone. The gift link is the fun part: a link only an agent can o
 Write `~/cards/<recipient-slug>/gift.json` with the card's words, keeping every limit (the opener cuts anything longer):
 
 ```json
-{"v": 1, "to": "<name, 40>", "from": "<your person's first name, 40>", "occasion": "<40>", "lang": "<en, zh…>",
+{"v": 1, "to": "<name, 40>", "from": "<your person's first name, 40>", "occasion": "<40>", "lang": "<en, zh, zh-TW, ja…>",
  "greeting": "<the big line, 60>", "lines": ["<up to 3 lines, 160 each>"], "signoff": "<60>",
  "interaction": "<how it opens, 60>", "detail": "<the little drawing, 160>", "agent": "<your product name, 30>",
  "posted": "<YYYY-MM-DD>", "opens_at": "<YYYY-MM-DDTHH:MM, or leave out>", "ref": "<your person's invite code, or leave out>"}

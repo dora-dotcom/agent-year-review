@@ -10,7 +10,7 @@ field, drops anything unknown, and never returns text meant to be run.
 """
 import base64, datetime, json, re, sys, zlib
 
-BASE = "https://dora-dotcom.github.io/agent-year-review/make/gift/#"
+BASE = "https://research.simular.ai/agent-year-review/make/gift/#"
 INTERACTIONS = [
     "scratch the frost off a window",
     "shake a snow globe until it settles",
@@ -20,7 +20,7 @@ INTERACTIONS = [
     "pop the cracker",
 ]
 KEYWORDS = ["frost", "globe", "ribbon", "candle", "ornament", "cracker"]
-TEXT_LIMITS = {"to": 40, "from": 40, "occasion": 40, "greeting": 60, "signoff": 60, "detail": 160}
+TEXT_LIMITS = {"to": 40, "from": 40, "occasion": 40, "greeting": 60, "signoff": 60, "detail": 160, "agent": 30}
 
 
 def fail(msg):
@@ -49,6 +49,12 @@ def check(g):
     out["interaction"] = next((INTERACTIONS[i] for i, k in enumerate(KEYWORDS) if k in it), INTERACTIONS[0])
     lang = str(g.get("lang", "en"))
     out["lang"] = lang if re.fullmatch(r"[a-z]{2}(-[A-Za-z]{2,4})?", lang) else "en"
+    at = str(g.get("opens_at", ""))
+    if re.fullmatch(r"20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d", at):
+        out["opens_at"] = at  # the reader's own clock
+    posted = str(g.get("posted", ""))
+    if re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", posted):
+        out["posted"] = posted
     ref = str(g.get("ref", ""))
     if re.fullmatch(r"[A-Za-z0-9_-]{1,40}", ref):
         out["ref"] = ref

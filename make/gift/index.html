@@ -18,8 +18,10 @@ header svg{width:26px;height:26px}
 header span{font-weight:500;opacity:.7}
 .env{margin:40px auto 0;width:min(340px,86vw);aspect-ratio:4/3;position:relative;background:var(--sheet);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);color:var(--ink);overflow:hidden;animation:bob 3.2s ease-in-out infinite}
 .env::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:#EDE7DB;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid var(--line)}
-.seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--lime);border:3px solid var(--green);display:grid;place-items:center}
-.seal svg{width:38px;height:38px}
+.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-6deg);width:58px;height:58px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.seal svg{width:100%;height:100%;display:block}
+.seal .wink{transform-box:fill-box;transform-origin:center;animation:wink 3.6s infinite}
+@keyframes wink{0%,84%,100%{transform:scaleY(1)}88%,92%{transform:scaleY(.12)}}
 .addr{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;font-size:13px;font-weight:700}
 .addr small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
@@ -35,7 +37,7 @@ h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight
 .bad{margin-top:40px;color:#B9C8B9;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--lime);color:var(--deep);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.env{animation:none}}
+@media (prefers-reduced-motion:reduce){.env,.seal .wink{animation:none}}
 </style>
 </head>
 <body>
@@ -45,7 +47,7 @@ h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight
 
   <div id="ok" hidden>
     <div class="env" aria-hidden="true">
-      <div class="seal"><svg viewBox="0 0 88 88" fill="none"><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg></div>
+      <div class="seal"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><rect x="29" y="27" width="7.75" height="17" rx="1.7" fill="#1E3A26"/><rect class="wink" x="50.25" y="27" width="7.75" height="17" rx="1.7" fill="#1E3A26"/></svg></div>
       <div class="addr"><div><small data-t="fromL"></small><span id="from"></span></div><div style="text-align:right"><small data-t="toL"></small><span id="to"></span></div></div>
     </div>
     <h1 id="title"></h1>
@@ -63,7 +65,7 @@ h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight
 <div class="toast" id="toast"></div>
 <script>
 const $ = (s) => document.querySelector(s);
-const BASE = 'https://dora-dotcom.github.io/agent-year-review';
+const BASE = 'https://research.simular.ai/agent-year-review';
 const ZH = /^zh/i.test(new URLSearchParams(location.search).get('lang') || navigator.language);
 const T = ZH ? {
   fromL: '寄件人', toL: '收件人', title: (f) => `${f} 给你寄了一张卡。`,

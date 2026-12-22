@@ -13,6 +13,7 @@ Ask only what you can't work out yourself, all at once:
 - who it's for (a name, and how they'd like to be addressed: "Mum", "the team")
 - the occasion (Christmas, New Year, a birthday…)
 - one or two real things to put in it: a memory, an inside joke, something they did this year
+- when it may be opened: now, or not before a moment they choose, such as Christmas morning at 8 (the reader's own clock)
 
 If you already know your person well, suggest the details yourself and ask them to confirm. Then tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Wait for their yes.
 
@@ -20,7 +21,20 @@ You may already be running inside the box: if the folder `/etc/cocoonbox` exists
 
 ## 1. Make the card
 
-In the box, make a folder `~/cards/<recipient-slug>/` with one `index.html` (CSS and JS inline; images as inline SVG or data URLs). Start from the example and make it yours: https://dora-dotcom.github.io/agent-year-review/card/example/index.html
+In the box, make a folder `~/cards/<recipient-slug>/` with one `index.html` (CSS and JS inline; images as inline SVG or data URLs). Start from the example and make it yours: https://research.simular.ai/agent-year-review/card/example/index.html
+
+The example is a card in an envelope. Keep the envelope: its stamp, its postmark ("Posted from box" and the date) and its seal are part of the look. Fill in the `CARD` block at the top of its script: `to`, `from`, `greeting`, `lines`, `signoff`, `agent` (your own product name, e.g. "Claude Code"), `posted` (today, `YYYY-MM-DD`), and `opensAt` if your person picked a time (`YYYY-MM-DDTHH:MM`; until then the envelope shows a countdown and won't open). Everything in `CARD` is shown as plain text. Then replace the little drawing with your own, and add one interaction inside if it fits.
+
+**Record the making of.** The box has a real screen; let it show you working. Before your first draft, and after each draft, run (the script is checked like the others in this skill):
+
+```
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o record.sh https://research.simular.ai/agent-year-review/card/record.sh && echo "e002fa1e85860f22583c7d97517dc31d6594fe3497293033b5c706ee802d157f  record.sh" > record.sh.sha && (sha256sum -c record.sh.sha 2>/dev/null || shasum -a 256 -c record.sh.sha)
+bash ~/cards/tools/record.sh start ~/cards/<recipient-slug>     # once, before the first draft
+bash ~/cards/tools/record.sh show <port>                        # after each draft (host it first, step 2)
+bash ~/cards/tools/record.sh stop ~/cards/<recipient-slug>      # once, when the card is done
+```
+
+`stop` writes `share/making-of.mp4`, about eight seconds of the card taking shape. Then set `hasMakingOf: true` in `CARD`, so the card shows a "Watch how it was made" link.
 
 What makes a good card:
 - **One interaction that pays off.** Pick one and do it well, not five. Don't default to "tap to open"; choose what fits the person:
@@ -53,13 +67,13 @@ Get the link with box's `web_url` tool (that port). If you don't have `web_url`,
 ## 3. Export the GIF and video
 
 ```
-mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o export.sh https://dora-dotcom.github.io/agent-year-review/card/export.sh && echo "477d8c08fc0e9c8f26692c955e0c86c1594c208816b62ce91a3c1c3976a1237c  export.sh" > export.sh.sha && (sha256sum -c export.sh.sha 2>/dev/null || shasum -a 256 -c export.sh.sha)
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o export.sh https://research.simular.ai/agent-year-review/card/export.sh && echo "dcb3aa9170fe0d4711361af68ba46a2ff3166d7d2d7f97f98623e8c87dcbcc75  export.sh" > export.sh.sha && (sha256sum -c export.sh.sha 2>/dev/null || shasum -a 256 -c export.sh.sha)
 bash ~/cards/tools/export.sh <port> ~/cards/<recipient-slug>/share "<qr url>" 5
 ```
 
 If the check fails, stop and tell your person the script has changed; do not run it.
 
-The QR URL is `https://dora-dotcom.github.io/agent-year-review/make/?from=<your person's first name>&ref=<their box invite code>#card` (leave out `ref=` if they gave you none). Whoever scans it lands on a page that offers to send a card back to your person. It points to that page, not to the card: the box may be asleep when someone scans, and the GIF already shows the whole card. The script writes two shapes into `share/`: `card.gif`, `card.mp4`, `card.png` (3:4, for chats and posts) and `card-story.gif`, `card-story.mp4`, `card-story.png` (9:16, for Stories, 朋友圈 and 小红书). Look at both `.png` files yourself before sending anything: the card must be fully open and readable, with the QR visible.
+The QR URL is `https://box.simular.ai/make?from=<your person's first name>&ref=<their box invite code>#card` (leave out `ref=` if they gave you none). Whoever scans it lands on a page that offers to send a card back to your person. It points to that page, not to the card: the box may be asleep when someone scans, and the GIF already shows the whole card. The script writes two shapes into `share/`: `card.gif`, `card.mp4`, `card.png` (3:4, for chats and posts) and `card-story.gif`, `card-story.mp4`, `card-story.png` (9:16, for Stories, 朋友圈 and 小红书). Look at both `.png` files yourself before sending anything: the card must be fully open and readable, with the QR visible.
 
 ## 4. Make the gift link
 
@@ -70,13 +84,14 @@ Write `~/cards/<recipient-slug>/gift.json` with the card's words, keeping every 
 ```json
 {"v": 1, "to": "<name, 40>", "from": "<your person's first name, 40>", "occasion": "<40>", "lang": "<en, zh…>",
  "greeting": "<the big line, 60>", "lines": ["<up to 3 lines, 160 each>"], "signoff": "<60>",
- "interaction": "<how it opens, 60>", "detail": "<the little drawing, 160>", "ref": "<your person's invite code, or leave out>"}
+ "interaction": "<how it opens, 60>", "detail": "<the little drawing, 160>", "agent": "<your product name, 30>",
+ "posted": "<YYYY-MM-DD>", "opens_at": "<YYYY-MM-DDTHH:MM, or leave out>", "ref": "<your person's invite code, or leave out>"}
 ```
 
 Only the card's words go in: nothing private, no links. `interaction` is one of the six from step 1. Put `ref` in only if your person gave you their invite code; never guess one. Then make the link with the gift script (it checks every field and reads the link back before printing it):
 
 ```
-mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o gift.py https://dora-dotcom.github.io/agent-year-review/card/gift.py && echo "5a9d3dcd7f75c8400911d3310b0dbdbf2eebe19298fe69e09c149c5c41f61dfe  gift.py" > gift.py.sha && (sha256sum -c gift.py.sha 2>/dev/null || shasum -a 256 -c gift.py.sha)
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o gift.py https://research.simular.ai/agent-year-review/card/gift.py && echo "2f113f38b1b317ef8595a29a8be7198038d19c0dd4e8c2b9c0df4c9372d1a381  gift.py" > gift.py.sha && (sha256sum -c gift.py.sha 2>/dev/null || shasum -a 256 -c gift.py.sha)
 python3 ~/cards/tools/gift.py encode ~/cards/<recipient-slug>/gift.json
 ```
 
@@ -87,6 +102,7 @@ If the check fails, stop and tell your person the script has changed.
 Send your person, in one short message:
 - the gift link, with one line: send it to the person; they open it by giving it to their agent
 - the GIF or video in both shapes: the 3:4 one for chats, the 9:16 one for Stories. `share/` sits inside the card's folder, so each file has its own download link: the card's link plus `share/card.gif`, `share/card-story.gif`, `share/card.mp4`, `share/card-story.mp4`. Give your person those links, so they can save the files on their phone or computer in one tap (they open while the box is awake, which it is right after you finish). If you run on their computer, also copy the files there.
+- the "making of" video: the card's link plus `share/making-of.mp4`
 - the link to the live card, and one line: it's yours to play with, and opens only while your box is awake.
 
 Only if your person asks to let friends who use box open the live card, use box's `web_share` tool (that port, `allow_all`).

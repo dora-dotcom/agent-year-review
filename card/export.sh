@@ -5,7 +5,7 @@
 # Usage: bash export.sh <port> <out-dir> [qr-url] [seconds]
 # The card must play its opening by itself when opened with ?autoplay.
 set -euo pipefail
-PORT=${1:?port}; OUT=${2:?out dir}; QR=${3:-https://box.simular.ai/}; SECS=${4:-5}
+PORT=${1:?port}; OUT=${2:?out dir}; QR=${3:-https://box.simular.ai/make}; SECS=${4:-5}
 FPS=10; DBG=9333
 mkdir -p "$OUT"
 URL="http://localhost:$PORT/?autoplay&qr=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$QR")"

@@ -248,7 +248,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const get = (u, d) => fetch(u).then((r) => (r.ok ? r.json() : d)).catch(() => d);
-const SKILL_URL = 'https://dora-dotcom.github.io/agent-year-review/skill.md';
+const SKILL_URL = 'https://research.simular.ai/agent-year-review/skill.md';
 const MARK = 'M3 11.5C40 8.5 95 6.5 150 5.6 168 5.3 184 4.3 196.5 3.2 199.6 3 200 7 197.2 7.6 184 9.4 167 10.6 150 11.1 97 12.2 47 13.8 5.5 15.3 1.4 15.5 0 11.8 3 11.5Z';
 const marked = (w) => `<span class="mark">${esc(w)}<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="${MARK}"/></svg></span>`;
 const slug = (n) => String(n || '').toLowerCase().trim().replace(/\s+/g, '-');
@@ -386,7 +386,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <button id="copyAsk"><img src="logos/claude-code.svg" alt="">Copy for any agent</button>
     </div>
     <p class="ask muted" ${R(6)}>Nothing is sent until you press send.</p>
-    <ul class="safe muted" ${R(7)}><li>Writes to one folder in your box</li><li>Asks you before it starts</li><li>Only you can see the page</li><li>Open source: <a href="https://github.com/dora-dotcom/agent-year-review" target="_blank" rel="noopener">see the skill and script</a></li></ul>${foot}</div></div>`);
+    <ul class="safe muted" ${R(7)}><li>Writes to one folder in your box</li><li>Asks you before it starts</li><li>Only you can see the page</li><li>Open source: <a href="https://github.com/simular-ai/agent-year-review" target="_blank" rel="noopener">see the skill and script</a></li></ul>${foot}</div></div>`);
 
   const stage = $('#stage');
   stage.innerHTML = S.map((h) => `<section class="slide">${h}</section>`).join('');
@@ -434,7 +434,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   const sheet = $('#sheet');
   $('#share').onclick = (e) => { e.stopPropagation(); sheet.classList.toggle('on'); };
   document.addEventListener('click', (e) => { if (!sheet.contains(e.target)) sheet.classList.remove('on'); });
-  const fullUrl = invite.code ? `https://box.simular.ai/?ref=${encodeURIComponent(invite.code)}` : 'https://box.simular.ai/';
+  const fullUrl = invite.code ? `https://box.simular.ai/make?ref=${encodeURIComponent(invite.code)}` : 'https://box.simular.ai/make';
   let qrSvg = '';
   try { const q = qrcode(0, 'M'); q.addData(fullUrl); q.make(); qrSvg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
   sheet.querySelectorAll('button').forEach((b) => (b.onclick = () => { sheet.classList.remove('on'); shareSlide(b.dataset.qr === '1' && qrSvg); }));

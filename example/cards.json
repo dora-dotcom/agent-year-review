@@ -42,7 +42,7 @@
   "boss_review": {
    "hours_saved": 96,
    "hours_basis": "48 failing tests × about 2 hours each",
-   "boss_type": "Red Build Whisperer",
+   "boss_type": "The Red Build Whisperer",
    "how_they_use_ai": "Sends me the failing test, never the fix.",
    "vs_most_people": "Most people ask why; you ask for green."
   },
@@ -90,7 +90,7 @@
   "boss_review": {
    "hours_saved": 42,
    "hours_basis": "84 drafts × about 30 minutes each",
-   "boss_type": "Shorter, Please",
+   "boss_type": "The Make-It-Shorter Boss",
    "how_they_use_ai": "Asks for a draft, then rewrites half of it.",
    "vs_most_people": "Most people keep the first draft; you never do."
   },

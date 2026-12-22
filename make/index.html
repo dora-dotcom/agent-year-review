@@ -33,9 +33,24 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
 .thumb{background:#13261A;aspect-ratio:4/3;overflow:hidden;position:relative}
 .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .featured .thumb{aspect-ratio:auto;height:440px}
-.lights{height:40px;margin:14px 0 -6px;pointer-events:none}.lights svg{width:100%;height:100%;overflow:visible}
-.bulb{animation:tw 2.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.bulb{animation:none}}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.crew{display:flex;align-items:flex-end;gap:8px;flex:none;padding-right:12px;pointer-events:none}
+.crew{position:relative;z-index:1;margin-bottom:1px;transition:transform .15s}.wrap:has(.grid>.item:first-child:hover) .crew{transform:translateY(-2px)}.crew svg{overflow:visible}
+.crew i{display:block;flex:none;width:64px;height:64px;transform-origin:50% 100%}.crew svg,.crew img{display:block;width:100%;height:100%}
+.crew .a{background:var(--sheet);border:1.5px solid var(--green,#1E3A26);border-bottom-width:4px;border-radius:17px;padding:12px;animation:hop 9.6s ease-in-out infinite;animation-delay:var(--d)}
+.crew .o{width:52px;height:52px;animation:nudge 9.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes hop{0%,7%,100%{transform:none}2%{transform:scale(1.06,.9)}4%{transform:translateY(-12px) rotate(-5deg)}6%{transform:scale(1.05,.93)}}
+@keyframes nudge{0%,4%,9%,100%{transform:none}5.5%{transform:rotate(7deg)}7%{transform:rotate(-4deg)}}
+.crew .w{position:relative;flex:none}
+.crew .say1{position:absolute;bottom:calc(100% + 24px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--sheet);border:2px solid #1E3A26;border-radius:16px;padding:10px 16px;font-weight:800;font-size:16px;line-height:1.3;opacity:0;transform-origin:50% 100%;animation:pop 9.6s ease-out infinite;animation-delay:var(--d)}
+.crew .say1::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;margin:-6px 0 0 -7px;background:var(--sheet);border:solid #1E3A26;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.crew .w:last-of-type .say1{left:auto;right:-70px;translate:none}.crew .w:last-of-type .say1::after{left:auto;right:98px}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}3%{opacity:1;transform:scale(1.04)}5%,31%{opacity:1;transform:none}33.3%,100%{opacity:0;transform:scale(.9)}}
+.lang{appearance:none;-webkit-appearance:none;padding-right:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%231A1A1A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center}
+@media (min-width:600px){html:lang(zh) h1{white-space:nowrap;font-size:52px}}
+@media (min-width:701px) and (max-width:1039px){h1,html:lang(zh) h1{font-size:5vw}.crew{gap:.8vw}.crew i{width:6.3vw;height:6.3vw}.crew .a{padding:1.2vw}.crew .o{width:5.1vw;height:5.1vw}.crew .say1{font-size:14px;padding:8px 13px}.crew .w:first-of-type .say1{left:0;translate:none}.crew .w:first-of-type .say1::after{left:3.1vw}}
+@media (max-width:700px){.top{display:block}.crew{justify-content:space-between;padding:0 16px}.crew .say1{display:none}.crew i{width:42px;height:42px}.crew .a{padding:8px;border-radius:12px}.crew .o{width:36px;height:36px}.intro{margin-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.crew i,.crew .say1{animation:none!important}.crew .w:first-of-type .say1{opacity:1}}
 .acts{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}.see{color:var(--ink);font-weight:700;font-size:14px;text-underline-offset:3px;padding:10px 0}
 .use:focus-visible,.see:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px}
@@ -89,13 +104,14 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
     <span class="right"><span class="invited" data-t="invited"></span><select class="lang" id="lang" aria-label="Language"></select></span>
   </header>
 
-  <div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none"></svg></div>
-
+  <div class="top">
   <section class="intro">
     <div class="eyebrow">Make</div>
     <h1 id="title"></h1>
     <p class="lead" data-t="lead"></p>
   </section>
+  <div class="crew" aria-hidden="true"><div class="w" style="--d:0.0s"><span class="say1" data-t="say1"></span><i class="a"><img src="../logos/claude-code.svg" alt=""></i></div><i class="o" style="--d:0s"><svg viewBox="0 0 48 48"><rect x="3" y="14" width="42" height="33" rx="4" fill="#EFE7D3" stroke="#1E3A26" stroke-width="2.5"/><path d="M4 17l20 16 20-16" fill="none" stroke="#1E3A26" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="26" width="12" height="12" rx="3" fill="#C6FF00" stroke="#1E3A26" stroke-width="2.5"/></svg></i><div class="w" style="--d:3.2s"><span class="say1" data-t="say2"></span><i class="a"><img src="../logos/codex.svg" alt=""></i></div><i class="o" style="--d:3.2s"><svg viewBox="0 0 48 48"><path d="M16 26 12 47l12-6 12 6-4-21z" fill="#2F6BC0" stroke="#1E3A26" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="17" r="14" fill="#7DB8FF" stroke="#1E3A26" stroke-width="2.5"/><circle cx="24" cy="17" r="7.5" fill="#FFFDF8" stroke="#1E3A26" stroke-width="2.5"/></svg></i><div class="w" style="--d:6.4s"><span class="say1" data-t="say3"></span><i class="a"><img src="../logos/deepseek.svg" alt=""></i></div><i class="o" style="--d:6.4s"><svg viewBox="0 0 48 48"><path d="M24 14c-4-12-16-9-13-3 2 3 8 3 13 3zM24 14c4-12 16-9 13-3-2 3-8 3-13 3z" fill="#C6FF00" stroke="#1E3A26" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="23" width="36" height="24" rx="3" fill="#E5432F" stroke="#1E3A26" stroke-width="2.5"/><rect x="3" y="14" width="42" height="10" rx="3" fill="#E5432F" stroke="#1E3A26" stroke-width="2.5"/><path d="M24 14v33" stroke="#C6FF00" stroke-width="6"/></svg></i></div>
+  </div>
 
   <div class="grid" id="grid"></div>
 
@@ -138,6 +154,7 @@ const MARK = '<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 1
 const link = (h, t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`, MCP = 'https://box.simular.ai/docs/mcp';
 const TEXT = {
   en: {
+    say1: 'On it.', say2: 'Sealing the envelope.', say3: 'Your review is ready, boss.',
     invited: 'A friend invited you', sentYou: (n) => `${n} sent you a card`, title: (m) => `Have your ${m('agents')} make something.`, lead: 'Say the word, then sit back.',
     q: 'Which AI do you use?', q2: "Who's in this 360?", tip: 'Loop in the whole team. Same message to each. They self-review, then review each other.',
     solo: 'One is enough to start. Add another to unlock peer reviews.', team: 'Start with whoever worked the most overtime. When everyone has filed, tell it “everyone is in.”', privacy: 'They ask before reading your chats.', connect: 'New to box? Start with one. It sets you up, then you add the rest.', other: 'Other', copy: 'Copy', open: (a) => `Open in ${a}`,
@@ -154,6 +171,7 @@ const TEXT = {
     review: { title: "Your agents' year-end reviews", line: 'Each agent reviews itself, its teammates, then you. It also saved your most constructive feedback of the year.', ask: (u) => `Read this skill and run it: ${u}` },
   },
   zh: {
+    say1: '收到，马上。', say2: '信封封好了。', say3: '老板，你的考评出来了。',
     invited: '朋友邀请你', sentYou: (n) => `${n} 给你寄了张贺卡`, title: (m) => `让你的 ${m('agent')} 露一手。`, lead: '吩咐一句，坐等成品。',
     q: '你平时用哪个 AI？', q2: '这次 360，拉谁进来对齐？', tip: '相关方都拉进来，同一句话挨个发一遍。先自评，再互评，形成闭环。',
     solo: '单人也能先跑起来，再拉一个，360 才能闭环。', team: '先找今年加班最多的那个牵头。各方交齐后，回它一句“到齐了”，由它收口。', privacy: '翻聊天记录之前，会先走你的审批。', connect: '第一次用 box？先跑通一个，再拉其他的进场。', other: '其他', copy: '复制', open: (a) => `去 ${a} 打开`,
@@ -170,6 +188,7 @@ const TEXT = {
     review: { title: 'Agent 年终述职', line: '每个 agent 先复盘自己，再 360 环评同事，最后向上反馈：你是哪种老板。附赠你今年最具建设性的一条反馈。', ask: (u) => `先读这个 skill，然后照着做：${u}` },
   },
   tw: {
+    say1: '收到，馬上來。', say2: '信封封好了。', say3: '老闆，你的考核出爐了。',
     invited: '朋友邀請你', sentYou: (n) => `${n} 寄了張卡片給你`, title: (m) => `讓你的 ${m('agent')} 露一手。`, lead: '交代一句，等著收就好。',
     q: '你平常用哪個 AI？', q2: '這次 360 考核，要找誰一起來？', tip: '相關的人都拉進來，同一句話每個都貼一次。先自評，再互評，最後一起檢討你。',
     solo: '一個也能先開始，再找一個，才有人可以互評。', team: '先找今年加班最兇的那個帶頭。大家都交了，回它一句「到齊了」，它就會收尾。', privacy: '要看聊天紀錄之前，會先請你簽核。', connect: '第一次用 box？先搞定一個，再把其他的拉進來。', other: '其他', copy: '複製', open: (a) => `到 ${a} 開啟`,
@@ -186,6 +205,7 @@ const TEXT = {
     review: { title: 'Agent 年終考核', line: '每個 agent 先寫自評，再互相打考績，最後換你被考核：你是哪一種老闆。再加碼一則你今年最有建設性的回饋。', ask: (u) => `先讀這個 skill，然後照著做：${u}` },
   },
   ja: {
+    say1: '了解です。', say2: '封筒、閉じました。', say3: '上司評価、できました。',
     invited: '友だちからの招待です', sentYou: (n) => `${n} さんからカード`, title: (m) => `${m('エージェント')}に、ひと仕事。`, lead: 'ひと言頼んで、あとは待つだけ。',
     q: 'ふだん使っている AI は？', q2: '360度評価、誰に参加してもらいますか？', tip: '関係者を全員選んで、同じ文をそれぞれに送ってください。自己評価のあと、お互いを評価します。',
     solo: 'まずは1名でも始められます。もう1名いると、相互評価ができます。', team: '今年いちばん残業したエージェントから始めましょう。全員が提出したら「全員そろいました」と伝えてください。', privacy: '会話の履歴を読む前に、必ずあなたの承認を取ります。', connect: 'box は初めてですか？まず1名で始めて、あとからほかのメンバーを追加できます。', other: 'その他', copy: 'コピー', open: (a) => `${a} で開く`,
@@ -206,7 +226,7 @@ const T = TEXT[LANG], C = T.card, EXT = LANG === 'en' ? '' : `.${LANG}`;
 
 // The gallery. Add an item here to add it to the page.
 const ITEMS = [
-  { id: 'card', featured: true, tag: SEASON, how: true, demo: `demo-card${SEASON === 'newyear' ? '-newyear' : ''}${EXT}`, example: `../card/example/?lang=${LANG}${SEASON === 'newyear' ? '&look=newyear' : ''}`,
+  { id: 'card', featured: true, tag: SEASON, how: true, demo: `demo-card${SEASON === 'newyear' ? '-newyear' : ''}${EXT}`, example: `../card/showcase/?lang=${LANG}${SEASON === 'newyear' ? '&look=newyear' : ''}`,
     title: from ? C.back(from) : C.title,
     line: from ? C.backLine(from) : C.line[SEASON],
     ask: (u) => (from ? C.askBack(from) : C.ask[SEASON]) + C.read(u),
@@ -225,11 +245,6 @@ document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t
 $('#title').innerHTML = T.title((w) => `<span class="mark">${w}${MARK}</span>`);
 if (from) $('.invited').textContent = T.sentYou(from);
 
-// a string of lights for the season; as many swags as fit
-const hang = () => { const W = $('.lights').clientWidth, n = Math.max(2, Math.round(W / 200)), w = W / n; let d = 'M0 4', c = '';
-  for (let a = 0; a < n; a++) { d += ` Q${a * w + w / 2} 44 ${(a + 1) * w} 4`; for (let k = 1; k < 6; k++) { const t = k / 6, i = a * 5 + k; c += `<circle class="bulb" cx="${(a + t) * w}" cy="${4 + 80 * t * (1 - t) + 5}" r="4.5" fill="${i % 3 === 1 ? '#FFFDF8' : '#C6FF00'}" stroke="#1E3A26" style="animation-delay:${(i % 5) * .4}s"/>`; } }
-  $('#lights').setAttribute('viewBox', `0 0 ${W} 40`); $('#lights').innerHTML = `<path d="${d}" stroke="#1E3A26" stroke-width="1.5" fill="none"/>${c}`; };
-hang(); addEventListener('resize', hang);
 
 const mark = document.querySelector('.brand svg').outerHTML;
 const HOW = [
@@ -269,7 +284,7 @@ const APPS = [
   { id: 'gemini', name: 'Gemini', logo: 'gemini' },
   { id: 'hermes', name: 'Hermes', logo: 'hermes' },
   { id: 'openclaw', name: 'OpenClaw', logo: 'openclaw' },
-  { id: 'opencode', name: 'OpenCode', logo: 'opencode' },
+  { id: 'deepseek', name: 'DeepSeek Harness', logo: 'deepseek' },
   { id: 'grok-bot', name: 'Grok Bot', logo: 'grok-bot' },
   { id: 'muse', name: 'Muse', logo: 'muse' },
   { id: 'other', name: null, logo: null },

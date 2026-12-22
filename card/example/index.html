@@ -113,19 +113,6 @@ const CARD = {
   hasMakingOf: false,                // true once share/making-of.mp4 exists
 };
 // ----
-// The public example only: ?lang and ?look show the same card in another language or season. Delete this block in a real card.
-(() => {
-  const q = new URLSearchParams(location.search), l = q.get('lang'), n = q.get('look') === 'newyear';
-  const X = {
-    en: ['Mum', 'Sam', 'Merry Christmas.', 'Christmas', 'Thanks for every Sunday call, even the ones where I only said "fine".', 'Love, Sam', 'Happy New Year.', 'New Year', 'Next year I promise to say more than "fine" on our Sunday calls.'],
-    zh: ['妈妈', '小满', '圣诞快乐。', '圣诞', '谢谢你每个周日的电话，哪怕我只会说“挺好的”。', '爱你的小满', '新年快乐。', '新年', '明年周日的电话，我保证不只说“挺好的”。'],
-    tw: ['媽', '小滿', '聖誕快樂。', '聖誕', '謝謝妳每個禮拜天的電話，雖然我都只會說「還好啊」。', '愛妳的小滿', '新年快樂。', '新年', '明年禮拜天的電話，我保證不只說「還好啊」。'],
-    ja: ['お母さん', 'ミナ', 'メリークリスマス。', 'クリスマス', '毎週日曜の電話、ありがとう。「元気だよ」しか言わない日も、うれしかったです。', 'ミナより', 'あけましておめでとう。', 'おめでとう', '来年の日曜の電話では、「元気だよ」以外も話します。'],
-  }[l] || (n ? null : undefined);
-  const x = X === null ? ['Mum', 'Sam', '', '', '', 'Love, Sam', 'Happy New Year.', 'New Year', 'Next year I promise to say more than "fine" on our Sunday calls.'] : X;
-  if (!x) return;
-  Object.assign(CARD, { to: x[0], from: x[1], greeting: x[n ? 6 : 2], highlight: x[n ? 7 : 3], lines: [x[n ? 8 : 4]], signoff: x[5], look: n ? 'newyear' : 'christmas', lang: l || 'en', posted: n ? '2026-12-31' : CARD.posted });
-})();
 const L = {
   en: { html: 'en', loc: 'en-GB', to: (n) => `To ${n}`, toL: 'To', made: (a) => `Made by ${a} on box`, by: (a) => `Opened by ${a}`, watch: 'Watch how it was made', back: 'Send one back', tap: 'Tap the envelope', wait: (n, d, t) => `${n} says: open on ${d}, ${t}`, posted: 'POSTED FROM', d: 'd ' },
   zh: { html: 'zh-Hans', loc: 'zh-CN', to: (n) => `给 ${n}`, toL: '收件人', made: (a) => `由 ${a} 在 box 里制作`, by: (a) => `由 ${a} 拆开`, watch: '看看它是怎么做的', back: '回寄一张', tap: '点一下信封', wait: (n, d, t) => `${n} 说：${d} ${t} 再拆`, posted: '寄自', d: ' 天 ' },
@@ -143,7 +130,6 @@ if (k >= 0) { $('#greeting').append(g.slice(0, k)); const m = document.createEle
 if (!XM) $('.stamp div').innerHTML = NY
   ? '<svg viewBox="0 0 100 120"><circle cx="50" cy="60" r="40" fill="none" stroke="#C6FF00" stroke-width="8"/><path d="M50 60V32M50 60 41 34" stroke="#C6FF00" stroke-width="8" stroke-linecap="round" fill="none"/></svg>'
   : '<svg viewBox="0 0 100 120"><path d="M50 14 61 46h34L67 66l11 34-28-21-28 21 11-34L5 46h34z" fill="#C6FF00"/></svg>';
-if (NY && P.has('look')) $('.art').innerHTML = '<svg viewBox="0 0 120 100"><g fill="none" stroke="#1E3A26" stroke-width="3" stroke-linecap="round"><path d="M60 92C60 72 58 62 60 48" stroke-dasharray="1 7"/><path d="M60 34V14M60 34 45 20M60 34 75 20M60 34 40 36M60 34 80 36M60 34 47 48M60 34 73 48" stroke="#8FBF00" stroke-width="4"/><path d="M24 64V54M24 64l-8-6M24 64l8-6M24 64l-8 6M24 64l8 6M98 70V60M98 70l-8-6M98 70l8-6M98 70l-8 6M98 70l8 6" stroke="#E5432F"/></g><circle cx="60" cy="34" r="4" fill="#C6FF00" stroke="#1E3A26" stroke-width="2"/></svg>';
 CARD.lines.slice(0, 3).forEach((t) => { const p = document.createElement('p'); p.className = 'msg line l3'; p.textContent = t; $('#lines').append(p); });
 $('#signoff').textContent = CARD.signoff;
 $('#envTo').textContent = CARD.to;

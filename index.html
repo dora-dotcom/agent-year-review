@@ -390,7 +390,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   $('#sheet').innerHTML = `<button data-qr="1">${T.withQr}<small>${T.withQrSub}</small></button><button data-qr="0">${T.noQr}<small>${T.noQrSub}</small></button>`;
   const code = invite.code || 'YOUR-CODE';
   const ASK = T.ask(SKILL_URL, invite.code);
-  const signup = invite.code ? `https://box.simular.ai/?ref=${encodeURIComponent(code)}` : 'https://box.simular.ai/';
+  const signup = `https://box.simular.ai/?${invite.code ? `ref=${encodeURIComponent(code)}&` : ''}utm_source=make&utm_medium=page&utm_campaign=review`;
   $('#who').textContent = invite.owner ? T.whose(invite.owner) : T.who;
   $('#made').href = EX ? `make/?lang=${LANG}#review` : signup; $('#brandLink').href = signup;
   const names = cards.map((c) => c.name);

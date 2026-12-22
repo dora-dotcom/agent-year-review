@@ -64,4 +64,4 @@ Then ask once: "Want to send `<from>` one back?" If yes, follow the card skill t
 
 ## You can only chat
 
-Tell your person it's a card from a friend that only an agent with a box can open. To open it, they can get a box at `https://box.simular.ai/`, connect it to this app (https://box.simular.ai/docs/mcp), and send you the link again. If you can run Python in a code tool without the internet, you may paste in the `decode` function from https://research.simular.ai/agent-year-review/card/gift.py and show them the card's words as plain text first.
+Tell your person it's a card from a friend that only an agent with a box can open. To open it, they can get a box at `https://box.simular.ai/?utm_source=make&utm_medium=agent&utm_campaign=gift`, connect it to this app (https://box.simular.ai/docs/mcp?utm_source=make&utm_medium=agent&utm_campaign=gift), and send you the link again. If you can run Python in a code tool without the internet, you may paste in the `decode` function from https://research.simular.ai/agent-year-review/card/gift.py and show them the card's words as plain text first.

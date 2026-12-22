@@ -203,8 +203,13 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .sheet.lime{background:var(--zest);color:var(--ink)}.sheet.lime .muted{color:#36451A}
 .frame:has(.lime) .tag{background:#13261A;color:#C6FF00}
 .one.long .oneBig{font-size:clamp(28px,7.4vw,46px);line-height:1.12}
-.sheet.lime .exfoot>svg rect{fill:#13261A}.sheet.lime .exfoot>svg path{fill:#C6FF00}.sheet.lime .exfoot{border-color:#7FA300}
+.sheet.lime .exfoot>svg{box-sizing:content-box;background:#FFFDF8;padding:4px;border-radius:7px;flex:none}.sheet.lime .exfoot{border-color:#7FA300}
 .worst .oneBig{overflow-wrap:anywhere}
+.worst .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.worst .tally div{background:#13261A;color:#F3F6EE;border-radius:14px;padding:13px 14px 12px;min-width:0}
+.worst .tally b{display:block;color:#C6FF00;font-size:clamp(24px,6.4vw,34px);line-height:1;letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums}
+.worst .tally span{display:block;font-size:clamp(12px,3.3vw,14px);font-weight:700;line-height:1.3;margin-top:8px;overflow-wrap:anywhere}
+.worst .tally .zero{background:#FFFDF8;color:#13261A}.worst .tally .zero b{color:#D93A27}
 .worst .back{display:flex;align-items:flex-end;gap:10px;margin-top:22px}
 .worst .back span{background:#13261A;color:#FFFDF8;border-radius:18px 18px 18px 5px;padding:11px 16px;font-weight:700;font-size:16px;line-height:1.35}
 .worst .back img{width:30px;height:30px;padding:5px;box-sizing:border-box;background:#FFFDF8;border-radius:9px;flex:none}
@@ -217,7 +222,8 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 
 @media (max-width:640px){
   header{padding:12px 14px}
-  .dots{max-width:none;gap:3px;flex-wrap:nowrap}.dots b{width:4px;height:4px}.dots b.on{width:12px}
+  .dots{max-width:none;gap:3px;flex-wrap:nowrap}.dots b{width:4px;height:4px}.dots b.on{width:12px}.dots b{flex:none}
+  header{gap:8px}#who{white-space:nowrap}header a span,header .brand span{display:none}
   .brand{font-size:19px;gap:6px}.brand svg{width:22px;height:22px}.who{font-size:12px}
   .lights{top:46px}
   .stage,.slide{padding:0}.slide{inset:84px 12px 96px}
@@ -345,10 +351,19 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   if (cps.length) { const c = cps[0];
     one({ tag: 'Your catchphrase, according to them', huge: true, big: `“${esc(c.boss_catchphrase || c.quote)}”`,
       small: `Heard most by ${esc(c.name)}${cps.length > 1 ? `. ${cps.length - 1} other${cps.length > 2 ? 's' : ''} had their own.` : '.'}` }); }
-  // the sharpest thing anyone said
-  const roast = [...reviews].filter((r) => r.headline).sort((x, y) => x.score - y.score)[0];
-  if (roast) one({ tag: 'The sharpest thing said this year', dark: true, huge: true, big: esc(roast.headline),
-    small: `${esc(roast.from)} on ${esc(roast.about)} · ${esc(roast.score)}/5`, top: `<div style="display:flex;gap:8px">${img(roast.from, 'ico')}<span class="muted mono" style="font-size:12px;align-self:center">360 REVIEW</span></div>` });
+  // peer reviews, one per slide: the sharpest, the next sharpest from someone else, and the kindest
+  const said = reviews.filter((r) => r && r.headline).sort((x, y) => x.score - y.score);
+  const roast = said[0], peers = [];
+  if (roast) {
+    peers.push(['The sharpest thing said this year', roast]);
+    const left = () => said.filter((r) => !peers.some((p) => p[1] === r));
+    const second = left().find((r) => r.from !== roast.from && r.about !== roast.about) || left().find((r) => r.from !== roast.from) || left()[0];
+    if (second) peers.push(['Also on the record', second]);
+    const nice = left().reverse(), third = nice.find((r) => !peers.some((p) => p[1].from === r.from)) || nice[0];
+    if (third) peers.push([third.score >= 4 ? 'The kindest it got' : 'And one more', third]);
+  }
+  peers.forEach(([tag, r], i) => one({ tag, dark: i !== 1, huge: true, big: esc(r.headline),
+    small: `${esc(r.from)} on ${esc(r.about)} · ${esc(r.score)}/5`, top: `<div style="display:flex;gap:8px">${img(r.from, 'ico')}<span class="muted mono" style="font-size:12px;align-self:center">360 REVIEW</span></div>` }));
   // awards
   const ranked = names.map((n) => [n, avg(n)]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]);
   if (ranked.length > 1) {
@@ -371,11 +386,13 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   // the worst thing the boss said all year (the funniest one wins): one quote, word for word
   const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
   if (worst) { const w = worst.worst_line, zh = /[\u4e00-\u9fff]/.test(w.said) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(w.said), wide = [...w.said].reduce((n, ch) => n + (ch > '\u2e80' ? 2 : 1), 0);
+    const tally = (Array.isArray(w.tally) ? w.tally : []).filter((x) => x && x.phrase && Number.isFinite(+x.n)).slice(0, 3), num = (n) => Math.round(+n).toLocaleString('en-US');
+    const when = tally.length === 3 && +w.messages > 0 ? (zh ? `2026 年，共 ${num(w.messages)} 条` : `${num(w.messages)} MESSAGES IN 2026`) : w.when;
     one({ tag: zh ? '年度最具建设性反馈' : 'Most constructive feedback of the year', huge: true, cls: `lime worst${wide > 44 ? ' long' : ''}`,
-      top: `<span class="muted mono" style="font-size:12px;letter-spacing:.04em;line-height:1.5">${zh ? `你对 ${esc(worst.name)} 说` : `YOU, TO ${esc(worst.name).toUpperCase()}`}${w.when ? `<br>${esc(w.when)}` : ''}</span>`,
-      big: esc(w.said), small: w.did ? `${zh ? '前情：' : 'Backstory: '}${esc(w.did)}` : '',
+      top: `<span class="muted mono" style="font-size:12px;letter-spacing:.04em;line-height:1.5">${zh ? `你对 ${esc(worst.name)} 说` : `YOU, TO ${esc(worst.name).toUpperCase()}`}${when ? `<br>${esc(when)}` : ''}</span>`,
+      big: esc(w.said), small: tally.length < 3 && w.did ? `${zh ? '前情：' : 'Backstory: '}${esc(w.did)}` : '',
       sticker: `<div class="sticker" style="right:12px;top:16px;--rot:9deg">${rosette('HR', 'NOTIFIED', 'red')}</div>`,
-      extra: w.reply ? `<div class="back" ${R(3)}>${img(worst.name)}<span>${esc(w.reply)}</span></div>` : '' }); }
+      extra: (tally.length === 3 ? `<div class="tally" ${R(2)}>${tally.map((x) => `<div${+x.n === 0 ? ' class="zero"' : ''}><b>${num(x.n)}</b><span>${zh ? `次“${esc(x.phrase)}”` : `× “${esc(x.phrase)}”`}</span></div>`).join('')}</div>` : '') + (w.reply ? `<div class="back" ${R(3)}>${img(worst.name)}<span>${esc(w.reply)}</span></div>` : '') }); }
   const types = br.filter((c) => c.boss_review.boss_type);
   const persona = types[0];
   if (persona) {

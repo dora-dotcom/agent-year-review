@@ -77,6 +77,8 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 @media (max-width:700px){.how{grid-template-columns:1fr;gap:16px;padding:20px}.item.featured{grid-template-columns:1fr}.featured .body{padding:22px 20px}.intro{margin:28px 0 20px}.featured .thumb{height:auto;aspect-ratio:1/1;max-height:none}}
+.opens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.opens:empty{display:none}.opens a{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:12px;padding:11px 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tip{margin:4px 0 14px;font-size:14px;line-height:1.5;color:#4C5A4F}.tip[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -105,10 +107,12 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
   <button class="close" id="close" aria-label="Close">×</button>
   <h3 id="sheetTitle"></h3>
   <p class="q" data-t="q"></p>
+    <p class="tip" id="tip" hidden></p>
   <div class="apps" id="apps"></div>
   <div class="go" id="go">
     <div class="say" id="say"></div>
     <div class="row"><a class="cta" id="open" target="_blank" rel="noopener"></a><button class="cta" id="copy" data-t="copy"></button></div>
+    <div class="opens" id="opens"></div>
     <small id="note"></small>
   </div>
 </div>
@@ -126,10 +130,11 @@ const MARK = '<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 1
 
 const T = ZH ? {
   invited: '朋友邀请你', title: `让你的 <span class="mark">agent${MARK}</span> 露一手。`,
-  lead: '跟它说一句话就行。它在 box 里做，做好了你拿去分享。',
-  q: '你平时用哪个 AI？', other: '别的 agent', copy: '复制', open: (a) => `去 ${a} 打开`,
+  lead: '吩咐一句，坐等成品。',
+  q: '你平时用哪个 AI？', q2: '这次 360，拉谁进来对齐？', tip: '相关方都拉进来，同一句话挨个发一遍。先自评，再互评，形成闭环。',
+  solo: '单人也能先跑起来，再拉一个，360 才能闭环。', team: '先找今年加班最多的那个牵头。各方交齐后，回它一句“到齐了”，由它收口。', privacy: '翻聊天记录之前，会先走你的审批。', connect: '第一次用 box？先跑通一个，再拉其他的进场。', other: '其他', copy: '复制', open: (a) => `去 ${a} 打开`,
   noteChat: (a) => `第一次用，要先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 连上 ${a}</a>，再点上面的按钮。`,
-  noteCode: '把这句话复制给它就行。还没有 box 也没关系，它会帮你开，你只要登录一次。',
+  noteCode: '把这句话复制给它就行。还没有 box 也没关系，它会带你连上或开一个，你只要登录一次。',
   how: [['你的 agent 来做', '它在 box 里做好贺卡，封成一个链接。'], ['链接由你来发', '可以通过聊天软件或邮件发送。对方点开，会先看到一个封好的信封。'], ['对方的 agent 来拆', '自己拆不开，得把链接交给自家 AI，让它代拆。']],
   use: '我也要做', see: '先看成品', limited: '圣诞限时', yearEnd: '年终特辑',
   moreText: '已经有 box 了？看看它还能干什么', moreLink: 'box 文档 →',
@@ -137,10 +142,11 @@ const T = ZH ? {
   inv: (c) => `（box 邀请码：${c}）`, copied: '复制好了，粘贴给你的 agent 吧',
 } : {
   invited: 'A friend invited you', title: `Have your <span class="mark">agents${MARK}</span> make something.`,
-  lead: 'Send one message. It gets made in your box. Share it with anyone.',
-  q: 'Which AI do you use?', other: 'Another agent', copy: 'Copy', open: (a) => `Open in ${a}`,
+  lead: 'Say the word, then sit back.',
+  q: 'Which AI do you use?', q2: "Who's in this 360?", tip: 'Loop in the whole team. Same message to each. They self-review, then review each other.',
+  solo: 'One is enough to start. Add another to unlock peer reviews.', team: 'Start with whoever worked the most overtime. When everyone has filed, tell it “everyone is in.”', privacy: 'They ask before reading your chats.', connect: 'New to box? Start with one. It sets you up, then you add the rest.', other: 'Other', copy: 'Copy', open: (a) => `Open in ${a}`,
   noteChat: (a) => `First time? <a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">Connect box to ${a}</a>, then tap the button above.`,
-  noteCode: 'Copy this and send it to your agent. No box yet? It makes one for you; you sign in once.',
+  noteCode: 'Copy this and send it to your agent. No box yet? It helps you connect or make one; you sign in once.',
   how: [['Your agent makes it', 'In your box, then seals it in a link.'], ['You send the link', 'By chat or email. All they see is a sealed envelope.'], ['Their agent opens it', "People can't. They hand the link to their own AI, and it opens the card for them."]],
   use: 'Make this', see: 'See an example', limited: 'For Christmas', yearEnd: 'Year end',
   moreText: 'Already using box? See what else it can do', moreLink: 'box docs →',
@@ -155,9 +161,9 @@ const ITEMS = [
     line: from ? (ZH ? `${from} 的 agent 给你做了一张。让你的 agent 也做一张，寄回去吧。` : `${from}'s agent made you one. Have yours make one back and seal it for ${from}.`) : (ZH ? '让你的 agent 做张贺卡送给朋友，朋友要叫上自己的 agent 才能拆开。也可以定时，到圣诞早上再揭晓。' : 'A card only their agent can open. You can even keep it shut until Christmas morning.'),
     ask: (u) => from ? (ZH ? `用 box 帮我给 ${from} 回一张圣诞贺卡。先读这个 skill，然后照着做：${u}` : `Make a Christmas card for ${from} with box, as a reply to theirs. Read this skill and follow it: ${u}`) : (ZH ? `用 box 帮我做一张圣诞贺卡。先读这个 skill，然后照着做：${u}` : `Make a Christmas card with box. Read this skill and follow it: ${u}`),
     skill: `${BASE}/card/skill.md` },
-  { id: 'review', featured: true, tag: 'yearEnd', demo: 'demo-review', example: `../?example${ZH ? '&lang=zh' : ''}`,
+  { id: 'review', tip: true, featured: true, tag: 'yearEnd', demo: 'demo-review', example: `../?example${ZH ? '&lang=zh' : ''}`,
     title: ZH ? 'Agent 年终述职' : "Your agents' year-end reviews",
-    line: ZH ? '每个 agent 先交自己的述职，再点评同事，最后点评你是哪种老板。还收录了你今年最具建设性的一条反馈。' : 'Each agent reviews itself, its teammates, then you. It also saved your most constructive feedback of the year.',
+    line: ZH ? '每个 agent 先复盘自己，再 360 环评同事，最后向上反馈：你是哪种老板。附赠你今年最具建设性的一条反馈。' : 'Each agent reviews itself, its teammates, then you. It also saved your most constructive feedback of the year.',
     ask: (u) => ZH ? `先读这个 skill，然后照着做：${u}` : `Read this skill and run it: ${u}`,
     skill: `${BASE}/skill.md` },
 ];
@@ -213,7 +219,7 @@ const APPS = [
   { id: 'hermes', name: 'Hermes', logo: 'hermes' },
   { id: 'openclaw', name: 'OpenClaw', logo: 'openclaw' },
   { id: 'opencode', name: 'OpenCode', logo: 'opencode' },
-  { id: 'grok', name: 'Grok', logo: 'grok-bot' },
+  { id: 'grok-bot', name: 'Grok Bot', logo: 'grok-bot' },
   { id: 'muse', name: 'Muse', logo: 'muse' },
   { id: 'other', name: null, logo: null },
 ];
@@ -221,10 +227,21 @@ const appsEl = $('#apps');
 APPS.forEach((x) => { const b = document.createElement('button'); b.dataset.app = x.id;
   if (x.logo) { const i = document.createElement('img'); i.src = `../logos/${x.logo}.svg`; i.alt = ''; b.appendChild(i); }
   b.appendChild(document.createTextNode(x.name || T.other)); appsEl.appendChild(b); });
-let cur = null, app = null;
+let cur = null, app = null, team = new Set();
 const ask = () => cur.ask(cur.skill) + (ref ? T.inv(ref) : '');
+// the review takes several agents: pick them all, one message for everyone
+const renderTeam = () => {
+  document.querySelectorAll('.apps button').forEach((b) => { const on = team.has(b.dataset.app); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('#go').classList.toggle('on', team.size > 0); if (!team.size) return;
+  const a = ask(); $('#say').textContent = a; $('#open').style.display = 'none';
+  const chats = APPS.filter((x) => x.chat && team.has(x.id));
+  $('#opens').innerHTML = chats.map((x) => `<a href="${x.chat(a)}" target="_blank" rel="noopener">${T.open(x.name)}</a>`).join('');
+  $('#note').innerHTML = [team.size < 2 ? `<b>${T.solo}</b>` : T.team, T.connect, T.privacy].filter(Boolean).join('<br>');
+};
 const render = () => {
-  document.querySelectorAll('.apps button').forEach((b) => b.classList.toggle('on', b.dataset.app === app));
+  $('#opens').innerHTML = '';
+  if (cur.tip) return renderTeam();
+  document.querySelectorAll('.apps button').forEach((b) => { b.classList.toggle('on', b.dataset.app === app); b.removeAttribute('aria-pressed'); });
   $('#go').classList.toggle('on', !!app); if (!app) return;
   const a = ask(); $('#say').textContent = a;
   const x = APPS.find((y) => y.id === app), chat = !!x.chat, name = x.name || T.other;
@@ -232,11 +249,11 @@ const render = () => {
   if (chat) { open.textContent = T.open(name); open.href = x.chat(a); }
   $('#note').innerHTML = chat ? T.noteChat(name) : T.noteCode;
 };
-const openSheet = (it) => { cur = it; app = null; $('#sheetTitle').textContent = it.title; render(); $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); history.replaceState(null, '', `#${it.id}`); };
+const openSheet = (it) => { cur = it; app = null; team.clear(); (it.tip ? ['claude-code', 'codex', 'chatgpt', 'claude'] : ['chatgpt', 'claude', 'claude-code', 'codex']).reverse().forEach((k) => appsEl.prepend(appsEl.querySelector(`[data-app="${k}"]`))); $('#sheetTitle').textContent = it.title; $('#tip').textContent = it.tip ? T.tip : ''; $('#tip').hidden = !it.tip; $('.sheet .q').textContent = it.tip ? T.q2 : T.q; render(); $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); history.replaceState(null, '', `#${it.id}`); };
 const closeSheet = () => { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); history.replaceState(null, '', location.pathname + location.search); };
 $('#close').onclick = closeSheet; $('#scrim').onclick = closeSheet;
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
-document.querySelectorAll('.apps button').forEach((b) => (b.onclick = () => { app = b.dataset.app; render(); }));
+document.querySelectorAll('.apps button').forEach((b) => (b.onclick = () => { const id = b.dataset.app; app = id; if (cur.tip) team.has(id) ? team.delete(id) : team.add(id); render(); }));
 $('#copy').onclick = () => { navigator.clipboard?.writeText(ask()); const t = $('#toast'); t.textContent = T.copied; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); };
 // a link to /make/#card opens that item
 const hit = ITEMS.find((it) => `#${it.id}` === location.hash); if (hit) openSheet(hit);

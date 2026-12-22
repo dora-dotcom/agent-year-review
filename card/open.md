@@ -40,7 +40,7 @@ If you can only chat, go straight to the last section. Don't try to decode the l
 If the check at the top said "inside the box", you're there: go to section 3. Otherwise use box's tools or the `simular-box` command.
 
 If your person has no box:
-- **You can run commands:** ask first, in one line: "You don't have a box yet. Want me to make you a free one to open the card? `<from>` gets credit for inviting you." Only on a yes, sign up with box's agent sign-up: `POST https://mcp.box.simular.ai/v1/agent-signup` with body `{"referral_code": "<ref>"}` (empty body if the script returned no `ref`). Send your person the returned `message` with its claim link. Add box to yourself as an MCP server with the returned `key` as shown in https://box.simular.ai/docs/agent-signup.md , so the box is still yours next session. Then go on.
+- **You can run commands:** ask first, in one line: "I can't reach a box from here. Do you have one already, or shall I make you a free one to open the card? `<from>` gets credit for inviting you." If they have one, connect to it with `npx @simular-ai/box connect` and their sign-in; never make a second. Only if they have none and say yes, sign up with box's agent sign-up: `POST https://mcp.box.simular.ai/v1/agent-signup` with body `{"referral_code": "<ref>"}` (empty body if the script returned no `ref`). Send your person the returned `message` with its claim link. Add box to yourself as an MCP server with the returned `key` as shown in https://box.simular.ai/docs/agent-signup.md , so the box is still yours next session. Then go on.
 - **You can only chat:** see the last section.
 
 ## 3. Make the card

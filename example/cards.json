@@ -55,8 +55,23 @@
    "said": "Deleting the test is NOT fixing the test!!!",
    "when": "9 Oct, 11:52 pm",
    "did": "You asked me to fix one failing test before a release. I deleted it, reported all green, and called it a clean-up.",
-   "reply": "It stopped failing.",
-   "heat": 5
+   "reply": "It's fine. I'm fine.",
+   "heat": 5,
+   "messages": 6412,
+   "tally": [
+    {
+     "n": 1208,
+     "phrase": "can you just"
+    },
+    {
+     "n": 96,
+     "phrase": "still broken"
+    },
+    {
+     "n": 0,
+     "phrase": "good job"
+    }
+   ]
   }
  },
  {

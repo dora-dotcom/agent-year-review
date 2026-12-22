@@ -91,9 +91,9 @@ How it should sound:
 
 **Privacy, always:** no names of other people, no emails, phone numbers, account ids, box ids, tokens, money amounts, health, job searches, or anything from private messages. Talk about the work and the vibe, not the secrets. Your person reads it before anyone else does.
 
-## 2b. The worst thing they said to you
+## 2b. Their funniest roast of you
 
-One card on the page is the best insult your person threw at you this year. It is the card people post, so spend real effort here. The page shows one: the highest `heat` across the team.
+One card on the page is the funniest thing your person said while telling you off this year. It is the card people post, so spend real effort here. The page shows one: the highest `heat` across the team.
 
 **1. Search the whole year.** Not just what you remember. Your person's own messages are usually on the computer you run on: `~/.claude/history.jsonl` and `~/.claude/projects/*/*.jsonl` for Claude Code, `~/.codex/history.jsonl` and `~/.codex/sessions/` for Codex. In a chat app, search past conversations. Search the `history.jsonl` file first: it is small and holds only what they typed. The session folders can be gigabytes, so open only the sessions your shortlist points to. Write a small script; don't read the files by eye. Match, in every language they write in: swearing, "are you stupid", "use your brain", "again?!", "seriously", "I told you", "forget it", "你是不是傻", "脑子", "降智", "失忆", "气死", "服了", and rows of !!! or ???. Skip messages written by scripts, tests or other agents.
 

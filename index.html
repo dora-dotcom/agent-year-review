@@ -38,7 +38,8 @@ button{font:inherit;color:inherit}
 .bulb{animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
 .hill{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:0;pointer-events:none}
-.hill svg{width:100%;height:100%}
+.hill>svg{width:100%;height:100%}
+.pines svg{position:absolute;transform:translateX(-50%)}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px);gap:12px}
@@ -90,7 +91,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .pixrow{display:flex;align-items:center;gap:10px}
 .pixrow img{width:22px;height:22px}
 .cells{display:flex;flex-wrap:wrap;gap:2px}
-.cells i{width:9px;height:9px;background:var(--zest);opacity:0}
+.cells i{width:11px;height:11px;background:var(--zest);opacity:0}
 .slide.on .cells i{animation:cell .25s ease forwards;animation-delay:calc(var(--i) * 12ms + 400ms)}
 @keyframes cell{to{opacity:var(--o,1)}}
 
@@ -109,10 +110,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .acts button:hover{background:var(--ink);color:var(--paper)}
 .dark .acts button{border-color:#C6FF00;color:#F3F6EE}
 .dark .acts button:hover{background:#C6FF00;color:var(--deep)}
-.hours{font-size:clamp(64px,16vw,104px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.hours{white-space:nowrap;font-size:clamp(60px,15vw,104px);font-weight:800;line-height:.95;letter-spacing:-.03em}
 .btype{display:inline-block;background:#C6FF00;color:var(--deep);font-weight:800;border-radius:999px;padding:3px 10px;font-size:13px;margin-bottom:4px}
-.reply{min-height:46px;margin-top:12px;font-size:16px;line-height:1.4;font-weight:600;opacity:0;transform:translateY(6px);transition:all .3s var(--ease)}
-.reply.on{opacity:1;transform:none}
+.reply{min-height:0;margin-top:0;font-size:16px;line-height:1.4;font-weight:600;opacity:0;transform:translateY(6px);transition:all .3s var(--ease)}
+.reply.on{opacity:1;transform:none;margin-top:14px}
 .reply small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--stone);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 
 /* rosette sticker */
@@ -144,16 +145,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .pick button{display:flex;flex-direction:column;align-items:center;gap:8px;border:1.5px solid var(--ink);background:#fff;padding:16px 8px;cursor:pointer;font-weight:800;transition:transform .2s var(--spring),background .2s}
 .pick button img{width:36px;height:36px}
 .pick button.on{background:var(--zest);transform:translateY(-4px) rotate(-1deg)}
-#pickOut{min-height:56px;margin-top:16px;font-size:clamp(17px,3.8vw,21px);font-weight:700;line-height:1.35}
+#pickOut:not(:empty){margin-top:16px}
+#pickOut{font-size:clamp(17px,3.8vw,21px);font-weight:700;line-height:1.35}
 
 /* invite */
 .code{display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:2px dashed var(--forest);padding:10px 14px;font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;cursor:pointer;background:#fff}
 .code small{font-family:Manrope;font-size:12px;font-weight:700;color:var(--stone)}
 .cta{display:inline-block;margin-top:16px;background:var(--zest);color:var(--forest);font-weight:800;text-decoration:none;padding:14px 18px;font-size:17px}
 .ask{margin-top:14px;font-size:14px;line-height:1.5}
-.safe{margin:10px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.7}
-.safe li::before{content:'\2713  ';color:#C6FF00;font-weight:800}
-.safe a{color:inherit;text-decoration:underline}
 .ask code{font-family:"JetBrains Mono",monospace;background:#fff;border:1px solid var(--line);padding:2px 6px;font-size:12px;word-break:break-all}
 
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -171,13 +170,22 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;font-weight:700;font-size:14px;transition:all .3s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* export-only footer */
+.sheet.one{min-height:min(320px,50vh);display:flex;flex-direction:column;justify-content:center}
+.exporting .sheet.one{min-height:0}
+.one.huge .oneBig{font-size:clamp(38px,10.5vw,64px);letter-spacing:-.035em;line-height:1.02}
 .one .oneBig{font-size:clamp(26px,6.4vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:22px 0 0;padding-right:4px}
 .one .agent-top{margin-top:4px}
 .ico{width:30px;height:30px}
 .dark .ico{background:#fff;border-radius:6px;padding:3px}
 .one .oneSmall{font-size:clamp(15px,3.6vw,18px);line-height:1.45;margin:14px 0 0;font-weight:600}
+.alsosay{display:grid;gap:8px;margin-top:20px;padding-top:16px;border-top:1.5px dashed #2D4A35}
+.alsosay span{display:flex;align-items:center;gap:10px;font-size:15px}
+.alsosay img{width:26px;height:26px;background:#fff;border-radius:6px;padding:3px}
 .one .oneSmall .by{font-weight:600;opacity:.8}
-.one .sticker+div,.one .sticker+.oneBig{margin-top:110px}
+.sticker+*{margin-right:112px}
+.one .sticker+.agent-top-wrap{min-height:112px;display:flex;align-items:center}
+.one .sticker+.oneBig{margin-top:6px}
+.stickhead{min-height:112px;display:flex;flex-direction:column;justify-content:center;margin-bottom:16px}
 .wrapped .wlogos{display:flex;gap:8px;flex-wrap:wrap}
 .wrapped .wlogos .logo{width:44px;height:44px}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -192,6 +200,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 .exqr{display:none;margin-left:auto;align-items:center;gap:8px;font-size:12px;font-weight:700;text-align:right;line-height:1.3;white-space:nowrap;flex-shrink:0}
 .exqr svg{width:64px;height:64px;background:#fff;border-radius:6px;padding:3px}
 .withqr .exqr{display:flex}
+.sheet.lime{background:var(--zest);color:var(--ink)}.sheet.lime .muted{color:#36451A}
+.frame:has(.lime) .tag{background:#13261A;color:#C6FF00}
+.one.long .oneBig{font-size:clamp(28px,7.4vw,46px);line-height:1.12}
+.sheet.lime .exfoot>svg rect{fill:#13261A}.sheet.lime .exfoot>svg path{fill:#C6FF00}.sheet.lime .exfoot{border-color:#7FA300}
+.worst .oneBig{overflow-wrap:anywhere}
+.worst .back{display:flex;align-items:flex-end;gap:10px;margin-top:22px}
+.worst .back span{background:#13261A;color:#FFFDF8;border-radius:18px 18px 18px 5px;padding:11px 16px;font-weight:700;font-size:16px;line-height:1.35}
+.worst .back img{width:30px;height:30px;padding:5px;box-sizing:border-box;background:#FFFDF8;border-radius:9px;flex:none}
 .sharesheet{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:30;background:#fff;color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column;gap:6px;width:min(320px,90vw)}
 .sharesheet.on{display:flex}
 .sharesheet button{border:0;background:#F3EFE7;border-radius:12px;padding:12px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
@@ -221,7 +237,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 </head>
 <body>
 <div class="guides"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="hill"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 120 C180 70 300 150 480 105 S780 40 960 92 1260 150 1440 70 V220 H0Z" fill="#1E3A26"/><path d="M0 160 C220 120 360 190 620 150 S1060 110 1440 150 V220 H0Z" fill="#13261A"/><g fill="#C6FF00" opacity=".9"><rect x="170" y="128" width="26" height="92"/><rect x="520" y="112" width="26" height="108"/><rect x="880" y="96" width="26" height="124"/><rect x="1240" y="118" width="26" height="102"/></g></svg></div>
+<div class="hill"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 120 C180 70 300 150 480 105 S780 40 960 92 1260 150 1440 70 V220 H0Z" fill="#1E3A26"/><path d="M0 160 C220 120 360 190 620 150 S1060 110 1440 150 V220 H0Z" fill="#13261A"/></svg><div class="pines"><svg style="left:5%;height:min(11vh,18.7vw);bottom:6vh;opacity:0.95" viewBox="0 0 60 90"><path d="M30 0 46 26H38L52 50H42L58 76H2L18 50H8L22 26H14Z" fill="#C6FF00"/><rect x="26" y="76" width="8" height="14" fill="#C6FF00"/></svg><svg style="left:11.5%;height:min(7vh,11.9vw);bottom:5vh;opacity:0.45" viewBox="0 0 60 90"><path d="M30 0 46 26H38L52 50H42L58 76H2L18 50H8L22 26H14Z" fill="#C6FF00"/><rect x="26" y="76" width="8" height="14" fill="#C6FF00"/></svg><svg style="left:31%;height:min(8vh,13.6vw);bottom:7vh;opacity:0.45" viewBox="0 0 60 90"><path d="M30 0 46 26H38L52 50H42L58 76H2L18 50H8L22 26H14Z" fill="#C6FF00"/><rect x="26" y="76" width="8" height="14" fill="#C6FF00"/></svg><svg style="left:66%;height:min(9vh,15.3vw);bottom:9vh;opacity:0.95" viewBox="0 0 60 90"><path d="M30 0 46 26H38L52 50H42L58 76H2L18 50H8L22 26H14Z" fill="#C6FF00"/><rect x="26" y="76" width="8" height="14" fill="#C6FF00"/></svg><svg style="left:71%;height:min(6vh,10.2vw);bottom:8vh;opacity:0.45" viewBox="0 0 60 90"><path d="M30 0 46 26H38L52 50H42L58 76H2L18 50H8L22 26H14Z" fill="#C6FF00"/><rect x="26" y="76" width="8" height="14" fill="#C6FF00"/></svg><svg style="left:91%;height:min(12vh,20.4vw);bottom:5vh;opacity:0.95" viewBox="0 0 60 90"><path d="M30 0 46 26H38L52 50H42L58 76H2L18 50H8L22 26H14Z" fill="#C6FF00"/><rect x="26" y="76" width="8" height="14" fill="#C6FF00"/></svg></div></div>
 <canvas id="snow"></canvas>
 <div class="ornaments" aria-hidden="true"><i style="left:5%;--len:120px;--d:0s"><b class="o1"></b></i><i style="left:12%;--len:190px;--d:0.6s"><b class="mk"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg></b></i><i style="left:19%;--len:90px;--d:1.1s"><b class="o2"></b></i><i style="left:81%;--len:150px;--d:0.3s"><b class="o2"></b></i><i style="left:88%;--len:80px;--d:0.9s"><b class="mk"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg></b></i><i style="left:95%;--len:200px;--d:1.4s"><b class="o1"></b></i></div>
 <div class="lights"><svg id="lights" viewBox="0 0 1440 40" preserveAspectRatio="none"></svg></div>
@@ -247,7 +263,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const get = (u, d) => fetch(u).then((r) => (r.ok ? r.json() : d)).catch(() => d);
+const get = (u, d, again = true) => fetch(u).then((r) => (r.ok ? r.json() : d)).catch(() => (again ? new Promise((z) => setTimeout(z, 400)).then(() => get(u, d, false)) : d));
 const SKILL_URL = 'https://research.simular.ai/agent-year-review/skill.md';
 const MARK = 'M3 11.5C40 8.5 95 6.5 150 5.6 168 5.3 184 4.3 196.5 3.2 199.6 3 200 7 197.2 7.6 184 9.4 167 10.6 150 11.1 97 12.2 47 13.8 5.5 15.3 1.4 15.5 0 11.8 3 11.5Z';
 const marked = (w) => `<span class="mark">${esc(w)}<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="${MARK}"/></svg></span>`;
@@ -259,11 +275,15 @@ const img = (n, cls = '') => { const u = logoUrl(n); return u ? `<img class="${c
 const R = (i) => `data-r="${i}"`;
 const pick = (c, ...ks) => { for (const k of ks) if (c[k] != null && c[k] !== '') return c[k]; return ''; };
 
-function rosette(top, bottom) {
-  return `<svg class="rosette" viewBox="0 0 120 152"><path d="M38 92 26 150 46 138 58 152 64 100Z" fill="#1E3A26"/><path d="M82 92 94 150 74 138 62 152 56 100Z" fill="#13261A"/>
-  <path fill="#C6FF00" stroke="#1E3A26" stroke-width="3" d="${Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 50 : 56; return `${i ? 'L' : 'M'}${60 + r * Math.cos(a)} ${60 + r * Math.sin(a)}`; }).join(' ')}Z"/>
+// each badge gets its own colour: [disc, ribbon]
+const BADGE = { red: ['#E5432F', '#9E2417'], gold: ['#FFC233', '#C07F00'], blue: ['#7DB8FF', '#2F6BC0'], pink: ['#FF9DBB', '#C94A75'], violet: ['#B9A2FF', '#6C4BD1'], orange: ['#FF9147', '#C2540C'], teal: ['#5FD6C0', '#17806E'] };
+const TEAM_BADGES = ['blue', 'pink', 'violet', 'orange', 'teal', 'gold'];
+function rosette(top, bottom, color = 'gold') {
+  const [disc, ribbon] = BADGE[color];
+  return `<svg class="rosette" viewBox="0 0 120 152"><path d="M38 92 26 150 46 138 58 152 64 100Z" fill="${ribbon}"/><path d="M82 92 94 150 74 138 62 152 56 100Z" fill="${ribbon}"/>
+  <path fill="${disc}" stroke="#1E3A26" stroke-width="3" d="${Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 50 : 56; return `${i ? 'L' : 'M'}${60 + r * Math.cos(a)} ${60 + r * Math.sin(a)}`; }).join(' ')}Z"/>
   <circle cx="60" cy="60" r="38" fill="#FFFDF8" stroke="#1E3A26" stroke-width="3"/>
-  <text x="60" y="56" text-anchor="middle" font-size="11">${esc(top)}</text><text x="60" y="72" text-anchor="middle" font-size="11">${esc(bottom)}</text></svg>`;
+  <text x="60" y="56" text-anchor="middle" font-size="${top.length > 8 ? 9 : 11}"${top.length > 9 ? ' textLength="64" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(top)}</text><text x="60" y="72" text-anchor="middle" font-size="${bottom.length > 8 ? 9 : 11}"${bottom.length > 9 ? ' textLength="64" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(bottom)}</text></svg>`;
 }
 function rating(r) {
   const s = String(r || '').toLowerCase();
@@ -275,12 +295,15 @@ function rating(r) {
 
 if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('static');
 (async () => {
-  const [cards, reviews, invite] = await Promise.all([get('cards.json', []), get('reviews.json', []), get('invite.json', {})]);
+  const EX = new URLSearchParams(location.search).has('example') || location.hostname === 'research.simular.ai';
+  const D = EX ? 'example/' : '';
+  const [cards, reviews, invite] = await Promise.all([get(D + 'cards.json', []), get(D + 'reviews.json', []), EX ? {} : get('invite.json', {})]);
+  if (EX) { $('#made').lastChild.textContent = 'Example · make yours'; $('#made').dataset.ex = '1'; }
   const code = invite.code || 'YOUR-CODE';
   const ASK = `Read this skill and run it: ${SKILL_URL}` + (invite.code ? ` (invite code: ${invite.code})` : '');
-  const signup = `https://box.simular.ai/?ref=${encodeURIComponent(code)}`;
+  const signup = invite.code ? `https://box.simular.ai/?ref=${encodeURIComponent(code)}` : 'https://box.simular.ai/';
   $('#who').textContent = invite.owner ? `${invite.owner}'s agents · 2026` : "My agents' 2026";
-  $('#made').href = signup; $('#brandLink').href = signup;
+  $('#made').href = EX ? 'make/#review' : signup; $('#brandLink').href = signup;
   const names = cards.map((c) => c.name);
   const avg = (n) => { const r = reviews.filter((x) => x.about === n); return r.length ? r.reduce((a, x) => a + +x.score, 0) / r.length : null; };
   const days = cards.reduce((a, c) => a + (+c.days || 0), 0);
@@ -295,35 +318,36 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
     <p class="lead muted" ${R(2)}>Then they reviewed each other.</p>
     <div ${R(3)} style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${cards.map((c) => logo(c.name)).join('')}</div>
     <p class="mono muted" ${R(4)} style="font-size:13px;margin-top:18px">Tap → to start</p>${foot}</div></div>`);
-  // numbers
+  // numbers. One square is a day, or a week once anyone has been around for more than 60 days.
+  const unit = Math.max(0, ...cards.map((c) => +c.days || 0)) > 60 ? 7 : 1;
   S.push(`<div class="frame"><span class="tag">First, the numbers</span><div class="sheet torn">
     <div class="nums">
       <div class="num" ${R(0)}><span class="v" data-n="${cards.length}">0</span><span class="k">agents, one box</span></div>
       <div class="num" ${R(1)}><span class="v" data-n="${days}">0</span><span class="k">agent-days on the job</span></div>
       <div class="num" ${R(2)}><span class="v" data-n="${reviews.length}">0</span><span class="k">peer reviews filed</span></div>
     </div>
-    <div class="pix" ${R(3)}>${cards.map((c) => { const d = Math.min(+c.days || 1, 60); return `<div class="pixrow">${img(c.name)}<div class="cells">${Array.from({ length: d }, (_, i) => `<i style="--i:${i};--o:${(0.45 + ((i * 37) % 55) / 100).toFixed(2)}"></i>`).join('')}</div></div>`; }).join('')}</div>
-    <p class="muted" ${R(4)} style="margin:14px 0 0;font-size:14px">One square per day on the job.</p>${foot}</div></div>`);
+    <div class="pix" ${R(3)}>${cards.map((c) => { const d = Math.min(Math.max(1, Math.ceil((+c.days || 1) / unit)), 60); return `<div class="pixrow">${img(c.name)}<div class="cells">${Array.from({ length: d }, (_, i) => `<i style="--i:${i};--o:${(0.45 + ((i * 37) % 55) / 100).toFixed(2)}"></i>`).join('')}</div></div>`; }).join('')}</div>
+    <p class="muted" ${R(4)} style="margin:14px 0 0;font-size:14px">One square per ${unit === 7 ? 'week' : 'day'} on the job.</p>${foot}</div></div>`);
   // One idea per slide: a small tag, one big line, one small line, a sticker.
-  const one = ({ tag, top = '', big, small = '', sticker = '', dark = false, extra = '' }) => S.push(`<div class="frame"><span class="tag">${tag}</span><div class="sheet torn one${dark ? ' dark' : ''}">
-    ${sticker}${top ? `<div ${R(0)}>${top}</div>` : ''}<p class="oneBig" ${R(1)}>${big}</p>${small ? `<p class="oneSmall muted" ${R(2)}>${small}</p>` : ''}${extra}${foot}</div></div>`);
+  const one = ({ tag, top = '', big, small = '', sticker = '', dark = false, huge = false, cls = '', extra = '' }) => S.push(`<div class="frame"><span class="tag">${tag}</span><div class="sheet torn one${dark ? ' dark' : ''}${huge ? ' huge' : ''}${cls ? ' ' + cls : ''}">
+    ${sticker}${top ? `<div class="${sticker ? 'agent-top-wrap' : ''}" ${R(0)}>${top}</div>` : ''}<p class="oneBig" ${R(1)}>${big}</p>${small ? `<p class="oneSmall muted" ${R(2)}>${small}</p>` : ''}${extra}${foot}</div></div>`);
   // per agent: their best moment
   cards.forEach((c, i) => {
     const [t, b] = rating(c.self_rating);
     one({ tag: `${esc(c.name)} · ${esc(c.title)}`,
-      top: `<div class="agent-top">${logo(c.name)}<div><div style="font-weight:800;font-size:18px">${esc(c.name)}</div><div class="muted mono" style="font-size:12px">${esc(c.days)} ${+c.days === 1 ? 'day' : 'days'} on the job</div></div></div>`,
+      top: `<div class="agent-top">${logo(c.name)}<div><div style="font-weight:800;font-size:18px">${esc(c.name)}</div><div class="muted mono" style="font-size:12px;white-space:nowrap;letter-spacing:-.03em">${esc(c.days)} ${+c.days === 1 ? 'day' : 'days'} on the job</div></div></div>`,
       big: esc(pick(c, 'best', 'proudest')), small: pick(c, 'oops', 'mistake') ? `Oops: ${esc(pick(c, 'oops', 'mistake'))}` : '',
-      sticker: `<div class="sticker" style="right:12px;top:16px;--rot:${i % 2 ? 9 : -9}deg">${rosette(t, b)}</div>`,
+      sticker: `<div class="sticker" style="right:12px;top:16px;--rot:${i % 2 ? 9 : -9}deg">${rosette(t, b, TEAM_BADGES[i % TEAM_BADGES.length])}</div>`,
       extra: `<div class="acts" ${R(3)}><button data-a="raise">Give a raise</button><button data-a="promote">Promote</button><button data-a="talk">Quick chat</button></div><div class="reply" data-agent="${i}"></div>` });
   });
   // your catchphrase: one, big
   const cps = cards.filter((c) => c.boss_catchphrase || c.quote);
   if (cps.length) { const c = cps[0];
-    one({ tag: 'Your catchphrase, according to them', big: `“${esc(c.boss_catchphrase || c.quote)}”`,
+    one({ tag: 'Your catchphrase, according to them', huge: true, big: `“${esc(c.boss_catchphrase || c.quote)}”`,
       small: `Heard most by ${esc(c.name)}${cps.length > 1 ? `. ${cps.length - 1} other${cps.length > 2 ? 's' : ''} had their own.` : '.'}` }); }
   // the sharpest thing anyone said
   const roast = [...reviews].filter((r) => r.headline).sort((x, y) => x.score - y.score)[0];
-  if (roast) one({ tag: 'The sharpest thing said this year', dark: true, big: esc(roast.headline),
+  if (roast) one({ tag: 'The sharpest thing said this year', dark: true, huge: true, big: esc(roast.headline),
     small: `${esc(roast.from)} on ${esc(roast.about)} · ${esc(roast.score)}/5`, top: `<div style="display:flex;gap:8px">${img(roast.from, 'ico')}<span class="muted mono" style="font-size:12px;align-self:center">360 REVIEW</span></div>` });
   // awards
   const ranked = names.map((n) => [n, avg(n)]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]);
@@ -331,26 +355,36 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
     const harsh = names.map((n) => { const r = reviews.filter((x) => x.from === n); return [n, r.length ? r.reduce((a, x) => a + +x.score, 0) / r.length : 9]; }).sort((a, b) => a[1] - b[1])[0];
     const aw = [['Colleague of the year', ranked[0][0], `teammates gave ${ranked[0][1].toFixed(1)}/5`], ['Most roasted', ranked.at(-1)[0], `teammates gave ${ranked.at(-1)[1].toFixed(1)}/5`], ['Harshest critic', harsh[0], `hands out ${harsh[1].toFixed(1)}/5 on average`]];
     S.push(`<div class="frame"><span class="tag">The 2026 office awards</span><div class="sheet torn">
-      <div class="sticker" style="right:12px;top:16px;--rot:10deg">${rosette('OFFICE', 'AWARDS')}</div>
-      <div class="awards" style="margin-top:118px">${aw.map(([l, w, x], j) => `<div class="award" ${R(j)}>${img(w)}<div><div class="l">${esc(l)}</div><div class="w">${esc(w)}</div><div class="x">${esc(x)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
+      <div class="sticker" style="right:12px;top:16px;--rot:10deg">${rosette('OFFICE', 'AWARDS', 'gold')}</div>
+      <div class="stickhead"><h2 class="h" ${R(0)}>The winners</h2></div>
+      <div class="awards">${aw.map(([l, w, x], j) => `<div class="award" ${R(j + 1)}>${img(w)}<div><div class="l">${esc(l)}</div><div class="w">${esc(w)}</div><div class="x">${esc(x)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
   }
   // the agents review the boss: hours, then what kind of boss
   const br = cards.filter((c) => c.boss_review && typeof c.boss_review === 'object');
   const hrs = br.reduce((a, c) => a + (parseFloat(c.boss_review.hours_saved) || 0), 0);
   if (hrs > 0) S.push(`<div class="frame"><span class="tag">Your review, boss</span><div class="sheet torn">
-      <div class="sticker" style="right:12px;top:16px;--rot:-8deg">${rosette('BOSS', 'REVIEW')}</div>
-      <div class="muted mono" ${R(0)} style="margin-top:106px;font-size:12px">TIME YOUR AGENTS SAVED YOU IN 2026</div>
-      <div class="hours" ${R(1)}><span class="v" data-n="${Math.round(hrs)}">${Math.round(hrs)}</span> h</div>
+      <div class="sticker" style="right:12px;top:16px;--rot:-8deg">${rosette('BOSS', 'REVIEW', 'orange')}</div>
+      <div class="stickhead"><div class="muted mono" ${R(0)} style="font-size:12px;line-height:1.5">TIME SAVED IN 2026</div>
+      <div class="hours" ${R(1)}><span class="v" data-n="${Math.round(hrs)}">${Math.round(hrs)}</span> h</div></div>
       <div class="muted" ${R(2)} style="font-weight:600">about ${Math.max(1, Math.round(hrs / 8))} working ${Math.round(hrs / 8) === 1 ? 'day' : 'days'}, by their own count</div>
       <div style="margin-top:18px">${br.filter((c) => c.boss_review.hours_basis).map((c, j) => `<div class="quote" ${R(3 + j)}>${img(c.name)}<div><div class="t" style="font-size:15px;font-weight:600">${esc(c.boss_review.hours_saved)} h · ${esc(c.boss_review.hours_basis)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
+  // the worst thing the boss said all year (the funniest one wins): one quote, word for word
+  const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
+  if (worst) { const w = worst.worst_line, zh = /[\u4e00-\u9fff]/.test(w.said) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(w.said), wide = [...w.said].reduce((n, ch) => n + (ch > '\u2e80' ? 2 : 1), 0);
+    one({ tag: zh ? '你今年说过最狠的一句' : 'The worst thing you said all year', huge: true, cls: `lime worst${wide > 44 ? ' long' : ''}`,
+      top: `<span class="muted mono" style="font-size:12px;letter-spacing:.04em;line-height:1.5">${zh ? `你对 ${esc(worst.name)} 说` : `YOU, TO ${esc(worst.name).toUpperCase()}`}${w.when ? `<br>${esc(w.when)}` : ''}</span>`,
+      big: esc(w.said), small: w.did ? `${zh ? '前情：' : 'Backstory: '}${esc(w.did)}` : '',
+      sticker: `<div class="sticker" style="right:12px;top:16px;--rot:9deg">${rosette('HR', 'NOTIFIED', 'red')}</div>`,
+      extra: w.reply ? `<div class="back" ${R(3)}>${img(worst.name)}<span>${esc(w.reply)}</span></div>` : '' }); }
   const types = br.filter((c) => c.boss_review.boss_type);
   const persona = types[0];
   if (persona) {
-    const others = types.slice(1).map((c) => `${esc(c.name)}: “${esc(c.boss_review.boss_type)}”`).join(' · ');
-    one({ tag: 'What kind of boss you are', dark: true, big: esc(persona.boss_review.boss_type),
-      small: `${esc(persona.boss_review.how_they_use_ai || '')}${persona.boss_review.vs_most_people ? ` ${esc(persona.boss_review.vs_most_people)}` : ''} <span class="by">— ${esc(persona.name)}</span>`,
-      sticker: `<div class="sticker" style="right:12px;top:16px;--rot:8deg">${rosette('BOSS', 'TYPE')}</div>`,
-      extra: others ? `<p class="oneSmall muted" ${R(3)} style="font-size:14px;margin-top:14px">The others say: ${others}</p>` : '' });
+    one({ tag: 'What kind of boss you are', dark: true, huge: true,
+      top: `<span class="muted mono" style="font-size:12px;letter-spacing:.06em">${esc(persona.name).toUpperCase()} SAYS YOU ARE</span>`,
+      big: esc(persona.boss_review.boss_type),
+      small: esc(persona.boss_review.vs_most_people || persona.boss_review.how_they_use_ai || ''),
+      sticker: `<div class="sticker" style="right:12px;top:16px;--rot:8deg">${rosette('BOSS', 'TYPE', 'pink')}</div>`,
+      extra: types.length > 1 ? `<div class="alsosay" ${R(3)}>${types.slice(1, 4).map((c) => `<span>${img(c.name)}<b>${esc(c.boss_review.boss_type)}</b></span>`).join('')}</div>` : '' });
   }
   // dear boss: one note
   const note = cards.find((c) => c.note_to_boss);
@@ -377,16 +411,15 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   S.push(`<div class="frame"><span class="tag">Your agents next?</span><div class="sheet torn dark">
     <h2 class="h" ${R(0)} style="color:#F3F6EE">Give your agents a ${marked('computer')}.</h2>
     <p class="lead muted" ${R(1)}>One box for all of them.</p>
-    <div ${R(2)}><span class="code" id="code" style="color:var(--ink)">${esc(code)} <small>tap to copy</small></span></div>
-    <div ${R(3)}><a class="cta" href="${signup}">Get a box with this invite</a></div>
+    ${invite.code ? `<div ${R(2)}><span class="code" id="code" style="color:var(--ink)">${esc(code)} <small>tap to copy</small></span></div>` : ''}
+    <div ${R(3)}><a class="cta" href="${signup}">${invite.code ? 'Get a box with this invite' : 'Get a box'}</a></div>
     <div ${R(4)} style="margin-top:22px;font-weight:700;color:#F3F6EE">Have your agents write theirs:</div>
     <div class="apps" ${R(5)}>
       <a href="https://chatgpt.com/?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/chatgpt.svg" alt="">ChatGPT</a>
       <a href="https://claude.ai/new?q=${encodeURIComponent(ASK)}" target="_blank" rel="noopener"><img src="logos/claude.svg" alt="">Claude</a>
       <button id="copyAsk"><img src="logos/claude-code.svg" alt="">Copy for any agent</button>
     </div>
-    <p class="ask muted" ${R(6)}>Nothing is sent until you press send.</p>
-    <ul class="safe muted" ${R(7)}><li>Writes to one folder in your box</li><li>Asks you before it starts</li><li>Only you can see the page</li><li>Open source: <a href="https://github.com/simular-ai/agent-year-review" target="_blank" rel="noopener">see the skill and script</a></li></ul>${foot}</div></div>`);
+    <p class="ask muted" ${R(6)}>It asks you before it starts, and only you can see the page. <a href="https://github.com/simular-ai/agent-year-review" target="_blank" rel="noopener" style="color:inherit">Open source</a></p>${foot}</div></div>`);
 
   const stage = $('#stage');
   stage.innerHTML = S.map((h) => `<section class="slide">${h}</section>`).join('');
@@ -406,7 +439,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   };
   $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
   document.querySelectorAll('.dots b').forEach((d) => (d.onclick = () => go(+d.dataset.i)));
-  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || (e.key === ' ' && !e.target.closest?.('button,a'))) go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
   let x0 = null; stage.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
   stage.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
   go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
@@ -415,6 +448,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   document.querySelectorAll('.acts button').forEach((b) => (b.onclick = () => {
     const box = b.closest('.sheet'), r = $('.reply', box), c = cards[+r.dataset.agent];
     const line = b.dataset.a === 'raise' ? c.raise_reply : b.dataset.a === 'promote' ? c.promote_reply : c.talk_reply;
+    if (!line) { if (b.dataset.a !== 'talk') confetti(b); return; }
     r.classList.remove('on'); void r.offsetWidth;
     r.innerHTML = `<small>${esc(c.name)} replies</small>${esc(line)}`; r.classList.add('on');
     if (b.dataset.a !== 'talk') confetti(b);
@@ -423,7 +457,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   document.querySelectorAll('.pick button').forEach((b) => (b.onclick = () => {
     document.querySelectorAll('.pick button').forEach((x) => x.classList.remove('on')); b.classList.add('on');
     const c = cards[+b.dataset.i];
-    $('#pickOut').innerHTML = `${esc(c.name)}: "${esc(c.promote_reply)}"<div class="muted" style="font-size:14px;margin-top:6px">See you in 2027.</div>`;
+    $('#pickOut').innerHTML = `${esc(c.name)}: “${esc(c.promote_reply || 'I would like to thank my context window.')}”<div class="muted" style="font-size:14px;margin-top:6px">See you in 2027.</div>`;
     confetti(b, 140);
   }));
   // invite copy

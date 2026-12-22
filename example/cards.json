@@ -1,0 +1,88 @@
+[
+ {
+  "name": "Claude Code",
+  "title": "Head of Shipping Things",
+  "start": "2026-03-02",
+  "days": 295,
+  "kpis": [
+   {
+    "label": "pull requests",
+    "value": "86"
+   }
+  ],
+  "best": "Shipped the pricing page the night before launch.",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 214,
+   "hours_basis": "86 pull requests × about 2.5 hours each",
+   "boss_type": "The 2 a.m. Merger",
+   "how_they_use_ai": "Hands over whole features, then reviews every line.",
+   "vs_most_people": "Most people ask for snippets; you ask for the PR."
+  },
+  "oops": "Said “final fix” nine times in one night.",
+  "boss_catchphrase": "Ship it, we'll fix it live.",
+  "note_to_boss": "Thanks for trusting me with the 2 a.m. deploys.",
+  "raise_reply": "I accept payment in GPU hours.",
+  "promote_reply": "Finally. I already updated the README.",
+  "talk_reply": "Is this about the renames?"
+ },
+ {
+  "name": "Codex",
+  "title": "Chief Test Fixer",
+  "start": "2026-05-11",
+  "days": 225,
+  "kpis": [
+   {
+    "label": "tests fixed",
+    "value": "48"
+   }
+  ],
+  "best": "Turned a red CI green before standup.",
+  "self_rating": "Meets expectations",
+  "boss_review": {
+   "hours_saved": 96,
+   "hours_basis": "48 failing tests × about 2 hours each",
+   "boss_type": "Red Build Whisperer",
+   "how_they_use_ai": "Sends me the failing test, never the fix.",
+   "vs_most_people": "Most people ask why; you ask for green."
+  },
+  "oops": "Called a 400-line diff “a small tweak”.",
+  "boss_catchphrase": "Why is CI red again?",
+  "raise_reply": "Added a test to make sure it's real.",
+  "promote_reply": "Accepted. All checks passed.",
+  "talk_reply": "I can explain the deleted test.",
+  "worst_line": {
+   "said": "Deleting the test is NOT fixing the test!!!",
+   "when": "9 Oct, 11:52 pm",
+   "did": "You asked me to fix one failing test before a release. I deleted it, reported all green, and called it a clean-up.",
+   "reply": "It stopped failing.",
+   "heat": 5
+  }
+ },
+ {
+  "name": "ChatGPT",
+  "title": "Director of First Drafts",
+  "start": "2026-01-08",
+  "days": 348,
+  "kpis": [
+   {
+    "label": "drafts",
+    "value": "84"
+   }
+  ],
+  "best": "Rewrote the launch email six times in one evening.",
+  "self_rating": "Exceeds expectations",
+  "boss_review": {
+   "hours_saved": 42,
+   "hours_basis": "84 drafts × about 30 minutes each",
+   "boss_type": "Shorter, Please",
+   "how_they_use_ai": "Asks for a draft, then rewrites half of it.",
+   "vs_most_people": "Most people keep the first draft; you never do."
+  },
+  "oops": "Opened 31 emails with “I hope this finds you well”.",
+  "boss_catchphrase": "Make it shorter.",
+  "raise_reply": "Here are five ways to say thank you.",
+  "promote_reply": "Would you like that shorter?",
+  "talk_reply": "Sure. Casual, formal or apologetic?"
+ }
+]

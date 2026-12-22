@@ -18,6 +18,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .has-ref .invited{display:inline-block}
 .intro{margin:40px 0 28px;max-width:640px}
 .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,.lead,.item p{text-wrap:balance}
 h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin-top:10px}
 .mark{position:relative;white-space:nowrap;isolation:isolate}
 .mark svg{position:absolute;left:-2%;bottom:-.06em;width:104%;height:.3em;z-index:-1}
@@ -28,20 +29,27 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
 .item:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .item.featured{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
 @media (min-width:701px){.item.featured:nth-child(even){grid-template-columns:1fr 1.1fr}.item.featured:nth-child(even) .thumb{order:2}}
-.thumb{background:var(--deep);aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+.thumb{background:#13261A;aspect-ratio:4/3;overflow:hidden;position:relative}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .featured .thumb{aspect-ratio:auto;height:440px}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-.featured .thumb{display:flex;align-items:center;justify-content:center;padding:16px}
-.featured .thumb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-.thumb.light{background:#EDE7DB}.thumb.light img{border-radius:10px}
+.lights{height:40px;margin:14px 0 -6px;pointer-events:none}.lights svg{width:100%;height:100%;overflow:visible}
+.bulb{animation:tw 2.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bulb{animation:none}}
+.acts{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}.see{color:var(--ink);font-weight:700;font-size:14px;text-underline-offset:3px;padding:10px 0}
+.use:focus-visible,.see:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px}
 .featured .body{padding:32px;justify-content:center}
+.how{grid-column:1/-1;list-style:none;margin:0;padding:22px 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1.5px dashed var(--line);order:3}
+.how li{display:flex;gap:12px;align-items:flex-start}
+.how i{flex:none;width:36px;height:36px}.how svg{width:100%;height:100%;display:block}
+.how b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.how span{display:block;color:var(--muted);font-size:14px;line-height:1.45;font-weight:600;margin-top:3px}
 .tag{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:var(--deep);padding:3px 8px;border-radius:4px;font-weight:700}
 .tag.soft{background:#ECE6D9}
 .item h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
 .featured h2{font-size:clamp(26px,3.6vw,36px)}
 .item p{color:var(--muted);font-size:15px;line-height:1.5;font-weight:600}
-.use{margin-top:8px;align-self:flex-start;background:var(--ink);color:var(--sheet);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+.use{border:0;font-family:inherit;cursor:pointer;background:var(--ink);color:var(--sheet);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
 .more{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border:1.5px dashed var(--line);border-radius:16px;font-weight:700}
 .more a{color:var(--ink)}
 .safe{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.8}
@@ -68,7 +76,7 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
 .go small a{color:inherit}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
-@media (max-width:700px){.item.featured{grid-template-columns:1fr}.featured .body{padding:22px 20px}.intro{margin:28px 0 20px}.featured .thumb{height:auto;aspect-ratio:1/1;max-height:none}}
+@media (max-width:700px){.how{grid-template-columns:1fr;gap:16px;padding:20px}.item.featured{grid-template-columns:1fr}.featured .body{padding:22px 20px}.intro{margin:28px 0 20px}.featured .thumb{height:auto;aspect-ratio:1/1;max-height:none}}
 </style>
 </head>
 <body>
@@ -77,6 +85,8 @@ h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800;letter-spacin
     <a class="brand" href="https://box.simular.ai/"><svg viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg>box <span>by Simular</span></a>
     <span class="invited" data-t="invited"></span>
   </header>
+
+  <div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none"></svg></div>
 
   <section class="intro">
     <div class="eyebrow">Make</div>
@@ -115,38 +125,40 @@ const ZH = /^zh/i.test(qs.get('lang') || navigator.language);
 const MARK = '<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 11.5C40 8.5 95 6.5 150 5.6 168 5.3 184 4.3 196.5 3.2 199.6 3 200 7 197.2 7.6 184 9.4 167 10.6 150 11.1 97 12.2 47 13.8 5.5 15.3 1.4 15.5 0 11.8 3 11.5Z"/></svg>';
 
 const T = ZH ? {
-  invited: '朋友邀请你', title: `让你的 <span class="mark">agent${MARK}</span> 做点东西。`,
-  lead: '发一句话，它在 box 里做好，你分享给任何人。',
-  q: '你平时用哪个 AI？', other: '其他 agent', copy: '复制', open: (a) => `在 ${a} 里打开`,
-  noteChat: (a) => `第一次用？先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 接到 ${a}</a>，再点上面的按钮。`,
-  noteCode: '复制这句话发给它。没有 box 也行，它会帮你开一个，你登录一次就好。',
-  use: '做一个', limited: '圣诞限时', yearEnd: '年末',
-  moreText: '已经在用 box？看看还能怎么用', moreLink: 'box 文档 →',
-  safe1: '只在你自己的 box 里做，开始前会先问你。', safe2: '不会往别处发送任何东西。', safe3: '开源：查看 skill 和脚本',
-  inv: (c) => `（box 邀请码：${c}）`, copied: '已复制，粘贴给你的 agent',
+  invited: '朋友邀请你', title: `让你的 <span class="mark">agent${MARK}</span> 露一手。`,
+  lead: '跟它说一句话就行。它在 box 里做，做好了你拿去分享。',
+  q: '你平时用哪个 AI？', other: '别的 agent', copy: '复制', open: (a) => `去 ${a} 打开`,
+  noteChat: (a) => `第一次用，要先<a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">把 box 连上 ${a}</a>，再点上面的按钮。`,
+  noteCode: '把这句话复制给它就行。还没有 box 也没关系，它会帮你开，你只要登录一次。',
+  how: [['你的 agent 来做', '它在 box 里做好贺卡，封成一个链接。'], ['链接由你来发', '可以通过聊天软件或邮件发送。对方点开，会先看到一个封好的信封。'], ['对方的 agent 来拆', '自己拆不开，得把链接交给自家 AI，让它代拆。']],
+  use: '我也要做', see: '先看成品', limited: '圣诞限时', yearEnd: '年终特辑',
+  moreText: '已经有 box 了？看看它还能干什么', moreLink: 'box 文档 →',
+  safe1: '全程在你自己的 box 里做，动手前会先问你。', safe2: '你不点头，什么都不会发出去。', safe3: '代码全部开源，随时可以看',
+  inv: (c) => `（box 邀请码：${c}）`, copied: '复制好了，粘贴给你的 agent 吧',
 } : {
   invited: 'A friend invited you', title: `Have your <span class="mark">agents${MARK}</span> make something.`,
   lead: 'Send one message. It gets made in your box. Share it with anyone.',
   q: 'Which AI do you use?', other: 'Another agent', copy: 'Copy', open: (a) => `Open in ${a}`,
   noteChat: (a) => `First time? <a href="https://box.simular.ai/docs/mcp" target="_blank" rel="noopener">Connect box to ${a}</a>, then tap the button above.`,
   noteCode: 'Copy this and send it to your agent. No box yet? It makes one for you; you sign in once.',
-  use: 'Make this', limited: 'For Christmas', yearEnd: 'Year end',
+  how: [['Your agent makes it', 'In your box, then seals it in a link.'], ['You send the link', 'By chat or email. All they see is a sealed envelope.'], ['Their agent opens it', "People can't. They hand the link to their own AI, and it opens the card for them."]],
+  use: 'Make this', see: 'See an example', limited: 'For Christmas', yearEnd: 'Year end',
   moreText: 'Already using box? See what else it can do', moreLink: 'box docs →',
-  safe1: 'Made in your own box. Your agent asks before it starts.', safe2: 'Nothing is sent anywhere else.', safe3: 'Open source: the skills and scripts',
+  safe1: 'Made in your own box. Your agent asks before it starts.', safe2: 'Nothing goes out unless you say so.', safe3: 'Open source: the skills and scripts',
   inv: (c) => ` (box invite code: ${c})`, copied: 'Copied. Paste it to your agent',
 };
 
 // The gallery. Add an item here to add it to the page.
 const ITEMS = [
-  { id: 'card', featured: true, tag: 'limited', img: 'demo-card.gif',
-    title: from ? (ZH ? `给 ${from} 回一张贺卡` : `Send ${from} a card back`) : (ZH ? '一张圣诞贺卡' : 'A Christmas card'),
-    line: from ? (ZH ? `${from} 的 agent 给你做了一张。让你的 agent 也给 TA 做一张，再导出动图发回去。` : `${from}'s agent made you one. Have yours make one back, then send ${from} the GIF.`) : (ZH ? '你的 agent 做一张能点开的网页贺卡，再导出动图，发给谁都能看。' : 'Your agent makes a card that opens with a tap, then turns it into a GIF anyone can watch.'),
-    ask: (u) => from ? (ZH ? `用 box 帮我给 ${from} 回一张圣诞贺卡。先读这个 skill 再照做：${u}` : `Make a Christmas card for ${from} with box, as a reply to theirs. Read this skill and follow it: ${u}`) : (ZH ? `用 box 帮我做一张圣诞贺卡。先读这个 skill 再照做：${u}` : `Make a Christmas card with box. Read this skill and follow it: ${u}`),
+  { id: 'card', featured: true, tag: 'limited', how: true, demo: 'demo-card', example: '../card/example/',
+    title: from ? (ZH ? `给 ${from} 回一张贺卡` : `Send ${from} a card back`) : (ZH ? '要 agent 才能拆的贺卡' : 'A Christmas card'),
+    line: from ? (ZH ? `${from} 的 agent 给你做了一张。让你的 agent 也做一张，寄回去吧。` : `${from}'s agent made you one. Have yours make one back and seal it for ${from}.`) : (ZH ? '让你的 agent 做张贺卡送给朋友，朋友要叫上自己的 agent 才能拆开。也可以定时，到圣诞早上再揭晓。' : 'A card only their agent can open. You can even keep it shut until Christmas morning.'),
+    ask: (u) => from ? (ZH ? `用 box 帮我给 ${from} 回一张圣诞贺卡。先读这个 skill，然后照着做：${u}` : `Make a Christmas card for ${from} with box, as a reply to theirs. Read this skill and follow it: ${u}`) : (ZH ? `用 box 帮我做一张圣诞贺卡。先读这个 skill，然后照着做：${u}` : `Make a Christmas card with box. Read this skill and follow it: ${u}`),
     skill: `${BASE}/card/skill.md` },
-  { id: 'review', featured: true, tag: 'yearEnd', img: 'review-preview.png', light: true,
-    title: ZH ? '你的 agent 们的年终述职' : "Your agents' year-end reviews",
-    line: ZH ? '每个 agent 写自己这一年，再互相点评，最后评一评你。' : 'Each agent reviews its year with you, then they review each other, and you.',
-    ask: (u) => ZH ? `读这个 skill 并运行：${u}` : `Read this skill and run it: ${u}`,
+  { id: 'review', featured: true, tag: 'yearEnd', demo: 'demo-review', example: `../?example${ZH ? '&lang=zh' : ''}`,
+    title: ZH ? 'Agent 年终述职' : "Your agents' year-end reviews",
+    line: ZH ? '每个 agent 先交自己的述职，再点评同事，最后点评你是哪种老板。还会翻出你今年骂它最狠的一句。' : 'Each agent reviews itself, its teammates, then you. It also kept the worst thing you said to it.',
+    ask: (u) => ZH ? `先读这个 skill，然后照着做：${u}` : `Read this skill and run it: ${u}`,
     skill: `${BASE}/skill.md` },
 ];
 
@@ -154,18 +166,38 @@ document.documentElement.lang = ZH ? 'zh' : 'en';
 if (ref || from) document.body.classList.add('has-ref');
 document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
 $('#title').innerHTML = T.title;
-if (from) $('.invited').textContent = ZH ? `${from} 给你寄了一张贺卡` : `${from} sent you a card`;
+if (from) $('.invited').textContent = ZH ? `${from} 给你寄了张贺卡` : `${from} sent you a card`;
 
+// a string of lights for the season; as many swags as fit
+const hang = () => { const W = $('.lights').clientWidth, n = Math.max(2, Math.round(W / 200)), w = W / n; let d = 'M0 4', c = '';
+  for (let a = 0; a < n; a++) { d += ` Q${a * w + w / 2} 44 ${(a + 1) * w} 4`; for (let k = 1; k < 6; k++) { const t = k / 6, i = a * 5 + k; c += `<circle class="bulb" cx="${(a + t) * w}" cy="${4 + 80 * t * (1 - t) + 5}" r="4.5" fill="${i % 3 === 1 ? '#FFFDF8' : '#C6FF00'}" stroke="#1E3A26" style="animation-delay:${(i % 5) * .4}s"/>`; } }
+  $('#lights').setAttribute('viewBox', `0 0 ${W} 40`); $('#lights').innerHTML = `<path d="${d}" stroke="#1E3A26" stroke-width="1.5" fill="none"/>${c}`; };
+hang(); addEventListener('resize', hang);
+
+const mark = document.querySelector('.brand svg').outerHTML;
+const HOW = [
+  '<svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2.5" fill="#FFFDF8" stroke="#1E3A26" stroke-width="2"/><path d="M16 9l4.5 6.5h-2.2L22 21H10l3.7-5.5h-2.2z" fill="#C6FF00" stroke="#1E3A26" stroke-width="1.500" stroke-linejoin="round"/></svg>',
+  `<svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="2.500" fill="#EFE7D3" stroke="#1E3A26" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#1E3A26" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="18" r="4" fill="#C6FF00" stroke="#1E3A26" stroke-width="1.500"/></svg>`,
+  mark,
+];
 const grid = $('#grid');
 ITEMS.forEach((it) => {
-  const b = document.createElement('button');
+  const b = document.createElement('div');
   b.className = 'item' + (it.featured ? ' featured' : '');
-  b.innerHTML = `<div class="thumb"><img alt=""></div><div class="body"><span class="tag"></span><h2></h2><p></p><span class="use"></span></div>`;
-  b.querySelector('img').src = it.img; if (it.light) b.querySelector('.thumb').classList.add('light');
+  b.innerHTML = `<div class="thumb"></div><div class="body"><span class="tag"></span><h2></h2><p></p><div class="acts"><button class="use"></button></div></div>`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const v = document.createElement(still ? 'img' : 'video');
+  if (still) { v.alt = ''; v.src = `${it.demo}.jpg`; }
+  else { v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.poster = `${it.demo}.jpg`; v.src = `${it.demo}.mp4`; v.setAttribute('aria-hidden', 'true'); }
+  b.querySelector('.thumb').appendChild(v);
   const tag = b.querySelector('.tag'); tag.textContent = T[it.tag]; if (it.tag !== 'limited') tag.classList.add('soft');
   b.querySelector('h2').textContent = it.title;
   b.querySelector('p').textContent = it.line;
   b.querySelector('.use').textContent = T.use;
+  if (it.example) { const a = document.createElement('a'); a.className = 'see'; a.href = it.example; a.textContent = T.see; a.onclick = (e) => e.stopPropagation(); b.querySelector('.acts').appendChild(a); }
+  if (it.how) { const o = document.createElement('ol'); o.className = 'how';
+    T.how.forEach(([h, t], i) => { const l = document.createElement('li'); l.innerHTML = `<i>${HOW[i]}</i><div><b></b><span></span></div>`; l.querySelector('b').textContent = h; l.querySelector('span').textContent = t; o.appendChild(l); });
+    b.appendChild(o); }
   b.onclick = () => openSheet(it);
   grid.appendChild(b);
 });

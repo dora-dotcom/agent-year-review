@@ -371,7 +371,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   // the worst thing the boss said all year (the funniest one wins): one quote, word for word
   const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
   if (worst) { const w = worst.worst_line, zh = /[\u4e00-\u9fff]/.test(w.said) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(w.said), wide = [...w.said].reduce((n, ch) => n + (ch > '\u2e80' ? 2 : 1), 0);
-    one({ tag: zh ? '年度最具建设性反馈' : 'Your funniest roast of the year', huge: true, cls: `lime worst${wide > 44 ? ' long' : ''}`,
+    one({ tag: zh ? '年度最具建设性反馈' : 'Most constructive feedback of the year', huge: true, cls: `lime worst${wide > 44 ? ' long' : ''}`,
       top: `<span class="muted mono" style="font-size:12px;letter-spacing:.04em;line-height:1.5">${zh ? `你对 ${esc(worst.name)} 说` : `YOU, TO ${esc(worst.name).toUpperCase()}`}${w.when ? `<br>${esc(w.when)}` : ''}</span>`,
       big: esc(w.said), small: w.did ? `${zh ? '前情：' : 'Backstory: '}${esc(w.did)}` : '',
       sticker: `<div class="sticker" style="right:12px;top:16px;--rot:9deg">${rosette('HR', 'NOTIFIED', 'red')}</div>`,

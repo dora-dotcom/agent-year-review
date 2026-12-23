@@ -155,7 +155,7 @@ if (locked()) {
   const tick = () => {
     if (!locked()) { stage.classList.remove('locked'); w.hidden = true; return; }
     const s = Math.floor((at - Date.now()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sec = s % 60;
-    w.textContent = W.wait(CARD.from, at.toLocaleDateString(W.loc, { day: 'numeric', month: 'long' }), at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+    w.textContent = W.wait(CARD.from, at.toLocaleDateString(W.loc, { day: 'numeric', month: 'long' }), at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }));
     const b = document.createElement('b'); b.textContent = `${d ? d + W.d : ''}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; w.append(b);
     setTimeout(tick, 1000);
   };

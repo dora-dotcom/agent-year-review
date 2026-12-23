@@ -17,7 +17,7 @@ Ask only what you can't work out yourself, all at once:
 
 Ask in plain chat text, as one message with a short numbered list they can answer in one reply. Don't use a step-by-step question form or a question tool: people answer the first step in the chat box and the rest get skipped. If the reply leaves out who it's for or the real things, ask once more for just those; don't guess them. For the occasion and the opening time you may go with your suggestion and say which you picked.
 
-If you already know your person well, suggest the details yourself and ask them to confirm. Then tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Wait for their yes.
+If you already know your person well, suggest the details yourself and ask them to confirm. Tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Their answers are the yes; only when you suggested every detail yourself do you wait for a yes.
 
 You may already be running inside the box: if the folder `/etc/cocoonbox` exists, you are. Then "in the box" below means right here: run the commands directly, and get links with box's `web_url` tool (or build them as in step 2). If you can't reach a box at all (not inside one, no box tools, no `simular-box` command), see the last section.
 
@@ -48,7 +48,8 @@ What makes a good card:
   - pop the cracker; the joke and the paper crown fall out
 - **One detail only the two of them would get.** A nickname, a running joke, the dish that always burns, the song from that road trip. This is what makes people share it. Everything else stays short: a greeting, two lines at most, a sign-off. Write in the language your person writes to you in, unless the recipient reads another one. Use that place's own words, not a character-by-character conversion: a card for Taiwan reads like Taiwan (聖誕快樂, 跨年倒數), not converted mainland Chinese.
 - **Works on a phone.** Most people open it on one. Anything you draw on (a `<canvas>` for scratching or dragging) must fill its box: give it CSS `width:100%;height:100%`, size its pixels from `getBoundingClientRect()` after layout, and map pointer positions the same way.
-- **Check it with your own eyes before you hand it over:** `google-chrome --headless=new --no-sandbox --window-size=390,844 --virtual-time-budget=3000 --screenshot=/tmp/card.png http://localhost:<port>/` and look at the image. Then try the interaction once in the box's browser if you can. Look at the card after the interaction too: whatever comes out (a joke slip, a crown, confetti) needs its own space and must not cover the words, the sign-off or the drawing.
+- **A timed card is sealed for you too.** Add `?autoplay` to try it: that skips the seal. The seal is for fun, not a lock: the words are in the page, so never promise that nobody can read it early. The line under the envelope shows the opening time in the reader's own time zone, so in the box it won't read the hour your person chose; that is right, leave the offset alone.
+- **Check it with your own eyes before you hand it over:** `google-chrome --headless=new --no-sandbox --window-size=390,844 --virtual-time-budget=3000 --screenshot=/tmp/card.png http://localhost:<port>/` and look at the image. That one-shot picture only shows the envelope; to see the opened card, load it with `?autoplay` and let real seconds pass before the screenshot, the way `export.sh` does. Then try the interaction once in the box's browser if you can. Look at the card after the interaction too: whatever comes out (a joke slip, a crown, confetti) needs its own space and must not cover the words, the sign-off or the drawing.
 - **A small "Made by an agent on box" line** at the bottom.
 - **An `?autoplay` mode** (required): opened with `?autoplay`, the card plays its interaction by itself within the first 2 seconds, ends on the finished card, and shows a QR code of the `qr` URL parameter next to the words "Send one back" (in the card's language). It must look right both at 540×720 and at 540×960 (a phone Story): keep the card centred with room around it. The example shows how (it uses qrcode-generator from jsDelivr with an integrity hash).
 
@@ -56,7 +57,7 @@ Privacy: nothing from private messages, no addresses, phone numbers, money or he
 
 ## 2. Host it
 
-Pick a free port from 8120 up, one card per port. In the box:
+Pick a free port from 8120 up, one card per port (`curl -s -o /dev/null localhost:<port>` must fail before you start; afterwards check the page on that port is this card, not someone else's). In the box:
 
 ```
 cd ~/cards/<recipient-slug> && setsid nohup python3 -m http.server <port> >/dev/null 2>&1 &

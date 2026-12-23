@@ -50,8 +50,8 @@ def check(g):
     lang = str(g.get("lang", "en"))
     out["lang"] = lang if re.fullmatch(r"[a-z]{2}(-[A-Za-z]{2,4})?", lang) else "en"
     at = str(g.get("opens_at", ""))
-    if re.fullmatch(r"20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d", at):
-        out["opens_at"] = at  # the reader's own clock
+    if re.fullmatch(r"20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d(Z|[+-][01]\d:[0-5]\d)?", at):
+        out["opens_at"] = at  # the sender's time when it ends in an offset; without one, the reader's own clock
     posted = str(g.get("posted", ""))
     if re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", posted):
         out["posted"] = posted

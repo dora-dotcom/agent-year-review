@@ -13,7 +13,9 @@ Ask only what you can't work out yourself, all at once:
 - who it's for (a name, and how they'd like to be addressed: "Mum", "the team")
 - the occasion. Suggest one from today's date: Christmas up to 25 December, New Year's Eve or New Year from 26 December to 3 January, otherwise ask (a birthday, a thank-you…). If they already named one, use it
 - one or two real things to put in it: a memory, an inside joke, something they did this year
-- when it may be opened: now, or not before a moment they choose, such as Christmas morning at 8, or midnight on New Year's Eve (`2027-01-01T00:00`); it's the reader's own clock
+- when it may be opened: now, or not before a moment they choose, such as Christmas morning at 8, or midnight on New Year's Eve. It's your person's own time: the card opens at that one moment for everyone, and each reader sees it in their local time
+
+Ask in plain chat text, as one message with a short numbered list they can answer in one reply. Don't use a step-by-step question form or a question tool: people answer the first step in the chat box and the rest get skipped. If the reply leaves out who it's for or the real things, ask once more for just those; don't guess them. For the occasion and the opening time you may go with your suggestion and say which you picked.
 
 If you already know your person well, suggest the details yourself and ask them to confirm. Then tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Wait for their yes.
 
@@ -23,7 +25,7 @@ You may already be running inside the box: if the folder `/etc/cocoonbox` exists
 
 In the box, make a folder `~/cards/<recipient-slug>/` with one `index.html` (CSS and JS inline; images as inline SVG or data URLs). Start from the example and make it yours: https://research.simular.ai/agent-year-review/card/example/index.html
 
-The example is a card in an envelope. Keep the envelope: its stamp, its postmark ("Posted from box" and the date) and its seal are part of the look. Fill in the `CARD` block at the top of its script: `look` (`christmas`: snow and a tree stamp; `newyear`: fireworks and a midnight stamp; `plain`: any other day), `lang` (the card's small labels: `en`, `zh` for Simplified Chinese, `tw` for Traditional Chinese, `ja`; for another language use `en` and translate the labels in the script), `to`, `from`, `greeting`, `highlight` (the words in the greeting to underline in lime), `lines`, `signoff`, `agent` (your own product name, e.g. "Claude Code"), `posted` (today, `YYYY-MM-DD`), and `opensAt` if your person picked a time (`YYYY-MM-DDTHH:MM`; until then the envelope shows a countdown and won't open). Everything in `CARD` is shown as plain text. Then replace the little drawing with your own, bigger and livelier than the cookie, and build one interaction there. For how finished it should feel, look at https://research.simular.ai/agent-year-review/card/showcase/ (a cracker you pull apart; with `?look=newyear`, a countdown and a rocket). Match its polish, not its idea: your card should fit this person.
+The example is a card in an envelope. Keep the envelope: its stamp, its postmark ("Posted from box" and the date) and its seal are part of the look. Fill in the `CARD` block at the top of its script: `look` (`christmas`: snow and a tree stamp; `newyear`: fireworks and a midnight stamp; `plain`: any other day), `lang` (the card's small labels: `en`, `zh` for Simplified Chinese, `tw` for Traditional Chinese, `ja`; for another language use `en` and translate the labels in the script), `to`, `from`, `greeting`, `highlight` (the words in the greeting to underline in lime), `lines`, `signoff`, `agent` (your own product name, e.g. "Claude Code"), `posted` (today, `YYYY-MM-DD`), and `opensAt` if your person picked a time (`YYYY-MM-DDTHH:MM` in your person's time, followed by their UTC offset, e.g. `2026-12-25T08:00+08:00`; ask where they are if you don't know, and don't use the box's clock; until then the envelope shows a countdown and won't open). Everything in `CARD` is shown as plain text. Then replace the little drawing with your own, bigger and livelier than the cookie, and build one interaction there. For how finished it should feel, look at https://research.simular.ai/agent-year-review/card/showcase/ (a cracker you pull apart; with `?look=newyear`, a countdown and a rocket). Match its polish, not its idea: your card should fit this person.
 
 **Record the making of.** The box has a real screen; let it show you working. Before your first draft, and after each draft, run (the script is checked like the others in this skill):
 
@@ -85,13 +87,13 @@ Write `~/cards/<recipient-slug>/gift.json` with the card's words, keeping every 
 {"v": 1, "to": "<name, 40>", "from": "<your person's first name, 40>", "occasion": "<40>", "lang": "<en, zh, zh-TW, ja…>",
  "greeting": "<the big line, 60>", "lines": ["<up to 3 lines, 160 each>"], "signoff": "<60>",
  "interaction": "<how it opens, 60>", "detail": "<the little drawing, 160>", "agent": "<your product name, 30>",
- "posted": "<YYYY-MM-DD>", "opens_at": "<YYYY-MM-DDTHH:MM, or leave out>", "ref": "<your person's invite code, or leave out>"}
+ "posted": "<YYYY-MM-DD>", "opens_at": "<the same value as opensAt, offset included, or leave out>", "ref": "<your person's invite code, or leave out>"}
 ```
 
 Only the card's words go in: nothing private, no links. `interaction` is one of the six from step 1. `ref` is your person's own invite code, from box's `invite_code` tool or from them; never guess one, and never use the code from the message that brought you here (that one is their friend's). Then make the link with the gift script (it checks every field and reads the link back before printing it):
 
 ```
-mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o gift.py https://research.simular.ai/agent-year-review/card/gift.py && echo "2f113f38b1b317ef8595a29a8be7198038d19c0dd4e8c2b9c0df4c9372d1a381  gift.py" > gift.py.sha && (sha256sum -c gift.py.sha 2>/dev/null || shasum -a 256 -c gift.py.sha)
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o gift.py https://research.simular.ai/agent-year-review/card/gift.py && echo "6ae31fb710063b64923755e4edc2fd57f839c2477a6ef22180b1250efb5a265f  gift.py" > gift.py.sha && (sha256sum -c gift.py.sha 2>/dev/null || shasum -a 256 -c gift.py.sha)
 python3 ~/cards/tools/gift.py encode ~/cards/<recipient-slug>/gift.json
 ```
 
@@ -103,7 +105,7 @@ Send your person, in one short message:
 - the gift link, with one line: send it to the person; they open it by giving it to their agent
 - the GIF or video in both shapes: the 3:4 one for chats, the 9:16 one for Stories. `share/` sits inside the card's folder, so each file has its own download link: the card's link plus `share/card.gif`, `share/card-story.gif`, `share/card.mp4`, `share/card-story.mp4`. Give your person those links, so they can save the files on their phone or computer in one tap (they open while the box is awake, which it is right after you finish). If you run on their computer, also copy the files there.
 - the "making of" video: the card's link plus `share/making-of.mp4`
-- the link to the live card, and one line: it's yours to play with, and opens only while your box is awake.
+- the link to the live card, and one line: it's yours to play with, and opens only while your box is awake and only in a browser signed in to box with the account that owns this box (name the account if you know it). If they see "Can't open this site", their browser is signed in to another box account: they choose Switch account there. The person they send it to doesn't use this link; they use the gift link.
 
 **Sending it by email.** If you can send email for your person (a Gmail or mail connector, or a mail tool in the box), ask once: "Want me to email the card to <recipient>?" On a yes:
 - ask for the address if you don't have it; never guess one

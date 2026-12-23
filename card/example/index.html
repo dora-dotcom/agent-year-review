@@ -108,7 +108,7 @@ const CARD = {
   signoff: 'Love, Sam',
   agent: 'Claude Code',              // the agent that made it
   posted: '2026-12-22',              // the day it was made (the postmark)
-  opensAt: '',                       // e.g. '2026-12-25T08:00' (the reader's own time); '' = open now
+  opensAt: '',                       // e.g. '2026-12-25T08:00+08:00' (the sender's time, with their UTC offset); '' = open now
   openedBy: '',                      // received cards only, e.g. "Lily's Codex" (莉莉的 Codex)
   hasMakingOf: false,                // true once share/making-of.mp4 exists
 };
@@ -140,8 +140,8 @@ const day = new Date(CARD.posted + 'T12:00');
 $('#post').textContent = '';
 [day.toLocaleDateString(W.loc, { day: 'numeric', month: 'short' }).toUpperCase(), W.posted, 'BOX', String(day.getFullYear())].forEach((t, i) => { const d = document.createElement('div'); d.textContent = t; if (i === 2) d.style.fontSize = '11px'; $('#post').append(d); });
 
-// time lock: opensAt is the reader's own clock
-const at = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(CARD.opensAt) ? new Date(CARD.opensAt) : null;
+// time lock: one moment for everyone when opensAt ends in an offset (the sender's time); without one, the reader's own clock
+const at = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?$/.test(CARD.opensAt) ? new Date(CARD.opensAt) : null;
 const autoplay = P.has('autoplay');
 const locked = () => at && !autoplay && Date.now() < at.getTime();
 const open = () => {

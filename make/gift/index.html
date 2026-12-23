@@ -32,6 +32,7 @@ h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight
 .apps a,.apps button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--sheet);color:var(--ink);border-radius:14px;padding:14px 10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
 .apps img{width:20px;height:20px}
 .apps .wide{grid-column:1/-1;background:var(--lime)}
+.langsel{margin-top:14px;font:inherit;font-size:13px;font-weight:700;color:#9FB39F;background:transparent;border:1px solid #3A5240;border-radius:999px;padding:7px 12px;cursor:pointer}
 .note{margin-top:12px;color:#9FB39F;font-size:13px;line-height:1.55}
 .note a{color:inherit}
 .bad{margin-top:40px;color:#B9C8B9;line-height:1.5}
@@ -59,6 +60,7 @@ h1{margin-top:34px;font-size:clamp(28px,7.5vw,38px);line-height:1.08;font-weight
       <button class="wide" id="copy" data-t="copy"></button>
     </div>
     <p class="note" id="note"></p>
+    <select class="langsel" id="lang" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="ja">日本語</option></select>
   </div>
   <p class="bad" id="bad" hidden></p>
 </div>
@@ -103,6 +105,7 @@ const T = {
   bad: 'リンクが途中で切れているため、開けません。差出人に、リンク全体をもう一度送ってもらってください。',
 },
 }[LANG];
+{ const sel = $('#lang'); sel.value = LANG; sel.onchange = () => { const u = new URL(location.href); u.searchParams.set('lang', sel.value); location.replace(u); }; }
 document.querySelectorAll('[data-t]').forEach((el) => { const v = T[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
 const clean = (v, n) => [...String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim()].slice(0, n).join('');
 

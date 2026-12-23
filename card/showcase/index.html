@@ -110,6 +110,7 @@ h1{font-size:clamp(32px,8.6vw,42px);line-height:1.02;font-weight:800;letter-spac
 .locked .env{cursor:default}
 .nope{animation:nope .4s}
 @keyframes nope{25%{transform:translateX(-6px) rotate(-1deg)}75%{transform:translateX(6px) rotate(1deg)}}
+.back{position:fixed;top:14px;left:14px;z-index:5;display:flex;align-items:center;gap:6px;background:#C6FF00;color:#1E3A26;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.autoplay .back{display:none}
 .hint{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#9FB39F;font-weight:600}
 .open~.hint,.locked~.hint,.autoplay .hint{display:none}
 html:lang(zh) h1,html:lang(ja) h1{font-size:clamp(28px,7.4vw,36px);line-height:1.15}html:lang(zh) p,html:lang(ja) p,html:lang(ja) h1{text-wrap:balance}:lang(ja){word-break:auto-phrase}html:lang(ja) .foil{white-space:nowrap}
@@ -117,6 +118,7 @@ html:lang(zh) h1,html:lang(ja) h1{font-size:clamp(28px,7.4vw,36px);line-height:1
 </style>
 </head>
 <body>
+<a class="back" id="back" href="../../make/"></a>
 <canvas id="snow"></canvas><canvas id="pop"></canvas>
 <div class="stage" id="stage">
   <div class="card">
@@ -199,6 +201,7 @@ $('#post').textContent = '';
 // time lock: one moment for everyone when opensAt ends in an offset (the sender's time); without one, the reader's own clock
 const at = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?$/.test(CARD.opensAt) ? new Date(CARD.opensAt) : null;
 const autoplay = P.has('autoplay');
+{ const b = document.getElementById('back'); b.textContent = { en: '← Make your own', zh: '← 我也做一张', tw: '← 我也做一張', ja: '← 自分も作る' }[LG]; b.href = `../../make/?lang=${LG}#card`; }
 const locked = () => at && !autoplay && Date.now() < at.getTime();
 const open = () => {
   if (locked()) { const e = $('#env'); e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); return; }

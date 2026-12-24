@@ -472,8 +472,9 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div class="hours" ${R(1)}><span class="v" data-n="${Math.round(hrs)}">${Math.round(hrs)}</span><span class="unit">${T.h}</span></div></div>
       <div class="muted" ${R(2)} style="font-weight:600">${T.wd(Math.max(1, Math.round(hrs / 8)))}</div>
       <div style="margin-top:18px">${br.filter((c) => c.boss_review.hours_basis).map((c, j) => `<div class="quote" ${R(3 + j)}>${img(c.name)}<div><div class="t" style="font-size:15px;font-weight:600">${esc(c.boss_review.hours_saved)}${T.h} · ${esc(c.boss_review.hours_basis)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
-  // the worst thing the boss said all year (the funniest one wins): one quote, word for word
-  const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (b.worst_line.picked === true) - (a.worst_line.picked === true) || (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
+  // the worst thing the boss said all year: the line they picked last, else the funniest; one quote, word for word
+  const pickedAt = (c) => (c.worst_line.picked === true && Date.parse(c.worst_line.picked_at)) || 0;
+  const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (b.worst_line.picked === true) - (a.worst_line.picked === true) || pickedAt(b) - pickedAt(a) || (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
   if (worst) { const w = worst.worst_line, wide = [...w.said].reduce((n, ch) => n + (ch > '\u2e80' ? 2 : 1), 0);
     const tally = (Array.isArray(w.tally) ? w.tally : []).filter((x) => x && x.phrase && Number.isFinite(+x.n)).slice(0, 3), num = (n) => Math.round(+n).toLocaleString('en-US');
     const when = tally.length === 3 && +w.messages > 0 ? T.msgs(num(w.messages)) : w.when;

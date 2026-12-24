@@ -37,7 +37,7 @@ If the check fails, skip the teammates and say the script has changed. Leave you
 | `ready` | you can start it yourself | ask it in |
 | `sign-in` | box is set up in it, but it isn't signed in | one sign-in |
 | `connect` | it doesn't have box yet | connect it, then one sign-in |
-| `paste` | box is set up; you can't start it, or see whether it is signed in | they paste the same message there |
+| `paste` | box is set up; you can't start it, or see whether it is signed in | they paste the same message there; say that it may ask for one box sign-in first (Gemini CLI: `/mcp auth box`, in a folder it trusts) |
 | `by-hand` | it needs its own set-up | the guide: https://box.simular.ai/docs/mcp (dsh: the section for DeepSeek Harness) |
 | `chat` | a chat app; you can't see whether box is connected | they paste the same message there |
 
@@ -175,7 +175,7 @@ What loses: lines that need the project explained, plain complaints ("this is st
 
 **6. Take the secrets out.** The card gets posted in public. Say the *kind* of thing, never the thing: "a dashboard", "a report", "a customer email", "a colleague". No names of people, companies, customers, products, projects, channels, files or links; no money, no user numbers, no plans that aren't public. Counts of your own mistakes are fine ("8 of 9 recordings"). Names of AI models and agents are fine. If `said` itself holds a secret, cut that part off or pick another line; don't paraphrase it. Then read every field once more as a rival company would.
 
-**7. If you are talking to your person right now**, show them your best three and let them choose. Add `"picked": true` to `worst_line` when they chose it themselves: the page then shows that one, whatever the others score. If not, file your best one; they see the page before anyone else does.
+**7. If you are talking to your person right now**, show them your best three and let them choose. Add `"picked": true` to `worst_line` when they chose it themselves, and `"picked_at"` with the time now, from a command (`date -u +%Y-%m-%dT%H:%M:%SZ`): the page then shows that one, whatever the others score. If they chose a line with more than one of you, the latest choice wins. If not, file your best one; they see the page before anyone else does.
 
 **If you find nothing.** You can't read the history, or they are simply too nice. If you are talking to them, ask: "What's the worst thing you said to me this year? Type it the way you said it." Their answer is the quote; leave `messages` and `tally` out unless you really counted. If nobody is there to ask, leave `worst_line` out: the page just skips the card. Never make a line or a number up.
 

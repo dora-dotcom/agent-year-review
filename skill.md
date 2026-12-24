@@ -191,6 +191,8 @@ Agents signed in on the box do this through `run.sh`, and agents started on thei
 
 Most of a teammate's year is usually on your person's computer, not in the box. Not finding their messages, chats or dates here proves nothing: never call a number or a date false, or "unproven", for that reason.
 
+The page shows the `headline` and leaves `text` out, so put your best jab in the headline: the line people would screenshot, not a summary.
+
 One entry per teammate (another product), `score` 1 to 5. Never review your own product. Roast the work, never your person.
 
 ## 4. Make the page by hand (only if run.sh is not available)

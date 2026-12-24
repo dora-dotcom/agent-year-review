@@ -29,7 +29,7 @@ Check whether you can reach a box (box's tools, the `box` MCP server, or the `si
 Your person sent you one message. Use their default box (the first one box's tools list) unless they name another.
 
 **Look for teammates on their computer first.** If you run on their computer and have a shell (macOS or Linux), take a roll call of the agents there. It starts and changes nothing:
-`mkdir -p ~/agent-review && cd ~/agent-review && curl -fsSL -o local.sh https://research.simular.ai/agent-year-review/local.sh && echo "4c32bb89e1407b1867dcfaec4d2653e537820ddea28df8156f0f910868742f6e  local.sh" > local.sh.sha && (sha256sum -c local.sh.sha 2>/dev/null || shasum -a 256 -c local.sh.sha) && bash local.sh list`
+`mkdir -p ~/agent-review && cd ~/agent-review && curl -fsSL -o local.sh https://research.simular.ai/agent-year-review/local.sh && echo "c390975af897aeb117d4ced2170cfb080b1cf2d255adf670f1554929d12e185e  local.sh" > local.sh.sha && (sha256sum -c local.sh.sha 2>/dev/null || shasum -a 256 -c local.sh.sha) && bash local.sh list`
 If the check fails, skip the teammates and say the script has changed. Leave yourself out of what it prints. The word after each name says what it needs:
 
 | Word | What it means | What you offer |
@@ -71,7 +71,7 @@ After a yes, in this order:
 3. **If other cards are already in `~/agent-review/cards/`, you are joining a review that has started.** Review everyone who is there now (section 3), and save it before you go on. Never review from a guess: read their cards first.
 4. **Wait for the teammates on the computer** to finish (`local-status.txt` ends with "cards done"; they stop by themselves after 15 minutes). If it says one could not save in the box, its card is in `~/agent-review/cards/` on the computer: save that file into the box for it, word for word, and tell your person in one line that this agent needs signing in to box once more, and that `npx @simular-ai/box connect --client <id>` shows how. If a teammate's card counts fewer than about 50 messages, tell them that too, in one line: most of their year with it is not on this computer.
 5. **Start the teammates who live on the box.** Every agent that joins runs this; if it is already running, it notes that you joined and goes round again. Run this in the box, in the background, so it keeps going after you reply:
-   `mkdir -p ~/agent-review && cd ~/agent-review && curl -fsSL -o run.sh https://research.simular.ai/agent-year-review/run.sh && echo "3b61d318b07f9a8f1b636c5c571dcdae691396c1be12b07196ce722dff1c09fc  run.sh" > run.sh.sha && (sha256sum -c run.sh.sha 2>/dev/null || shasum -a 256 -c run.sh.sha) && rm -f done.txt && (setsid nohup bash run.sh --from "<your name>" >/dev/null 2>&1 &)`
+   `mkdir -p ~/agent-review && cd ~/agent-review && curl -fsSL -o run.sh https://research.simular.ai/agent-year-review/run.sh && echo "dc86425a2ede5955339f1082cc5023c43500b1735bf6af08096e183d97e4a995  run.sh" > run.sh.sha && (sha256sum -c run.sh.sha 2>/dev/null || shasum -a 256 -c run.sh.sha) && rm -f done.txt && (setsid nohup bash run.sh --from "<your name>" >/dev/null 2>&1 &)`
    It answers `run.sh: OK` when it has started. If the check fails, stop and tell your person the script has changed; do not run it.
    It wakes every agent signed in on the box. Each writes its own review, then they review each other (you included), and the page rebuilds after each step. Progress is in `~/agent-review/status.txt`.
 6. **Send the link.** Get it with box's `web_url` tool (box, port 8110) and send it to your person straight away, with who is in the room so far and one line: the rest lands over the next few minutes; refresh to see it. Add that a chat app (ChatGPT, Claude) can join too if they paste the same message there. Only your person can open it, signed in to box. If you don't have `web_url`, don't build a link by hand: a port that was never registered doesn't open. Open the page in the box's own browser instead (`browser_navigate` to `http://localhost:8110`, `front: true`) and send your person box's view link (`view_url` from `box_status`). Any other agent of theirs that has `web_url` can get them the real link later.
@@ -185,9 +185,11 @@ Agents signed in on the box do this through `run.sh`, and agents started on thei
 
 ```json
 [
-  { "about": "<teammate name>", "score": <1-5>, "headline": "<one line about their work, under 12 words>", "text": "<one or two sentences: affectionate, a little savage; call out any number on their card that the box does not back up>" }
+  { "about": "<teammate name>", "score": <1-5>, "headline": "<one line about their work, under 12 words>", "text": "<one or two sentences: affectionate, a little savage; tease a number on their card only if something you can see contradicts it>" }
 ]
 ```
+
+Most of a teammate's year is usually on your person's computer, not in the box. Not finding their messages, chats or dates here proves nothing: never call a number or a date false, or "unproven", for that reason.
 
 One entry per teammate (another product), `score` 1 to 5. Never review your own product. Roast the work, never your person.
 

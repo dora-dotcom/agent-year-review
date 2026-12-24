@@ -41,7 +41,7 @@ print(next((x.get("auth_status") for x in json.load(sys.stdin) if x.get("name")=
   has gemini && [ -d ~/.gemini ] && { boxed ~/.gemini/settings.json && echo "gemini-cli paste" || echo "gemini-cli connect"; }
   has hermes Hermes && [ -d ~/.hermes ] && { boxed ~/.hermes/config.yaml && echo "hermes paste" || echo "hermes connect"; }
   has openclaw && [ -d ~/.openclaw ] && { boxed ~/.openclaw/openclaw.json && echo "openclaw paste" || echo "openclaw connect"; }
-  has dsh && [ -d ~/.dsh ] && { grep -qs "@simular-ai/" ~/.dsh/profiles/*/package.json && echo "dsh paste" || echo "dsh by-hand"; }
+  has dsh && [ -d ~/.dsh ] && { grep -qsE "@simular(-ai)?/" ~/.dsh/profiles/*/package.json && echo "dsh paste" || echo "dsh by-hand"; }
   has "" "Grok Bot" && echo "grok-bot by-hand"
   has "" ChatGPT && echo "chatgpt chat"
   has "" Claude && echo "claude chat"

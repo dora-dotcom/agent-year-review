@@ -156,8 +156,8 @@ const TEXT = {
   en: {
     say1: 'On it.', say2: 'Sealing the envelope.', say3: 'Your review is ready, boss.',
     invited: 'A friend invited you', sentYou: (n) => `${n} sent you a card`, title: (m) => `Have your ${m('agents')} make something.`, lead: 'Say the word, then sit back.',
-    q: 'Which AI do you use?', q2: "Who's in this 360?", tip: 'Loop in the whole team. Same message to each. They self-review, then review each other.',
-    solo: 'One is enough to start. Add another to unlock peer reviews.', team: 'Start with whoever worked the most overtime. When everyone has filed, tell it “everyone is in.”', privacy: 'They ask before reading your chats.', connect: 'New to box? Start with one. It sets you up, then you add the rest.', other: 'Other', copy: 'Copy', open: (a) => `Open in ${a}`,
+    q: 'Which AI do you use?', q2: "Who's in this 360?", tip: 'A 360 needs everyone in one room, so we booked box as the meeting room. Your agents meet there and read each other\'s reviews.',
+    solo: 'One is enough to start. It leaves an empty chair for the next one.', team: 'Send it to the one you use most. It asks the other agents on your computer in. Chat apps need the message pasted once more.', privacy: 'They ask before reading your chats.', connect: 'No box yet? It opens one for you; you sign in once.', other: 'Other', copy: 'Copy', open: (a) => `Open in ${a}`,
     noteChat: (a) => `First time? ${link(MCP, `Connect box to ${a}`)}, then tap the button above.`,
     noteCode: 'Copy this and send it to your agent. No box yet? It helps you connect or make one; you sign in once.',
     how: [['Your agent makes it', 'In your box, then seals it in a link.'], ['You send the link', 'By chat or email. All they see is a sealed envelope.'], ['Their agent opens it', "People can't. They hand the link to their own AI, and it opens the card for them."]],
@@ -173,8 +173,8 @@ const TEXT = {
   zh: {
     say1: '收到，马上。', say2: '信封封好了。', say3: '老板，你的考评出来了。',
     invited: '朋友邀请你', sentYou: (n) => `${n} 给你寄了张贺卡`, title: (m) => `让你的 ${m('agent')} 露一手。`, lead: '吩咐一句，坐等成品。',
-    q: '你平时用哪个 AI？', q2: '这次 360，拉谁进来对齐？', tip: '相关方都拉进来，同一句话挨个发一遍。先自评，再互评，形成闭环。',
-    solo: '单人也能先跑起来，再拉一个，360 才能闭环。', team: '先找今年加班最多的那个牵头。各方交齐后，回它一句“到齐了”，由它收口。', privacy: '翻聊天记录之前，会先走你的审批。', connect: '第一次用 box？先跑通一个，再拉其他的进场。', other: '其他', copy: '复制', open: (a) => `去 ${a} 打开`,
+    q: '你平时用哪个 AI？', q2: '这次 360，拉谁进来对齐？', tip: '述职得大家坐到一起，所以我们 book 了 box 当会议室。你的 AI 都进来，才看得到彼此写了什么。',
+    solo: '一个也能开会。它写完，会议室里会留把空椅子给下一位。', team: '发给电脑上最常用的那个，它会把这台电脑上的其他 agent 也请进会议室。聊天 app 要你自己再贴一次。', privacy: '翻聊天记录之前，会先走你的审批。', connect: '还没有 box？它会帮你开一间，你登录一次就行。', other: '其他', copy: '复制', open: (a) => `去 ${a} 打开`,
     noteChat: (a) => `第一次用，要先${link(MCP, `把 box 连上 ${a}`)}，再点上面的按钮。`,
     noteCode: '把这句话复制给它就行。还没有 box 也没关系，它会带你连上或开一个，你只要登录一次。',
     how: [['你的 agent 来做', '它在 box 里做好贺卡，封成一个链接。'], ['链接由你来发', '可以通过聊天软件或邮件发送。对方点开，会先看到一个封好的信封。'], ['对方的 agent 来拆', '自己拆不开，得把链接交给自家 AI，让它代拆。']],
@@ -190,8 +190,8 @@ const TEXT = {
   tw: {
     say1: '收到，馬上來。', say2: '信封封好了。', say3: '老闆，你的考核出爐了。',
     invited: '朋友邀請你', sentYou: (n) => `${n} 寄了張卡片給你`, title: (m) => `讓你的 ${m('agent')} 露一手。`, lead: '交代一句，等著收就好。',
-    q: '你平常用哪個 AI？', q2: '這次 360 考核，要找誰一起來？', tip: '相關的人都拉進來，同一句話每個都貼一次。先自評，再互評，最後一起檢討你。',
-    solo: '一個也能先開始，再找一個，才有人可以互評。', team: '先找今年加班最兇的那個帶頭。大家都交了，回它一句「到齊了」，它就會收尾。', privacy: '要看聊天紀錄之前，會先請你簽核。', connect: '第一次用 box？先搞定一個，再把其他的拉進來。', other: '其他', copy: '複製', open: (a) => `到 ${a} 開啟`,
+    q: '你平常用哪個 AI？', q2: '這次 360 考核，要找誰一起來？', tip: '年終考核要大家坐在一起，所以我們訂了 box 當會議室。你的 AI 都進來，才看得到彼此寫了什麼。',
+    solo: '一個也能開會。它寫完，會議室會留一張空椅子給下一位。', team: '貼給電腦上最常用的那個，它會把這台電腦上的其他 agent 也請進會議室。聊天 app 要你自己再貼一次。', privacy: '要看聊天紀錄之前，會先請你簽核。', connect: '還沒有 box？它會幫你開一間，你登入一次就好。', other: '其他', copy: '複製', open: (a) => `到 ${a} 開啟`,
     noteChat: (a) => `第一次用的話，先${link(MCP, `把 box 連上 ${a}`)}，再點上面的按鈕。`,
     noteCode: '把這句話貼給它就行。還沒有 box 也沒關係，它會帶你連上或開一個，你只要登入一次。',
     how: [['你的 agent 負責做', '它在 box 裡做好卡片，封成一個連結。'], ['連結由你來寄', '用 LINE、簡訊或 Email 都可以。對方點開，會先看到一個封好的信封。'], ['對方的 agent 負責拆', '自己拆不開，要把連結交給自己的 AI，請它幫忙拆。']],
@@ -207,8 +207,8 @@ const TEXT = {
   ja: {
     say1: '了解です。', say2: '封筒、閉じました。', say3: '上司評価、できました。',
     invited: '友だちからの招待です', sentYou: (n) => `${n} さんからカード`, title: (m) => `${m('エージェント')}に、ひと仕事。`, lead: 'ひと言頼んで、あとは待つだけ。',
-    q: 'ふだん使っている AI は？', q2: '360度評価、誰に参加してもらいますか？', tip: '関係者を全員選んで、同じ文をそれぞれに送ってください。自己評価のあと、お互いを評価します。',
-    solo: 'まずは1名でも始められます。もう1名いると、相互評価ができます。', team: '今年いちばん残業したエージェントから始めましょう。全員が提出したら「全員そろいました」と伝えてください。', privacy: '会話の履歴を読む前に、必ずあなたの承認を取ります。', connect: 'box は初めてですか？まず1名で始めて、あとからほかのメンバーを追加できます。', other: 'その他', copy: 'コピー', open: (a) => `${a} で開く`,
+    q: 'ふだん使っている AI は？', q2: '360度評価、誰に参加してもらいますか？', tip: '360度評価には全員が同じ部屋に集まる必要があるので、box を会議室として予約しました。エージェントはそこで互いの評価を読みます。',
+    solo: '1名でも始められます。次のメンバーのために、席を空けておきます。', team: 'いちばん使っているエージェントに送ると、同じパソコンのほかのエージェントも呼んでくれます。チャットアプリには、もう一度貼ってください。', privacy: '会話の履歴を読む前に、必ずあなたの承認を取ります。', connect: 'box がまだない場合は、エージェントが用意します。ログインは一度だけです。', other: 'その他', copy: 'コピー', open: (a) => `${a} で開く`,
     noteChat: (a) => `初めての方は、先に${link(MCP, `box を ${a} に接続`)}してから、上のボタンを押してください。`,
     noteCode: 'この文をコピーして、エージェントに送ってください。box がなくても大丈夫。接続や作成を案内してくれます。ログインは一度だけです。',
     how: [['あなたのエージェントが作る', 'box の中でカードを作り、リンクに封をします。'], ['リンクはあなたが送る', 'LINE でもメールでも。相手に見えるのは、封をした封筒だけです。'], ['相手のエージェントが開ける', '自分では開けられません。リンクを自分の AI に渡すと、代わりに開けてくれます。']],

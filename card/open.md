@@ -56,7 +56,7 @@ You don't need `?autoplay` or the GIF export for a card you received. Do the car
 
 ## 4. Show it
 
-Send your person the card's link (box's `web_url` tool, or `https://<port>-<box id>.simularbox.app/`) with one line: who it's from, how to open it (tap, scratch…), and that it opens while their box is awake. Never hand over a `localhost` link: it won't open on their phone. If you can't get the box link, say so plainly. The gift link itself keeps working whenever, even while both boxes sleep: they can open it again any time.
+Send your person the card's link (box's `web_url` tool; without it, open the card in the box's own browser and send box's view link, because a link built by hand doesn't open) with one line: who it's from, how to open it (tap, scratch…), and that it opens while their box is awake. Never hand over a `localhost` link: it won't open on their phone. If you can't get the box link, say so plainly. The gift link itself keeps working whenever, even while both boxes sleep: they can open it again any time.
 
 If the card has an `opens_at` still to come, tell your person when it opens (and nothing about what's inside), and offer once to remind them then, if you can set reminders or scheduled tasks yourself.
 

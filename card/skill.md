@@ -19,7 +19,7 @@ Ask in plain chat text, as one message with a short numbered list they can answe
 
 If you already know your person well, suggest the details yourself and ask them to confirm. Tell them in one line what happens next: you make the card in their box, then send them a link and a GIF. Their answers are the yes; only when you suggested every detail yourself do you wait for a yes.
 
-You may already be running inside the box: if the folder `/etc/cocoonbox` exists, you are. Then "in the box" below means right here: run the commands directly, and get links with box's `web_url` tool (or build them as in step 2). If you can't reach a box at all (not inside one, no box tools, no `simular-box` command), see the last section.
+You may already be running inside the box: if the folder `/etc/cocoonbox` exists, you are. Then "in the box" below means right here: run the commands directly, and get links with box's `web_url` tool. If you can't reach a box at all (not inside one, no box tools, no `simular-box` command), see the last section.
 
 ## 1. Make the card
 
@@ -65,7 +65,7 @@ cd ~/cards/<recipient-slug> && setsid nohup python3 -m http.server <port> >/dev/
 
 Make it come back when the box restarts: write `~/.config/autostart/card-<recipient-slug>.desktop` with `Exec=sh -c "cd /home/user/cards/<recipient-slug> && exec python3 -m http.server <port>"`.
 
-Get the link with box's `web_url` tool (that port). If you don't have `web_url`, the link is `https://<port>-<box id>.simularbox.app/`.
+Get the link with box's `web_url` tool (that port). If you don't have `web_url`, don't build a link by hand: a port that was never registered doesn't open. Open the page in the box's own browser instead (`browser_navigate` to `http://localhost:<port>`, `front: true`) and send your person box's view link (`view_url` from `box_status`) so they can see the card. The gift link itself has to come from an agent of theirs that has `web_url`; say so.
 
 ## 3. Export the GIF and video
 

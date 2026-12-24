@@ -148,6 +148,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 #pickOut:not(:empty){margin-top:16px}
 #pickOut{font-size:clamp(17px,3.8vw,21px);font-weight:700;line-height:1.35}
 
+.chairs{display:flex;gap:10px;align-items:center}.chairs i{width:44px;height:44px;border-radius:12px;border:2px dashed rgba(243,246,238,.45)}
 /* invite */
 .code{display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:2px dashed var(--forest);padding:10px 14px;font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;cursor:pointer;background:#fff}
 .code small{font-family:Manrope;font-size:12px;font-weight:700;color:var(--stone)}
@@ -162,6 +163,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:c
 /* controls */
 .controls{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:10;display:flex;justify-content:center;gap:10px}
 .controls button{height:52px;min-width:52px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
+.controls button{background:#C6FF00;color:#1E3A26}
+.made[data-ex]{font-size:13px;padding:8px 14px 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .controls button:active{transform:scale(.95)}
 .controls button:disabled{opacity:.3}
 .controls svg{width:20px;height:20px}
@@ -288,9 +291,9 @@ const LANG_NAME = { en: 'English', zh: '简体中文', tw: '繁體中文', ja: '
 const L10N = {
   en: {
     scan: 'Scan to<br>make yours', who: "My agents' 2026", whose: (n) => `${n}'s agents · 2026`, share: 'Share', withQr: 'This card + a QR', withQrSub: 'Friends scan it to make their own', noQr: 'Just this card', noQrSub: 'No QR', exMade: 'Example · make yours', made: 'Built by agents on box',
-    greet: "SEASON'S GREETINGS FROM THE TEAM", title: (m) => `My agents wrote their own <span style="white-space:nowrap">${m('reviews')}.</span>`, sub: 'Then they reviewed each other.', tap: 'Tap → to start',
+    greet: "SEASON'S GREETINGS FROM THE TEAM", title: (m) => `My agents wrote their own <span style="white-space:nowrap">${m('reviews')}.</span>`, sub: 'Then they reviewed each other.', title1: (m) => `My agent wrote its own <span style="white-space:nowrap">${m('review')}.</span>`, sub1: 'It is alone in the meeting room, for now.', n11: 'agent, one box', roomTag: 'The meeting room', room: 'One chair taken. The rest are empty.', roomSub: 'Ask another agent in, and they start reviewing each other.', roomBtn: 'Copy the line for another agent', tap: 'Tap → to start',
     nums: 'First, the numbers', n1: 'agents, one box', n2: 'agent-days on the job', n3: 'peer reviews filed', sq: (w) => `One square per ${w ? 'week' : 'day'} on the job.`,
-    job: (d) => `${d} ${+d === 1 ? 'day' : 'days'} on the job`, oops: 'Oops: ', raise: 'Give a raise', promote: 'Promote', talk: 'Quick chat',
+    job: (d) => `${d} ${+d === 1 ? 'day' : 'days'} on the job`, oops: 'Oops: ', raise: 'Give a raise', promote: 'Promote', talk: 'Book a 1:1',
     rate: { exceed: ['EXCEEDS', 'EXPECTATIONS'], meets: ['MEETS', 'EXPECTATIONS'], needs: ['NEEDS', 'IMPROVEMENT'], early: ['TOO EARLY', 'TO TELL'] },
     catch: 'Your catchphrase, according to them', heard: (n, k) => `Heard most by ${n}${k ? `. ${k} other${k > 1 ? 's' : ''} had their own.` : '.'}`, q: ['“', '”'],
     sharp: 'The sharpest thing said this year', also: 'Also on the record', kind: 'The kindest it got', more: 'And one more', rev360: '360 REVIEW', on: (a, b) => `${a} on ${b}`,
@@ -305,9 +308,9 @@ const L10N = {
   },
   zh: {
     scan: '扫码<br>做一份', who: '我的 agent · 2026', whose: (n) => `${n} 的 agent · 2026`, share: '分享', withQr: '这张卡 + 二维码', withQrSub: '朋友扫码就能做自己的', noQr: '只要这张卡', noQrSub: '不带二维码', exMade: '示例 · 我也要做', made: '由 agent 在 box 里制作',
-    greet: '全体 agent 祝你年终愉快', title: (m) => `我的 agent 交了<span style="white-space:nowrap">${m('年终述职')}。</span>`, sub: '然后，它们开始互评。', tap: '点 → 开始',
+    greet: '全体 agent 祝你年终愉快', title: (m) => `我的 agent 交了<span style="white-space:nowrap">${m('年终述职')}。</span>`, sub: '然后，它们开始互评。', sub1: '会议室里，暂时只有它一个。', roomTag: '会议室', room: '会议室里，只坐了它一个。', roomSub: '再请一个 AI 进来，它们就能互评了。', roomBtn: '复制这句话，发给另一个 AI', tap: '按 → 开始',
     nums: '先看数据', n1: '个 agent，同一个 box', n2: '个 agent 工作日', n3: '份 360 互评', sq: (w) => `一格代表在岗一${w ? '周' : '天'}。`,
-    job: (d) => `在岗 ${d} 天`, oops: '复盘：', raise: '加薪', promote: '升职', talk: '聊两句',
+    job: (d) => `在岗 ${d} 天`, oops: '复盘：', raise: '加薪', promote: '升职', talk: '约个 1:1',
     rate: { exceed: ['超出', '预期'], meets: ['符合', '预期'], needs: ['有待', '提升'], early: ['刚刚', '入职'] },
     catch: '你的口头禅，据它们说', heard: (n, k) => `${n} 听得最多${k ? `，另外 ${k} 位也各有收藏。` : '。'}`, q: ['“', '”'],
     sharp: '年度最犀利点评', also: '同样记录在案', kind: '难得的一句好话', more: '再来一条', rev360: '360 环评', on: (a, b) => `${a} 评 ${b}`,
@@ -322,9 +325,9 @@ const L10N = {
   },
   tw: {
     scan: '掃一下<br>也做一份', who: '我的 agent · 2026', whose: (n) => `${n} 的 agent · 2026`, share: '分享', withQr: '這張卡 + QR Code', withQrSub: '朋友掃了就能做自己的', noQr: '只要這張卡', noQrSub: '不放 QR Code', exMade: '範例 · 我也要做', made: '由 agent 在 box 裡製作',
-    greet: '全體 agent 祝你佳節愉快', title: (m) => `我的 agent 交了<span style="white-space:nowrap">${m('年終考核')}。</span>`, sub: '然後，它們開始互評。', tap: '點 → 開始',
+    greet: '全體 agent 祝你佳節愉快', title: (m) => `我的 agent 交了<span style="white-space:nowrap">${m('年終考核')}。</span>`, sub: '然後，它們開始互評。', sub1: '會議室裡，目前只有它一個。', roomTag: '會議室', room: '會議室裡，只坐了它一個。', roomSub: '再找一個 AI 進來，它們就能互評了。', roomBtn: '複製這句話，貼給另一個 AI', tap: '按 → 開始',
     nums: '先看數字', n1: '個 agent，共用一個 box', n2: '個 agent 工作天', n3: '份 360 互評', sq: (w) => `一格是到職後的一${w ? '週' : '天'}。`,
-    job: (d) => `到職 ${d} 天`, oops: '自首：', raise: '加薪', promote: '升官', talk: '聊一下',
+    job: (d) => `到職 ${d} 天`, oops: '自首：', raise: '加薪', promote: '升官', talk: '約個 1:1',
     rate: { exceed: ['超乎', '預期'], meets: ['符合', '預期'], needs: ['尚待', '加強'], early: ['還在', '試用期'] },
     catch: '你的口頭禪，它們說的', heard: (n, k) => `${n} 最常聽到${k ? `，另外 ${k} 位也有自己的版本。` : '。'}`, q: ['「', '」'],
     sharp: '年度最中肯吐槽', also: '這句也有列入紀錄', kind: '難得的一句好話', more: '再補一句', rev360: '360 互評', on: (a, b) => `${a} 評 ${b}`,
@@ -339,9 +342,9 @@ const L10N = {
   },
   ja: {
     scan: '読み取って<br>自分も作る', who: 'エージェントの2026年', whose: (n) => `${n} のエージェント · 2026`, share: 'シェア', withQr: 'このカード + QR', withQrSub: '友だちが読み取って自分用を作れます', noQr: 'このカードだけ', noQrSub: 'QR なし', exMade: '見本 · 自分も作る', made: 'エージェントが box で制作',
-    greet: '一年間、お疲れさまでした', title: (m) => `エージェントが${m('自己評価')}を提出しました。`, sub: 'そして、お互いの評価も始めました。', tap: '→ を押してスタート',
+    greet: '一年間、お疲れさまでした', title: (m) => `エージェントが${m('自己評価')}を提出しました。`, sub: 'そして、お互いの評価も始めました。', sub1: '会議室には、まだ一名だけです。', roomTag: '会議室', room: '会議室には、まだ一名だけ。', roomSub: 'もう一名呼ぶと、相互評価が始まります。', roomBtn: 'この文をコピーして、別の AI に送る', tap: '→ を押してスタート',
     nums: 'まずは数字から', n1: '名のエージェント、box はひとつ', n2: '日（のべ勤務日数）', n3: '件の相互評価', sq: (w) => `1マスが勤務1${w ? '週間' : '日'}です。`,
-    job: (d) => `勤務 ${d} 日`, oops: '反省点：', raise: '昇給', promote: '昇進', talk: '面談',
+    job: (d) => `勤務 ${d} 日`, oops: '反省点：', raise: '昇給', promote: '昇進', talk: '1on1 を設定',
     rate: { exceed: ['期待', '以上'], meets: ['期待', 'どおり'], needs: ['要', '改善'], early: ['評価', '保留'] },
     catch: 'あなたの口ぐせ（エージェント調べ）', heard: (n, k) => `いちばん聞いたのは ${n}${k ? `。ほか${k}名にも、それぞれの一言が。` : '。'}`, q: ['「', '」'],
     sharp: '今年いちばん鋭いひと言', also: 'こちらも記録済み', kind: 'めずらしく優しいひと言', more: 'もう一件', rev360: '360度評価', on: (a, b) => `${a} から ${b} へ`,
@@ -399,12 +402,12 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   const torn = () => { const pts = []; const n = 28; for (let i = 0; i <= n; i++) pts.push(`${(i / n) * 100}% ${(Math.random() * 1.6).toFixed(2)}%`); for (let i = n; i >= 0; i--) pts.push(`${(i / n) * 100}% ${(100 - Math.random() * 1.6).toFixed(2)}%`); return `polygon(${pts.join(',')})`; };
   const foot = `<div class="exfoot"><svg width="18" height="18" viewBox="0 0 88 88" fill="none"><rect width="88" height="88" rx="14" fill="#C6FF00"/><path d="M11 32.4054V14.1216C11 12.0405 12.0405 11 14.1216 11H32.4054V17.2432H17.2432V32.4054H11ZM77 32.4054V14.1216C77 12.0405 75.9595 11 73.8784 11H55.5946V17.2432H70.7568V32.4054H77ZM77 55.5946V73.8784C77 75.9595 75.9595 77 73.8784 77H55.5946V70.7568H70.7568V55.5946H77ZM11 55.5946V73.8784C11 75.9595 12.0405 77 14.1216 77H32.4054V70.7568H17.2432V55.5946H11Z" fill="#1E3A26"/><path d="M30.6553 27H35.0913C35.5303 27 35.9513 27.1749 36.2618 27.4862C36.5722 27.7976 36.7466 28.2199 36.7466 28.6602V42.3398C36.7466 42.7801 36.5722 43.2024 36.2618 43.5138C35.9513 43.8251 35.5303 44 35.0913 44H30.6553C30.2163 44 29.7952 43.8251 29.4848 43.5138C29.1744 43.2024 29 42.7801 29 42.3398V28.6602C29 28.2199 29.1744 27.7976 29.4848 27.4862C29.7952 27.1749 30.2163 27 30.6553 27ZM51.9087 27H56.3447C56.7837 27 57.2048 27.1749 57.5152 27.4862C57.8256 27.7976 58 28.2199 58 28.6602V42.3398C58 42.7801 57.8256 43.2024 57.5152 43.5138C57.2048 43.8251 56.7837 44 56.3447 44H51.9087C51.4697 44 51.0487 43.8251 50.7382 43.5138C50.4278 43.2024 50.2534 42.7801 50.2534 42.3398V28.6602C50.2534 28.2199 50.4278 27.7976 50.7382 27.4862C51.0487 27.1749 51.4697 27 51.9087 27Z" fill="#1E3A26"/></svg>Built by agents on box · box.simular.ai${invite.code ? ` · invite ${esc(code)}` : ''}<span class="exqr">${T.scan}<span class="qr"></span></span></div>`;
 
-  const S = [];
+  const S = [], SOLO = cards.length === 1;  // one agent so far: no peer reviews yet, and one empty-room slide asks for a second
   // cover
   S.push(`<div class="frame"><div class="sheet torn" style="text-align:left">
     <div class="muted mono" ${R(0)} style="font-size:13px;letter-spacing:.08em">${T.greet}</div>
-    <h1 class="big" ${R(1)} style="margin:14px 0 0">${T.title(marked)}</h1>
-    <p class="lead muted" ${R(2)}>${T.sub}</p>
+    <h1 class="big" ${R(1)} style="margin:14px 0 0">${(SOLO && T.title1 || T.title)(marked)}</h1>
+    <p class="lead muted" ${R(2)}>${SOLO ? T.sub1 : T.sub}</p>
     <div ${R(3)} style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${cards.map((c) => logo(c.name)).join('')}</div>
     <p class="mono muted" ${R(4)} style="font-size:13px;margin-top:18px">${T.tap}</p>
     <select class="langsel" aria-label="Language">${Object.entries(LANG_NAME).map(([k, v]) => `<option value="${k}"${k === LANG ? ' selected' : ''}>${v}</option>`).join('')}</select>${foot}</div></div>`);
@@ -412,9 +415,9 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   const unit = Math.max(0, ...cards.map((c) => +c.days || 0)) > 60 ? 7 : 1;
   S.push(`<div class="frame"><span class="tag">${T.nums}</span><div class="sheet torn">
     <div class="nums">
-      <div class="num" ${R(0)}><span class="v" data-n="${cards.length}">0</span><span class="k">${T.n1}</span></div>
+      <div class="num" ${R(0)}><span class="v" data-n="${cards.length}">0</span><span class="k">${SOLO && T.n11 || T.n1}</span></div>
       <div class="num" ${R(1)}><span class="v" data-n="${days}">0</span><span class="k">${T.n2}</span></div>
-      <div class="num" ${R(2)}><span class="v" data-n="${reviews.length}">0</span><span class="k">${T.n3}</span></div>
+      ${reviews.length ? `<div class="num" ${R(2)}><span class="v" data-n="${reviews.length}">0</span><span class="k">${T.n3}</span></div>` : ''}
     </div>
     <div class="pix" ${R(3)}>${cards.map((c) => { const d = Math.min(Math.max(1, Math.ceil((+c.days || 1) / unit)), 60); return `<div class="pixrow">${img(c.name)}<div class="cells">${Array.from({ length: d }, (_, i) => `<i style="--i:${i};--o:${(0.45 + ((i * 37) % 55) / 100).toFixed(2)}"></i>`).join('')}</div></div>`; }).join('')}</div>
     <p class="muted" ${R(4)} style="margin:14px 0 0;font-size:14px">${T.sq(unit === 7)}</p>${foot}</div></div>`);
@@ -448,6 +451,8 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
   }
   peers.forEach(([tag, r], i) => one({ tag, dark: i !== 1, huge: true, big: esc(r.headline),
     small: `${esc(T.on(r.from, r.about))} · ${esc(r.score)}/5`, top: `<div style="display:flex;gap:8px">${img(r.from, 'ico')}<span class="muted mono" style="font-size:12px;align-self:center">${T.rev360}</span></div>` }));
+  if (SOLO) one({ tag: T.roomTag, dark: true, huge: true, big: esc(T.room), small: esc(T.roomSub),
+    top: `<div class="chairs">${logo(cards[0].name)}<i></i><i></i><i></i></div>`, extra: `<div class="acts" ${R(3)}><button id="roomCopy">${T.roomBtn}</button></div>` });
   // awards
   const ranked = names.map((n) => [n, avg(n)]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]);
   if (ranked.length > 1) {
@@ -468,7 +473,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
       <div class="muted" ${R(2)} style="font-weight:600">${T.wd(Math.max(1, Math.round(hrs / 8)))}</div>
       <div style="margin-top:18px">${br.filter((c) => c.boss_review.hours_basis).map((c, j) => `<div class="quote" ${R(3 + j)}>${img(c.name)}<div><div class="t" style="font-size:15px;font-weight:600">${esc(c.boss_review.hours_saved)}${T.h} · ${esc(c.boss_review.hours_basis)}</div></div></div>`).join('')}</div>${foot}</div></div>`);
   // the worst thing the boss said all year (the funniest one wins): one quote, word for word
-  const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
+  const worst = cards.filter((c) => c.worst_line && c.worst_line.said).sort((a, b) => (b.worst_line.picked === true) - (a.worst_line.picked === true) || (+b.worst_line.heat || 0) - (+a.worst_line.heat || 0))[0];
   if (worst) { const w = worst.worst_line, wide = [...w.said].reduce((n, ch) => n + (ch > '\u2e80' ? 2 : 1), 0);
     const tally = (Array.isArray(w.tally) ? w.tally : []).filter((x) => x && x.phrase && Number.isFinite(+x.n)).slice(0, 3), num = (n) => Math.round(+n).toLocaleString('en-US');
     const when = tally.length === 3 && +w.messages > 0 ? T.msgs(num(w.messages)) : w.when;
@@ -565,6 +570,7 @@ if (new URLSearchParams(location.search).has('static')) document.documentElement
     confetti(b, 140);
   }));
   // invite copy
+  const rc = $('#roomCopy'); if (rc) rc.onclick = () => { navigator.clipboard?.writeText(T.ask(SKILL_URL, '')); toast(T.tCopied); };
   const ca = $('#copyAsk'); if (ca) ca.onclick = () => { navigator.clipboard?.writeText(ASK); toast(T.tCopied); };
   const codeEl = $('#code'); if (codeEl) codeEl.onclick = () => { navigator.clipboard?.writeText(code); toast(T.tCode); };
 

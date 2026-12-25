@@ -7,6 +7,16 @@
 set -euo pipefail
 PORT=${1:?port}; OUT=${2:?out dir}; QR=${3:-https://box.simular.ai/make}; SECS=${4:-5}
 FPS=10; DBG=9333
+# The box image has no ffmpeg. Install it once, instead of leaving the videos out.
+need_ffmpeg() {
+  command -v ffmpeg >/dev/null && return 0
+  echo "installing ffmpeg (once, about a minute)" >&2
+  local s=""; [ "$(id -u)" = 0 ] || s="sudo -n"
+  $s apt-get -o DPkg::Lock::Timeout=120 update -qq >/dev/null 2>&1 || true
+  $s env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=120 install -y -qq ffmpeg >/tmp/ffmpeg-install.log 2>&1 || true
+  command -v ffmpeg >/dev/null || { echo "ffmpeg is not installed, so no GIF or video can be made. Install it, then run this again:" >&2; tail -5 /tmp/ffmpeg-install.log >&2; exit 1; }
+}
+need_ffmpeg
 mkdir -p "$OUT"
 URL="http://localhost:$PORT/?autoplay&qr=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$QR")"
 PROFILE=$(mktemp -d)

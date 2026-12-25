@@ -30,13 +30,13 @@ The example is a card in an envelope. Keep the envelope: its stamp, its postmark
 **Record the making of.** The box has a real screen; let it show you working. Before your first draft, and after each draft, run (the script is checked like the others in this skill):
 
 ```
-mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o record.sh https://research.simular.ai/agent-year-review/card/record.sh && echo "e002fa1e85860f22583c7d97517dc31d6594fe3497293033b5c706ee802d157f  record.sh" > record.sh.sha && (sha256sum -c record.sh.sha 2>/dev/null || shasum -a 256 -c record.sh.sha)
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o record.sh https://research.simular.ai/agent-year-review/card/record.sh && echo "210ab45bd5174b1c702b9d290854280a048be0947566d821f3e92c9351b16253  record.sh" > record.sh.sha && (sha256sum -c record.sh.sha 2>/dev/null || shasum -a 256 -c record.sh.sha)
 bash ~/cards/tools/record.sh start ~/cards/<recipient-slug>     # once, before the first draft
 bash ~/cards/tools/record.sh show <port>                        # after each draft (host it first, step 2)
 bash ~/cards/tools/record.sh stop ~/cards/<recipient-slug>      # once, when the card is done
 ```
 
-`stop` writes `share/making-of.mp4`, about eight seconds of the card taking shape. Then set `hasMakingOf: true` in `CARD`, so the card shows a "Watch how it was made" link.
+The first `start` installs `ffmpeg` if the box doesn't have it (about a minute, once). `stop` writes `share/making-of.mp4`, about eight seconds of the card taking shape. If a command here prints an error, fix it and run it again; don't carry on without the recording. Then set `hasMakingOf: true` in `CARD`, so the card shows a "Watch how it was made" link.
 
 What makes a good card:
 - **One interaction that pays off.** Pick one and do it well, not five. Don't default to "tap to open"; choose what fits the person:
@@ -70,11 +70,13 @@ Get the link with box's `web_url` tool (that port). If you don't have `web_url`,
 ## 3. Export the GIF and video
 
 ```
-mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o export.sh https://research.simular.ai/agent-year-review/card/export.sh && echo "dcb3aa9170fe0d4711361af68ba46a2ff3166d7d2d7f97f98623e8c87dcbcc75  export.sh" > export.sh.sha && (sha256sum -c export.sh.sha 2>/dev/null || shasum -a 256 -c export.sh.sha)
+mkdir -p ~/cards/tools && cd ~/cards/tools && curl -fsSL -o export.sh https://research.simular.ai/agent-year-review/card/export.sh && echo "14bed5a4776861dc0773ff3084661ecd4a93d413c95b182a4aa75b1c0a10a9b8  export.sh" > export.sh.sha && (sha256sum -c export.sh.sha 2>/dev/null || shasum -a 256 -c export.sh.sha)
 bash ~/cards/tools/export.sh <port> ~/cards/<recipient-slug>/share "<qr url>" 5
 ```
 
 If the check fails, stop and tell your person the script has changed; do not run it.
+
+The script needs `ffmpeg` and installs it if the box doesn't have it. If that fails, install it yourself (`sudo apt-get update && sudo apt-get install -y ffmpeg`) and run the export again. Don't skip this step: before you hand anything over, check that `share/` has `card.gif`, `card.mp4`, `card-story.gif` and `card-story.mp4`.
 
 The QR URL is `https://box.simular.ai/make?from=<your person's first name>&ref=<their box invite code>#card` (get the code from box's `invite_code` tool, its `code`; without that tool, use the one they gave you; if there is none, or it says `available: false`, leave out `ref=`). Whoever scans it lands on a page that offers to send a card back to your person. It points to that page, not to the card: the box may be asleep when someone scans, and the GIF already shows the whole card. The script writes two shapes into `share/`: `card.gif`, `card.mp4`, `card.png` (3:4, for chats and posts) and `card-story.gif`, `card-story.mp4`, `card-story.png` (9:16, for Stories, 朋友圈 and 小红书). Look at both `.png` files yourself before sending anything: the card must be fully open and readable, with the QR visible.
 
